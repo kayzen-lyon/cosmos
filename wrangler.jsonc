@@ -13,8 +13,8 @@
     { "binding": "WORKER_SELF_REFERENCE", "service": "cosmos" }
   ],
   "kv_namespaces": [
-    // Cache des pages régénérées. Sans "id", wrangler crée l'espace KV au premier déploiement.
-    { "binding": "NEXT_INC_CACHE_KV" }
+    // Cache des pages régénérées (espace KV « cosmos-cache » du compte Cloudflare).
+    { "binding": "NEXT_INC_CACHE_KV", "id": "089d048017fc4862a790406e15a9fc9f" }
   ],
   "observability": { "enabled": true }
 }
