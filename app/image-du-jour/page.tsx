@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { PHASE_PRODUCTION_BUILD } from "next/constants"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { apodPageUrl, fetchApod } from "@/lib/apod"
@@ -12,6 +13,9 @@ export const revalidate = 86400
 
 export default async function ImageDuJourPage() {
   const apod = await fetchApod()
+  // Après la mise en ligne, un échec de l'API lève une erreur : la version précédente de la page reste alors servie
+  // au lieu d'être remplacée par un message d'indisponibilité pour toute la durée du cache.
+  if (!apod && process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw new Error("Service APOD indisponible")
 
   return (
     <PageShell>

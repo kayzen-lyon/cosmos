@@ -233,5 +233,38 @@
     "categorie": "textes",
     "usage": "Définition des astéroïdes « potentiellement dangereux ».",
     "obligation": "Citer la source."
+  },
+  {
+    "id": "nasa-hubble-m102",
+    "titre": "Messier 102 (The Spindle Galaxy)",
+    "auteur": "NASA Science — Hubble's Messier Catalog",
+    "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-102/",
+    "licence": "Domaine public (œuvre du gouvernement des États-Unis)",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "categorie": "textes",
+    "usage": "Identification de M102 avec la galaxie du Fuseau (NGC 5866).",
+    "obligation": "Citer la source."
+  },
+  {
+    "id": "usgs-pluton",
+    "titre": "Pluto New Horizons LORRI - MVIC Global Mosaic 300m",
+    "auteur": "New Horizons Team — NASA, Johns Hopkins University Applied Physics Laboratory, Southwest Research Institute, Lunar and Planetary Institute ; diffusion USGS Astrogeology Science Center",
+    "url": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m",
+    "licence": "Domaine public (données NASA/USGS) — « Please cite authors »",
+    "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "categorie": "images",
+    "usage": "Texture du globe de Pluton (réduite en 2048 × 1024, format WebP).",
+    "obligation": "Citer les auteurs."
+  },
+  {
+    "id": "usgs-ceres",
+    "titre": "Ceres Dawn FC Global Mosaic 400m",
+    "auteur": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA ; mosaïque DLR, diffusion USGS Astrogeology Science Center",
+    "url": "https://astrogeology.usgs.gov/search/map/ceres_dawn_fc_global_mosaic_400m",
+    "licence": "Domaine public (données NASA/USGS) — « Please cite authors »",
+    "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "categorie": "images",
+    "usage": "Texture du globe de Cérès (réduite en 2048 × 1024, format WebP).",
+    "obligation": "Citer les auteurs."
   }
 ]

@@ -65,6 +65,7 @@ export default function SystemeSolairePage() {
           "jpl-horizons",
           "nasa-factsheet",
           "solar-system-scope",
+          "usgs-pluton",
           "hyg",
           "threejs",
           "react-three",
@@ -74,7 +75,7 @@ export default function SystemeSolairePage() {
           "nasa-mars-opposition-2025",
           "nasa-apod-mars-boucle",
         ]}
-        note="Visites guidées : dates d'après l'IMCCE et la NASA. Textures des planètes : Solar System Scope (CC BY 4.0). Pluton n'a pas de texture : aucune carte globale libre et complète n'a été retenue."
+        note="Visites guidées : dates d'après l'IMCCE et la NASA. Textures des planètes : Solar System Scope (CC BY 4.0). Pluton : mosaïque New Horizons (NASA / JHUAPL / SwRI / LPI, via l'USGS)."
       />
     </PageShell>
   )

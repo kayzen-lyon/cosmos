@@ -154,7 +154,7 @@ export default function GalaxiesPage() {
             .sort((a, b) => b[1] - a[1])
             .map(([t, n]) => `${n} × ${t.toLowerCase()}`)
             .join(", ")}
-          . M102 n&apos;est pas listé : son identification est discutée.
+          . Le catalogue OpenNGC n&apos;attribue M102 à aucun objet : nous suivons la NASA, qui l&apos;identifie à la galaxie du Fuseau (NGC 5866).
         </p>
         <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full text-sm">
@@ -188,7 +188,7 @@ export default function GalaxiesPage() {
                     M{g.m}
                     {g.ngc && <span className="ml-2 text-xs font-normal text-muted-foreground">{g.ngc}</span>}
                   </th>
-                  <td className="p-2" lang={g.nom && /\b(Galaxy|Pinwheel|Cluster|Nebula)\b/.test(g.nom) ? "en" : undefined}>
+                  <td className="p-2">
                     {g.nom ?? "—"}
                   </td>
                   <td className="p-2">{g.con ?? "—"}</td>
@@ -209,7 +209,7 @@ export default function GalaxiesPage() {
       </section>
 
       <PageSources
-        ids={["openngc", "esa-hubble", "esa-webb", "nasa-galaxies", "nasa-types-galaxies", "nssdc-lune"]}
+        ids={["openngc", "esa-hubble", "esa-webb", "nasa-galaxies", "nasa-types-galaxies", "nssdc-lune", "nasa-hubble-m102"]}
         note={`Catalogue de Messier : ${messier.meta.source}, extraction du ${messier.meta.dateExtraction}. ${messier.meta.remerciement ?? ""}`}
       />
     </PageShell>

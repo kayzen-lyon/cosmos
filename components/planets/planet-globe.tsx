@@ -8,7 +8,6 @@ import { Clouds, Rings, TexturedSphere } from "@/components/solar-system/bodies"
 import { BODIES } from "@/lib/solar-system"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 
-const PLAIN: Record<string, string> = { pluton: "#c9b8a3", ceres: "#8d8a86" }
 
 function Spinning({ children, animate, tilt }: { children: React.ReactNode; animate: boolean; tilt: number }) {
   const ref = useRef<THREE.Group>(null)
@@ -25,7 +24,8 @@ function Spinning({ children, animate, tilt }: { children: React.ReactNode; anim
 /** Globe 3D d'une planète. `obliquite` : inclinaison de l'axe en degrés (NASA Fact Sheet). */
 export default function PlanetGlobe({ slug, obliquite }: { slug: string; obliquite: number | null }) {
   const reduced = useReducedMotion()
-  const info = BODIES.find((b) => b.id === slug)
+  // Cérès n'est pas dans BODIES (pas de position calculée dans la scène du Système solaire) : sa texture est nommée d'après son identifiant.
+  const texture = BODIES.find((b) => b.id === slug)?.texture ?? (slug === "ceres" ? "ceres" : undefined)
   const radius = 1.6
   const tilt = ((obliquite ?? 0) * Math.PI) / 180
 
@@ -36,12 +36,12 @@ export default function PlanetGlobe({ slug, obliquite }: { slug: string; obliqui
       <directionalLight position={[5, 2, 4]} intensity={2.2} />
       <Suspense fallback={null}>
         <Spinning animate={!reduced} tilt={tilt}>
-          {info?.texture ? (
-            <TexturedSphere info={info} radius={radius} hd />
+          {texture ? (
+            <TexturedSphere texture={texture} radius={radius} hd />
           ) : (
             <mesh>
               <sphereGeometry args={[radius, 64, 64]} />
-              <meshStandardMaterial color={PLAIN[slug] ?? "#999"} roughness={1} />
+              <meshStandardMaterial color="#999" roughness={1} />
             </mesh>
           )}
           {slug === "terre" && <Clouds radius={radius} hd />}

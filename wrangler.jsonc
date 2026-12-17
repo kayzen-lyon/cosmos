@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cosmos",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Liaison vers le Worker lui-même (régénération des pages en arrière-plan) : le nom doit être celui du Worker.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "cosmos" }
+  ],
+  "kv_namespaces": [
+    // Cache des pages régénérées. Sans "id", wrangler crée l'espace KV au premier déploiement.
+    { "binding": "NEXT_INC_CACHE_KV" }
+  ],
+  "observability": { "enabled": true }
+}

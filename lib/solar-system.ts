@@ -27,7 +27,7 @@ export const BODIES: BodyInfo[] = [
   { id: "saturne", nom: "Saturne", body: Body.Saturn, diametreKm: 120536, periodeJours: 10747, couleur: "#e5cf9a", texture: "saturne" },
   { id: "uranus", nom: "Uranus", body: Body.Uranus, diametreKm: 51118, periodeJours: 30589, couleur: "#9fd8e0", texture: "uranus" },
   { id: "neptune", nom: "Neptune", body: Body.Neptune, diametreKm: 49528, periodeJours: 59800, couleur: "#5b7fe0", texture: "neptune" },
-  { id: "pluton", nom: "Pluton", body: Body.Pluto, diametreKm: 2376, periodeJours: 90560, couleur: "#c9b8a3", planeteNaine: true },
+  { id: "pluton", nom: "Pluton", body: Body.Pluto, diametreKm: 2376, periodeJours: 90560, couleur: "#c9b8a3", planeteNaine: true, texture: "pluton" },
 ]
 
 export type Vec3 = [number, number, number]

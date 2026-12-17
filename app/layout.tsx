@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
 import { Atkinson_Hyperlegible, Bricolage_Grotesque } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { SiteHeader } from "@/components/site/site-header"
 import { SITE } from "@/lib/nav"
 import "./globals.css"
@@ -35,8 +34,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh font-sans antialiased">
         <SiteHeader />
         {children}
-        {/* Mesure d'audience sans cookie (Vercel Web Analytics), active uniquement en production. */}
-        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )

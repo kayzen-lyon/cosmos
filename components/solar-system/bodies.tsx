@@ -72,8 +72,8 @@ export function Rings({ radius, hd }: { radius: number; hd: boolean }) {
   )
 }
 
-export function TexturedSphere({ info, radius, hd }: { info: BodyInfo; radius: number; hd: boolean }) {
-  const map = useLoader(THREE.TextureLoader, texUrl(info.texture!, hd))
+export function TexturedSphere({ texture, radius, hd }: { texture: string; radius: number; hd: boolean }) {
+  const map = useLoader(THREE.TextureLoader, texUrl(texture, hd))
   map.colorSpace = THREE.SRGBColorSpace
   return (
     <mesh>
@@ -123,7 +123,7 @@ export function Planet({ info, mode, timeRef, selected, onSelect, hd, groupRef }
     >
       <group rotation={[0, 0, obliquityRad(info.id)]} onClick={(e) => (e.stopPropagation(), onSelect())}>
         {info.texture ? (
-          <TexturedSphere info={info} radius={radius} hd={hd} />
+          <TexturedSphere texture={info.texture} radius={radius} hd={hd} />
         ) : (
           <mesh>
             <sphereGeometry args={[radius, 32, 32]} />

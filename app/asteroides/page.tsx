@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { PHASE_PRODUCTION_BUILD } from "next/constants"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { fetchPassages } from "@/lib/neows"
@@ -16,6 +17,9 @@ const dateFr = (iso: string) =>
 
 export default async function AsteroidesPage() {
   const res = await fetchPassages()
+  // Après la mise en ligne, un échec de l'API lève une erreur : la version précédente de la page reste alors servie
+  // au lieu d'être remplacée par un message d'indisponibilité pour toute la durée du cache.
+  if (!res && process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw new Error("Service NeoWs indisponible")
 
   return (
     <PageShell>

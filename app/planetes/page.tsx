@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Les fiches des huit planètes du Système solaire et des planètes naines Pluton et Cérès.",
 }
 
-const thumb = (slug: string) => (["pluton", "ceres"].includes(slug) ? null : `/textures/${slug}-1k.webp`)
+const thumb = (slug: string) => `/textures/${slug}-1k.webp`
 
 export default function PlanetesPage() {
   return (

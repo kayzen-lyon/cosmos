@@ -9,3 +9,7 @@ const nextConfig = {
 }
 
 export default nextConfig
+
+// Donne accès aux liaisons Cloudflare (KV…) pendant « next dev ».
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
+initOpenNextCloudflareForDev()

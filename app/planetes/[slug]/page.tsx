@@ -11,7 +11,22 @@ import { PLANETS, PLANETS_META, TYPE_LABEL, getPlanet, keyFacts } from "@/lib/pl
 import { searchNasaImages } from "@/lib/nasa-images"
 import { SITE } from "@/lib/nav"
 
-export const revalidate = 86400
+// Fiches figées au build : leur texte est lu sur disque, ce qui est impossible dans un Worker Cloudflare.
+
+const TEXTURES: Record<string, { legende: string; source: string }> = {
+  defaut: { legende: "Texture : Solar System Scope (CC BY 4.0).", source: "solar-system-scope" },
+  pluton: {
+    legende:
+      "Carte réelle assemblée à partir des images de la sonde New Horizons (NASA / JHUAPL / SwRI / LPI, via l'USGS), en niveaux de gris. La zone noire au sud n'a pas pu être photographiée : elle était plongée dans la nuit polaire lors du survol de 2015.",
+    source: "usgs-pluton",
+  },
+  ceres: {
+    legende: "Carte réelle assemblée à partir des images de la sonde Dawn (NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, via l'USGS), en niveaux de gris.",
+    source: "usgs-ceres",
+  },
+}
+export const dynamic = "force-static"
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return PLANETS.map((p) => ({ slug: p.slug }))
@@ -34,7 +49,8 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
   const idx = PLANETS.findIndex((x) => x.slug === slug)
   const prev = PLANETS[idx - 1]
   const next = PLANETS[idx + 1]
-  const textured = !["pluton", "ceres"].includes(slug)
+  // Pluton et Cérès : vraies mosaïques des sondes (USGS) ; les autres : Solar System Scope.
+  const texture = TEXTURES[slug] ?? TEXTURES.defaut
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,9 +100,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
               <PlanetGlobe slug={slug} obliquite={p.chiffres.obliquite} />
             </SceneFrame>
             <figcaption className="mt-2 text-xs text-muted-foreground">
-              {textured
-                ? "Globe texturé, axe incliné selon la NASA Fact Sheet. Texture : Solar System Scope (CC BY 4.0). Fais-le tourner avec la souris ou le doigt."
-                : "Pas de texture : couleur indicative seulement. Aucune carte complète et libre de la surface n'a été retenue."}
+              Axe incliné selon la NASA Fact Sheet. {texture.legende} Fais-le tourner avec la souris ou le doigt.
             </figcaption>
           </figure>
 
@@ -193,7 +207,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
 
       <PageSources
         ids={[
-          ...new Set([...(fiche?.frontmatter.sources ?? []), "nasa-factsheet", "nasa-images", ...(textured ? ["solar-system-scope"] : [])]),
+          ...new Set([...(fiche?.frontmatter.sources ?? []), "nasa-factsheet", "nasa-images", texture.source]),
         ]}
       />
     </PageShell>

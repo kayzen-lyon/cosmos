@@ -11,7 +11,7 @@ Cosmos est un site indépendant : il n'est ni affilié à la NASA, à l'ESA ou a
 | --- | --- | --- |
 | `/` | Galaxie spirale en 3D (vue d'artiste) et parcours | modèle procédural |
 | `/systeme-solaire` | Planètes à leur position réelle, à n'importe quelle date, avec deux échelles et des visites guidées | astronomy-engine (vérifié face à JPL Horizons) |
-| `/planetes`, `/planetes/[slug]` | Fiches MDX, globe 3D, chiffres clés, images | NASA Fact Sheets, Solar System Scope, NASA Images |
+| `/planetes`, `/planetes/[slug]` | Fiches MDX, globe 3D, chiffres clés, images | NASA Fact Sheets, Solar System Scope, USGS (Pluton, Cérès), NASA Images |
 | `/ciel` | 8 920 étoiles visibles à l'œil nu et 88 constellations | HYG v4.4, d3-celestial |
 | `/voisinage` | Étoiles à moins de 5 parsecs, en 3D | HYG v4.4 |
 | `/galaxies` | Modèle 3D réglable, catalogue de Messier, images Hubble et Webb | OpenNGC, ESA/Hubble, ESA/Webb |
@@ -36,7 +36,7 @@ Chaque fichier contient un bloc `meta` : source, licence, date d'extraction et r
 
 ```bash
 pnpm data:generate     # étoiles, constellations, Messier, exoplanètes
-pnpm textures:download # textures Solar System Scope (CC BY 4.0) converties en WebP
+pnpm textures:download # textures Solar System Scope (CC BY 4.0) + mosaïques USGS de Pluton et Cérès, converties en WebP
 pnpm exoplanets:generate -- --refresh   # nouvel instantané du NASA Exoplanet Archive
 ```
 
@@ -59,7 +59,24 @@ pnpm test:e2e    # Playwright + axe (WCAG 2.1 AA) sur toutes les pages, après p
 2. Les fiches sont dans `content/planetes/*.mdx`. Le champ `sources` de leur en-tête est obligatoire.
 3. Quand une donnée manque, le site affiche « donnée non disponible » : n'invente jamais de valeur.
 
-## Déploiement (Vercel)
+## Déploiement (Cloudflare Workers)
 
-Importer le dépôt dans Vercel, puis définir `NASA_API_KEY` et `NEXT_PUBLIC_SITE_URL` dans les variables d'environnement. Vercel Web
-Analytics, sans cookie, n'est chargé qu'en production.
+Le site tourne sur Cloudflare Workers grâce à [OpenNext](https://opennext.js.org/cloudflare) (`@opennextjs/cloudflare`).
+La configuration est dans `wrangler.jsonc` et `open-next.config.ts`.
+
+```bash
+npx wrangler login                     # une fois, avec votre compte Cloudflare
+npx wrangler secret put NASA_API_KEY   # clé personnelle obtenue sur https://api.nasa.gov
+pnpm run deploy                        # build OpenNext + déploiement
+```
+
+- **Clé NASA** : sans clé, le site utilise `DEMO_KEY`, limitée à quelques requêtes par heure et partagée entre tous ses
+  utilisateurs. L'image du jour risque alors d'être indisponible. En local, mettre la clé dans `.env.local` (pour `pnpm dev`)
+  et dans `.dev.vars` (pour `pnpm preview`, voir `.dev.vars.example`).
+- **URL du site** : définir `NEXT_PUBLIC_SITE_URL` (URL publique, sans `/` final) avant le build, pour le sitemap et les balises
+  Open Graph.
+- **Cache** : les pages sont servies depuis un espace KV (`NEXT_INC_CACHE_KV`) que Wrangler crée automatiquement au premier
+  déploiement.
+- **Essai local du Worker** : `pnpm preview` (build OpenNext puis serveur local sur le moteur de Cloudflare).
+- **Windows** : `.npmrc` contient `node-linker=hoisted`. Sans ce réglage, le bundle OpenNext embarque une version non
+  corrigée de Next.js et le Worker plante.

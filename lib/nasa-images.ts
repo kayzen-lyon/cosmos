@@ -33,7 +33,7 @@ export interface NasaImage {
 export async function searchNasaImages(query: string, limit = 6): Promise<NasaImage[] | null> {
   const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&keywords=${encodeURIComponent(query)}&media_type=image&page_size=40`
   try {
-    const res = await fetch(url, { next: { revalidate: 86_400 } })
+    const res = await fetch(url, { cache: "force-cache" }) // figé au build (voir app/planetes/[slug])
     if (!res.ok) return null
     const json = ResponseSchema.parse(await res.json())
     const out: NasaImage[] = []

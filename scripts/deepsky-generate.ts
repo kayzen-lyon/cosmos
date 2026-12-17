@@ -35,14 +35,17 @@ const NOMS_FR: Record<number, string> = {
   6: "Amas du Papillon",
   7: "Amas de Ptolémée",
   8: "Nébuleuse de la Lagune",
+  11: "Amas de l'Écu de Sobieski",
   13: "Grand amas d'Hercule",
   16: "Nébuleuse de l'Aigle",
   17: "Nébuleuse Oméga",
   20: "Nébuleuse Trifide",
+  24: "Petit nuage stellaire du Sagittaire",
   27: "Nébuleuse de l'Haltère",
   31: "Galaxie d'Andromède",
   33: "Galaxie du Triangle",
   42: "Grande nébuleuse d'Orion",
+  43: "Nébuleuse de De Mairan",
   44: "Amas de la Ruche",
   45: "Pléiades",
   51: "Galaxie du Tourbillon",
@@ -50,6 +53,7 @@ const NOMS_FR: Record<number, string> = {
   63: "Galaxie du Tournesol",
   64: "Galaxie de l'Œil noir",
   83: "Galaxie du Moulinet austral",
+  87: "Virgo A",
   76: "Petite nébuleuse de l'Haltère",
   81: "Galaxie de Bode",
   82: "Galaxie du Cigare",
@@ -85,11 +89,24 @@ async function main() {
       src = master
     }
     if (objets.has(m) && r.Type === "Dup") continue
+    const o = toMessier(m, src)
+    if (o) objets.set(m, o)
+  }
+
+  // M102 : OpenNGC ne l'attribue à aucun objet (identification historique discutée). La NASA (catalogue Messier de Hubble)
+  // l'identifie à la galaxie du Fuseau, NGC 5866 : on suit cette identification, signalée comme telle sur le site.
+  if (!objets.has(102)) {
+    const fuseau = byName.get("NGC5866")
+    const o = fuseau && toMessier(102, fuseau)
+    if (o) objets.set(102, { ...o, nom: "Galaxie du Fuseau (identification NASA)" })
+  }
+
+  function toMessier(m: number, src: Record<string, string>): Messier | null {
     const ra = sexaToDeg(src.RA, true)
     const dec = sexaToDeg(src.Dec, false)
-    if (ra === null || dec === null) continue
+    if (ra === null || dec === null) return null
     const ngc = src.Name.startsWith("NGC") ? `NGC ${Number(src.Name.slice(3, 7))}` : src.Name.startsWith("IC") ? `IC ${Number(src.Name.slice(2, 6))}` : null
-    objets.set(m, {
+    return {
       m,
       ngc,
       typeCode: src.Type,
@@ -98,9 +115,10 @@ async function main() {
       dec: round(dec, 4)!,
       con: src.Const || null,
       mag: round(toNum(src["V-Mag"]) ?? toNum(src["B-Mag"]), 2),
-      nom: NOMS_FR[m] ?? (src["Common names"] ? src["Common names"].split(",")[0] : null),
+      // Uniquement des noms français : un nom anglais d'OpenNGC sans équivalent établi n'est pas repris.
+      nom: NOMS_FR[m] ?? null,
       dimension: round(toNum(src.MajAx), 2),
-    })
+    }
   }
 
   const list = [...objets.values()].sort((a, b) => a.m - b.m)
