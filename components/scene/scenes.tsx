@@ -8,3 +8,8 @@ export const GalaxyViewer = dynamic(() => import("@/components/galaxy/galaxy-vie
   ssr: false,
   loading: () => <SceneLoading texte="Génération de la galaxie…" />,
 })
+
+export const SolarSystemExplorer = dynamic(() => import("@/components/solar-system/solar-system-explorer"), {
+  ssr: false,
+  loading: () => <SceneLoading texte="Calcul des positions des planètes…" />,
+})
