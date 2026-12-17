@@ -1,0 +1,65 @@
+# Cosmos
+
+Site éducatif en français pour explorer l'Univers, du Système solaire aux galaxies lointaines. Il contient des scènes 3D et ne publie que
+des données ouvertes, chacune avec sa source.
+
+Cosmos est un site indépendant : il n'est ni affilié à la NASA, à l'ESA ou aux autres organismes cités, ni approuvé par eux.
+
+## Pages
+
+| Page | Contenu | Données |
+| --- | --- | --- |
+| `/` | Galaxie spirale en 3D (vue d'artiste) et parcours | modèle procédural |
+| `/systeme-solaire` | Planètes à leur position réelle, à n'importe quelle date, avec deux échelles et des visites guidées | astronomy-engine (vérifié face à JPL Horizons) |
+| `/planetes`, `/planetes/[slug]` | Fiches MDX, globe 3D, chiffres clés, images | NASA Fact Sheets, Solar System Scope, NASA Images |
+| `/ciel` | 8 920 étoiles visibles à l'œil nu et 88 constellations | HYG v4.4, d3-celestial |
+| `/voisinage` | Étoiles à moins de 5 parsecs, en 3D | HYG v4.4 |
+| `/galaxies` | Modèle 3D réglable, catalogue de Messier, images Hubble et Webb | OpenNGC, ESA/Hubble, ESA/Webb |
+| `/exoplanetes` | Graphiques et catalogue filtrable | NASA Exoplanet Archive (pscomppars) |
+| `/echelles` | De la Terre à l'Univers observable | fiches NASA/ESA |
+| `/image-du-jour` | APOD du jour (clé côté serveur, cache 24 h, image jamais stockée) | NASA APOD |
+| `/asteroides` | Passages près de la Terre sur 7 jours, avec un lien vers la fiche JPL | NASA NeoWs, JPL SBDB |
+| `/quiz`, `/glossaire`, `/sources` | Quiz à 3 niveaux, 43 définitions, toutes les licences | — |
+
+## Démarrer
+
+```bash
+pnpm install
+cp .env.example .env.local   # puis renseigner NASA_API_KEY
+pnpm dev
+```
+
+## Données
+
+Les scripts de `scripts/` téléchargent les sources (avec un cache dans `.cache/`), les valident avec zod et écrivent `public/data/*.json`.
+Chaque fichier contient un bloc `meta` : source, licence, date d'extraction et remerciements.
+
+```bash
+pnpm data:generate     # étoiles, constellations, Messier, exoplanètes
+pnpm textures:download # textures Solar System Scope (CC BY 4.0) converties en WebP
+pnpm exoplanets:generate -- --refresh   # nouvel instantané du NASA Exoplanet Archive
+```
+
+Les fichiers dérivés de sources sous CC BY-SA (HYG, OpenNGC) restent sous CC BY-SA 4.0.
+
+## Qualité
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test        # Vitest : unités, positions comparées à JPL Horizons, glossaire, exoplanètes, NeoWs
+pnpm build
+pnpm test:e2e    # Playwright + axe (WCAG 2.1 AA) sur toutes les pages, après pnpm build
+```
+
+## Ajouter un contenu
+
+1. Ajouter la source dans `data/sources.json` (ou `data/sources-contenu.json`) avec sa licence **avant** de l'utiliser. `getSource()`
+   refuse un identifiant inconnu.
+2. Les fiches sont dans `content/planetes/*.mdx`. Le champ `sources` de leur en-tête est obligatoire.
+3. Quand une donnée manque, le site affiche « donnée non disponible » : n'invente jamais de valeur.
+
+## Déploiement (Vercel)
+
+Importer le dépôt dans Vercel, puis définir `NASA_API_KEY` et `NEXT_PUBLIC_SITE_URL` dans les variables d'environnement. Vercel Web
+Analytics, sans cookie, n'est chargé qu'en production.
