@@ -1,0 +1,100 @@
+import type { Metadata } from "next"
+import { SceneFrame } from "@/components/scene/scene-frame"
+import { SkyExplorer } from "@/components/scene/scenes"
+import { PageHeader, PageShell } from "@/components/site/page-shell"
+import { PageSources } from "@/components/site/page-sources"
+import { ConstellationsFileSchema, StarsFileSchema } from "@/lib/data-schemas"
+import { readPublicData } from "@/lib/public-data"
+import { nomAffiche } from "@/lib/stars"
+import { formatNumber, pcToLy } from "@/lib/units"
+
+export const metadata: Metadata = {
+  title: "Le ciel étoilé",
+  description: "Les 8 920 étoiles visibles à l'œil nu et les 88 constellations, d'après le catalogue HYG. Recherche, noms, distances.",
+}
+
+export default function CielPage() {
+  const stars = readPublicData("stars.json", StarsFileSchema)
+  const cons = readPublicData("constellations.json", ConstellationsFileSchema)
+  const conName = new Map(cons.constellations.map((c) => [c.id, c.nom]))
+  const brightest = stars.etoiles.slice(0, 20)
+
+  return (
+    <PageShell wide>
+      <PageHeader surtitre="Étape 03" titre="Le ciel étoilé">
+        Toutes les étoiles visibles à l&apos;œil nu dans un ciel très noir, à leur vraie place, et les 88 constellations. Clique sur une
+        étoile ou cherche-la par son nom.
+      </PageHeader>
+
+      <SceneFrame
+        label="Carte 3D du ciel"
+        className="h-[75dvh] min-h-[480px] rounded-xl border border-border"
+        fallback={<p>Les tableaux sous la carte listent les étoiles les plus brillantes et les constellations.</p>}
+      >
+        <SkyExplorer />
+      </SceneFrame>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Vue de la sphère céleste entière depuis la Terre, sans horizon ni atmosphère : une partie de ces étoiles n&apos;est jamais visible
+        depuis la France. Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Les planètes sont placées à leur
+        position du jour.
+      </p>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
+        <section aria-labelledby="brillantes">
+          <h2 id="brillantes" className="mb-3 text-2xl font-semibold">
+            Les 20 étoiles les plus brillantes
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-border">
+            <table className="w-full text-sm">
+              <caption className="sr-only">Étoiles classées par magnitude apparente (hors Soleil)</caption>
+              <thead className="bg-card text-left text-muted-foreground">
+                <tr>
+                  <th scope="col" className="p-2">Étoile</th>
+                  <th scope="col" className="p-2">Constellation</th>
+                  <th scope="col" className="p-2 text-right">Magnitude</th>
+                  <th scope="col" className="p-2 text-right">Distance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brightest.map((s) => (
+                  <tr key={`${s[0]}-${s[1]}`} className="border-t border-border">
+                    <th scope="row" className="p-2 text-left font-medium">
+                      {s[5] ? nomAffiche(s[5]) : s[6]}
+                      {s[6] && <span className="ml-2 text-xs font-normal text-muted-foreground">{s[6]}</span>}
+                    </th>
+                    <td className="p-2">{s[7] ? conName.get(s[7]) : "—"}</td>
+                    <td className="p-2 text-right font-mono">{formatNumber(s[2], 2)}</td>
+                    <td className="p-2 text-right font-mono">{s[8] === null ? "n. d." : `${formatNumber(pcToLy(s[8]), 0)} al`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Plus la magnitude est petite, plus l&apos;étoile est brillante. « al » = années-lumière. Une distance très grande est moins précise.
+          </p>
+        </section>
+
+        <section aria-labelledby="constellations">
+          <h2 id="constellations" className="mb-3 text-2xl font-semibold">
+            Les 88 constellations
+          </h2>
+          <ul className="columns-2 gap-4 text-sm sm:columns-3">
+            {[...cons.constellations]
+              .sort((a, b) => a.nom.localeCompare(b.nom, "fr"))
+              .map((c) => (
+                <li key={c.id} className="break-inside-avoid py-0.5">
+                  {c.nom} <span className="text-xs text-muted-foreground">({c.id})</span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      </div>
+
+      <PageSources
+        ids={["hyg", "d3-celestial", "astronomy-engine"]}
+        note={`Étoiles : ${stars.meta.source}, extraction du ${stars.meta.dateExtraction} — fichier dérivé public/data/stars.json sous CC BY-SA 4.0. Tracés et noms des constellations : d3-celestial (BSD-3-Clause).`}
+      />
+    </PageShell>
+  )
+}

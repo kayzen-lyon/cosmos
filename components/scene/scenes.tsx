@@ -13,3 +13,13 @@ export const SolarSystemExplorer = dynamic(() => import("@/components/solar-syst
   ssr: false,
   loading: () => <SceneLoading texte="Calcul des positions des planètes…" />,
 })
+
+export const PlanetGlobe = dynamic(() => import("@/components/planets/planet-globe"), {
+  ssr: false,
+  loading: () => <SceneLoading texte="Chargement du globe…" />,
+})
+
+export const SkyExplorer = dynamic(() => import("@/components/sky/sky-explorer"), {
+  ssr: false,
+  loading: () => <SceneLoading texte="Chargement du ciel…" />,
+})

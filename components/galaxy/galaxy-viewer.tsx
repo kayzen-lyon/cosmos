@@ -60,7 +60,8 @@ export default function GalaxyViewer({ initialShape = "spirale", showPresets = f
 
   return (
     <div ref={containerRef} className="relative h-full w-full bg-black" tabIndex={0} onKeyDown={onKeyDown} aria-describedby="galaxie-aide">
-      <Canvas camera={{ position: [6, 3, 6], fov: 70, near: 0.1, far: 1000 }} gl={{ antialias: true, preserveDrawingBuffer: true }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [6, 3, 6], fov: 70, near: 0.1, far: 1000 }} gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }} dpr={[1, 2]}>
+        <color attach="background" args={["#000"]} />
         <PerformanceMonitor onIncline={() => step(1)} onDecline={() => step(-1)} />
         <AdaptiveDpr pixelated />
         <Galaxy {...adjusted} animate={!reducedMotion} />

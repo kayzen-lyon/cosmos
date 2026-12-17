@@ -1,0 +1,119 @@
+[
+  {
+    "id": "saisons",
+    "titre": "Les saisons",
+    "description": "Suis la Terre pendant l'année 2025 et découvre que les saisons viennent de l'inclinaison de son axe, pas de sa distance au Soleil.",
+    "etapes": [
+      {
+        "date": "2025-01-04",
+        "cible": "terre",
+        "zoom": "moyen",
+        "legende": "Le 4 janvier 2025, la Terre passe au plus près du Soleil (périhélie), à environ 147 millions de km. Pourtant, c'est l'hiver dans l'hémisphère Nord : la distance n'explique donc pas les saisons."
+      },
+      {
+        "date": "2025-03-20",
+        "cible": "terre",
+        "zoom": "proche",
+        "legende": "Équinoxe de printemps le 20 mars 2025 à 9 h 01 (temps universel). Le Soleil est juste au-dessus de l'équateur : le jour et la nuit durent à peu près autant partout sur Terre."
+      },
+      {
+        "date": "2025-06-21",
+        "cible": "terre",
+        "zoom": "proche",
+        "legende": "Solstice d'été le 21 juin 2025 à 2 h 42 (temps universel). L'axe de la Terre, incliné de 23,4 degrés, penche l'hémisphère Nord vers le Soleil, qui y reçoit plus de lumière."
+      },
+      {
+        "date": "2025-07-03",
+        "cible": "terre",
+        "zoom": "moyen",
+        "legende": "Le 3 juillet 2025, la Terre est au plus loin du Soleil (aphélie). C'est pourtant l'été dans l'hémisphère Nord : c'est bien l'inclinaison de l'axe qui compte."
+      },
+      {
+        "date": "2025-09-22",
+        "cible": "terre",
+        "zoom": "proche",
+        "legende": "Équinoxe d'automne le 22 septembre 2025 à 18 h 19 (temps universel). Le Soleil repasse au-dessus de l'équateur et les deux hémisphères sont éclairés de la même façon."
+      },
+      {
+        "date": "2025-12-21",
+        "cible": "terre",
+        "zoom": "large",
+        "legende": "Solstice d'hiver le 21 décembre 2025 à 15 h 03 (temps universel). L'axe penche maintenant l'hémisphère Sud vers le Soleil : c'est l'été dans l'hémisphère Sud et l'hiver dans l'hémisphère Nord."
+      }
+    ]
+  },
+  {
+    "id": "planetes-geantes",
+    "titre": "Les planètes géantes",
+    "description": "Un tour des quatre géantes du système solaire : Jupiter, Saturne, Uranus et Neptune.",
+    "etapes": [
+      {
+        "date": "2025-06-01",
+        "cible": "soleil",
+        "zoom": "large",
+        "legende": "Au-delà de la ceinture d'astéroïdes tournent quatre planètes géantes. Jupiter et Saturne sont faites surtout de gaz, Uranus et Neptune surtout de glaces."
+      },
+      {
+        "date": "2025-06-01",
+        "cible": "jupiter",
+        "zoom": "proche",
+        "legende": "Jupiter est si grande qu'environ 1 000 Terres pourraient y tenir. Sa Grande Tache rouge est une tempête deux fois plus large que la Terre."
+      },
+      {
+        "date": "2025-06-01",
+        "cible": "saturne",
+        "zoom": "proche",
+        "legende": "Saturne est la seule planète moins dense que l'eau en moyenne. Ses anneaux de glace et de roche s'étendent jusqu'à 282 000 km de la planète."
+      },
+      {
+        "date": "2025-06-01",
+        "cible": "uranus",
+        "zoom": "proche",
+        "legende": "Uranus tourne presque couchée : son axe est incliné de 97,77 degrés. Chacun de ses pôles connaît un hiver sombre de 21 ans."
+      },
+      {
+        "date": "2025-06-01",
+        "cible": "neptune",
+        "zoom": "proche",
+        "legende": "Sur Neptune soufflent les vents les plus rapides du système solaire, à plus de 2 000 km/h. Il lui faut environ 165 ans pour faire le tour du Soleil."
+      }
+    ]
+  },
+  {
+    "id": "mars-et-la-terre",
+    "titre": "Mars et la Terre",
+    "description": "Revis plusieurs oppositions de Mars, ces moments où la planète rouge se trouve à l'opposé du Soleil vue depuis la Terre.",
+    "etapes": [
+      {
+        "date": "2003-08-28",
+        "cible": "mars",
+        "zoom": "moyen",
+        "legende": "Opposition du 28 août 2003 : Mars n'est qu'à 0,373 UA de la Terre, soit environ 56 millions de km. C'est la plus proche de toutes les oppositions entre 2003 et 2035."
+      },
+      {
+        "date": "2022-12-08",
+        "cible": "mars",
+        "zoom": "moyen",
+        "legende": "Opposition du 8 décembre 2022 : Mars est à environ 0,55 UA, soit 82 millions de km. Vue depuis la Terre, elle se trouve juste à l'opposé du Soleil."
+      },
+      {
+        "date": "2025-01-16",
+        "cible": "mars",
+        "zoom": "proche",
+        "legende": "Opposition du 16 janvier 2025 : Mars brille fort dans le ciel nocturne, à environ 96 millions de km. Environ 25 mois se sont écoulés depuis l'opposition précédente."
+      },
+      {
+        "date": "2027-02-19",
+        "cible": "mars",
+        "zoom": "moyen",
+        "legende": "Opposition du 19 février 2027 : Mars sera à 0,678 UA, environ 101 millions de km. Ce sera la plus lointaine des oppositions entre 2003 et 2035."
+      },
+      {
+        "date": "2035-09-15",
+        "cible": "mars",
+        "zoom": "large",
+        "legende": "Opposition du 15 septembre 2035 : Mars repassera à 0,382 UA, environ 57 millions de km. D'une opposition à l'autre, la distance entre les deux planètes change beaucoup."
+      }
+    ]
+  }
+]

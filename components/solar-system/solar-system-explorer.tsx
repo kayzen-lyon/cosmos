@@ -153,10 +153,11 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
     <div className="relative h-full w-full">
       <Canvas
         camera={{ position: [0, 45, 70], fov: 50, near: 0.0001, far: 20000 }}
-        gl={{ antialias: true, logarithmicDepthBuffer: true }}
+        gl={{ antialias: true, alpha: false, logarithmicDepthBuffer: true }}
         dpr={[1, 2]}
         onPointerMissed={() => select(null)}
       >
+        <color attach="background" args={["#000"]} />
         <PerformanceMonitor onDecline={() => setHd(false)} />
         <AdaptiveDpr pixelated />
         <ambientLight intensity={0.12} />

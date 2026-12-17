@@ -189,5 +189,38 @@
     "categorie": "images",
     "usage": "Image du jour, affichée avec son crédit et un lien vers l'original ; jamais stockée ni redistribuée.",
     "obligation": "Afficher le champ copyright quand il existe ; lien vers l'original."
+  },
+  {
+    "id": "next-mdx-remote",
+    "titre": "next-mdx-remote",
+    "auteur": "HashiCorp et contributeurs",
+    "url": "https://github.com/hashicorp/next-mdx-remote",
+    "licence": "MPL-2.0",
+    "licenceUrl": "https://github.com/hashicorp/next-mdx-remote/blob/main/LICENSE",
+    "categorie": "bibliotheque",
+    "usage": "Rendu des fiches rédigées en MDX.",
+    "obligation": "Bibliothèque utilisée sans modification ; code source disponible à l'adresse indiquée."
+  },
+  {
+    "id": "nasa-neows",
+    "titre": "NASA Near Earth Object Web Service (NeoWs)",
+    "auteur": "NASA / JPL Center for Near Earth Object Studies, via api.nasa.gov",
+    "url": "https://api.nasa.gov/",
+    "licence": "Données publiques de la NASA (pas de droit d'auteur aux États-Unis)",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "categorie": "donnees",
+    "usage": "Liste des astéroïdes passant près de la Terre dans les prochains jours, interrogée côté serveur avec un cache de 24 h.",
+    "obligation": "Citer la source ; ne pas laisser entendre une approbation de la NASA."
+  },
+  {
+    "id": "jpl-sbdb",
+    "titre": "JPL Small-Body Database",
+    "auteur": "NASA / JPL Solar System Dynamics",
+    "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
+    "licence": "Données publiques de la NASA",
+    "licenceUrl": "https://ssd.jpl.nasa.gov/",
+    "categorie": "donnees",
+    "usage": "Lien vers la fiche officielle de chaque astéroïde.",
+    "obligation": "Lien vers la fiche d'origine."
   }
 ]

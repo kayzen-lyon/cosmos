@@ -47,8 +47,9 @@ function Label({ position, text, onSelect, selected }: { position: [number, numb
   )
 }
 
-function Rings({ radius, hd }: { radius: number; hd: boolean }) {
+export function Rings({ radius, hd }: { radius: number; hd: boolean }) {
   const tex = useLoader(THREE.TextureLoader, texUrl("saturne-anneaux", hd))
+  tex.colorSpace = THREE.SRGBColorSpace
   const geometry = useMemo(() => {
     // Anneaux de Saturne : du bord interne de l'anneau C (~74 500 km) au bord externe de l'anneau A (~136 800 km),
     // rapportés au rayon équatorial (60 268 km). Le bandeau de texture est replaqué radialement.
@@ -66,12 +67,12 @@ function Rings({ radius, hd }: { radius: number; hd: boolean }) {
   }, [radius])
   return (
     <mesh geometry={geometry} rotation={[-Math.PI / 2, 0, 0]}>
-      <meshStandardMaterial map={tex} alphaMap={tex} transparent side={THREE.DoubleSide} depthWrite={false} />
+      <meshStandardMaterial map={tex} transparent side={THREE.DoubleSide} depthWrite={false} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.35} />
     </mesh>
   )
 }
 
-function TexturedSphere({ info, radius, hd }: { info: BodyInfo; radius: number; hd: boolean }) {
+export function TexturedSphere({ info, radius, hd }: { info: BodyInfo; radius: number; hd: boolean }) {
   const map = useLoader(THREE.TextureLoader, texUrl(info.texture!, hd))
   map.colorSpace = THREE.SRGBColorSpace
   return (
@@ -82,7 +83,7 @@ function TexturedSphere({ info, radius, hd }: { info: BodyInfo; radius: number; 
   )
 }
 
-function Clouds({ radius, hd }: { radius: number; hd: boolean }) {
+export function Clouds({ radius, hd }: { radius: number; hd: boolean }) {
   const map = useLoader(THREE.TextureLoader, texUrl("terre-nuages", hd))
   return (
     <mesh>
