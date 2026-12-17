@@ -80,3 +80,18 @@ pnpm run deploy                        # build OpenNext + déploiement
 - **Essai local du Worker** : `pnpm preview` (build OpenNext puis serveur local sur le moteur de Cloudflare).
 - **Windows** : `.npmrc` contient `node-linker=hoisted`. Sans ce réglage, le bundle OpenNext embarque une version non
   corrigée de Next.js et le Worker plante.
+
+## Licence
+
+Le **code** du projet est sous licence [MIT](LICENSE).
+
+Les **données et images** incluses gardent leur propre licence, détaillée dans `data/sources.json` et sur la page `/sources` :
+
+- `public/data/` : catalogues HYG et OpenNGC sous **CC BY-SA 4.0** (les fichiers dérivés restent sous CC BY-SA 4.0),
+  archive des exoplanètes de la NASA (usage libre avec remerciement).
+- `public/textures/` : textures Solar System Scope sous **CC BY 4.0** ; mosaïques de Pluton et Cérès de l'USGS (domaine public,
+  citer les auteurs).
+- Les images ESA/Hubble, ESA/Webb et APOD ne sont pas stockées dans le dépôt : elles sont affichées depuis leur site
+  d'origine avec leur crédit.
+
+Ce site n'est ni affilié à la NASA, ni approuvé par elle.
