@@ -1,0 +1,31 @@
+export interface NavItem {
+  href: string
+  titre: string
+  description: string
+}
+
+/** Parcours « du proche au lointain », dans l'ordre de lecture conseillé. */
+export const PARCOURS: NavItem[] = [
+  { href: "/systeme-solaire", titre: "Système solaire", description: "Les planètes à leur vraie position, à la date de ton choix." },
+  { href: "/planetes", titre: "Planètes", description: "Une fiche pour chaque planète, avec Pluton et Cérès." },
+  { href: "/ciel", titre: "Le ciel", description: "Les étoiles visibles à l'œil nu et les 88 constellations." },
+  { href: "/voisinage", titre: "Voisinage", description: "Les étoiles les plus proches du Soleil, en 3D." },
+  { href: "/galaxies", titre: "Galaxies", description: "Spirales, elliptiques, irrégulières… et la Voie lactée." },
+  { href: "/exoplanetes", titre: "Exoplanètes", description: "Des milliers de planètes autour d'autres étoiles." },
+  { href: "/echelles", titre: "Échelles", description: "De la Terre à l'Univers observable, par puissances de 10." },
+]
+
+export const OUTILS: NavItem[] = [
+  { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
+  { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur trois niveaux." },
+  { href: "/glossaire", titre: "Glossaire", description: "Les mots de l'astronomie expliqués simplement." },
+  { href: "/sources", titre: "Sources", description: "Toutes les données, images et licences utilisées." },
+]
+
+export const SITE = {
+  nom: "Cosmos",
+  slogan: "Explorer l'Univers, du Système solaire aux galaxies lointaines",
+  description:
+    "Site éducatif en français pour découvrir le Système solaire, les étoiles, les galaxies et les exoplanètes, avec des scènes 3D et des données ouvertes sourcées.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+}

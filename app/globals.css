@@ -2,83 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
+/*
+ * Thème « espace » : un seul thème sombre.
+ * Contrastes vérifiés (WCAG AA) : foreground/background ≈ 16:1, muted-foreground/background ≈ 8:1,
+ * primary/background ≈ 10:1, accent/background ≈ 9:1.
+ */
 @layer base {
   :root {
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 232 38% 5%;
+    --foreground: 40 25% 94%;
+    --card: 230 32% 9%;
+    --card-foreground: 40 25% 94%;
+    --popover: 230 32% 9%;
+    --popover-foreground: 40 25% 94%;
+    --primary: 38 92% 62%;
+    --primary-foreground: 232 38% 7%;
+    --secondary: 230 24% 15%;
+    --secondary-foreground: 40 25% 94%;
+    --muted: 230 24% 14%;
+    --muted-foreground: 226 18% 72%;
+    --accent: 188 78% 62%;
+    --accent-foreground: 232 38% 7%;
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 232 38% 7%;
+    --border: 230 22% 20%;
+    --input: 230 22% 22%;
+    --ring: 38 92% 62%;
+    --chart-1: 38 92% 62%;
+    --chart-2: 188 78% 62%;
+    --chart-3: 280 70% 72%;
+    --chart-4: 140 55% 60%;
+    --chart-5: 8 80% 66%;
+    --radius: 0.75rem;
+    --header-h: 4rem;
+    --sidebar-background: 230 32% 9%;
+    --sidebar-foreground: 40 25% 94%;
+    --sidebar-primary: 38 92% 62%;
+    --sidebar-primary-foreground: 232 38% 7%;
+    --sidebar-accent: 230 24% 15%;
+    --sidebar-accent-foreground: 40 25% 94%;
+    --sidebar-border: 230 22% 20%;
+    --sidebar-ring: 38 92% 62%;
+    color-scheme: dark;
   }
 }
 
@@ -86,7 +51,91 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "kern";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Fond étoilé léger pour les pages de contenu (CSS pur, aucune donnée). */
+  .bg-starfield {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, hsl(0 0% 100% / 0.55), transparent 60%),
+      radial-gradient(1px 1px at 78% 12%, hsl(0 0% 100% / 0.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 42% 64%, hsl(40 80% 85% / 0.5), transparent 60%),
+      radial-gradient(1px 1px at 88% 78%, hsl(200 80% 85% / 0.45), transparent 60%),
+      radial-gradient(1px 1px at 24% 86%, hsl(0 0% 100% / 0.35), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(232 60% 18% / 0.9), transparent 70%);
+  }
+}
+
+/* Texte long (fiches MDX, pages explicatives). */
+@layer components {
+  .prose-cosmos {
+    @apply text-[1.0625rem] leading-relaxed text-foreground/90;
+    max-width: 68ch;
+  }
+  .prose-cosmos h2 {
+    @apply mt-10 mb-3 text-2xl font-semibold text-foreground;
+  }
+  .prose-cosmos h3 {
+    @apply mt-8 mb-2 text-xl font-semibold text-foreground;
+  }
+  .prose-cosmos p {
+    @apply my-4 text-pretty;
+  }
+  .prose-cosmos ul {
+    @apply my-4 list-disc pl-6 space-y-1;
+  }
+  .prose-cosmos ol {
+    @apply my-4 list-decimal pl-6 space-y-1;
+  }
+  .prose-cosmos strong {
+    @apply font-semibold text-foreground;
+  }
+  .prose-cosmos a {
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .prose-cosmos a.lien-glossaire {
+    @apply text-foreground decoration-dotted decoration-accent/70 hover:text-accent;
+  }
+  .prose-cosmos blockquote {
+    @apply my-6 border-l-2 border-primary/60 pl-4 italic text-muted-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

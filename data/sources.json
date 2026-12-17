@@ -1,0 +1,193 @@
+[
+  {
+    "id": "threejs",
+    "titre": "three.js",
+    "auteur": "three.js authors",
+    "url": "https://github.com/mrdoob/three.js",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+    "categorie": "bibliotheque",
+    "usage": "Rendu 3D WebGL de toutes les scènes.",
+    "obligation": "Conserver la notice de copyright MIT."
+  },
+  {
+    "id": "react-three",
+    "titre": "React Three Fiber et drei",
+    "auteur": "Poimandres",
+    "url": "https://github.com/pmndrs/react-three-fiber",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/pmndrs/react-three-fiber/blob/master/LICENSE",
+    "categorie": "bibliotheque",
+    "usage": "Intégration de three.js dans React, contrôles de caméra, utilitaires de performance.",
+    "obligation": "Conserver la notice de copyright MIT."
+  },
+  {
+    "id": "astronomy-engine",
+    "titre": "Astronomy Engine",
+    "auteur": "Don Cross",
+    "url": "https://github.com/cosinekitty/astronomy",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/cosinekitty/astronomy/blob/master/LICENSE",
+    "categorie": "bibliotheque",
+    "usage": "Calcul des positions héliocentriques des planètes à une date donnée.",
+    "obligation": "Conserver la notice de copyright MIT.",
+    "notice": "MIT License — Copyright (c) 2019-2025 Don Cross"
+  },
+  {
+    "id": "recharts",
+    "titre": "Recharts",
+    "auteur": "Recharts Group",
+    "url": "https://github.com/recharts/recharts",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/recharts/recharts/blob/master/LICENSE",
+    "categorie": "bibliotheque",
+    "usage": "Graphiques de la page Exoplanètes.",
+    "obligation": "Conserver la notice de copyright MIT."
+  },
+  {
+    "id": "template-v0",
+    "titre": "Template « 3-d-galaxy-page » (v0)",
+    "auteur": "Vercel v0 (gabarit fourni par le porteur du projet)",
+    "url": "https://v0.app",
+    "licence": "Gabarit fourni au projet (conditions d'utilisation de v0)",
+    "licenceUrl": "https://vercel.com/legal/terms",
+    "categorie": "bibliotheque",
+    "usage": "Point de départ du projet : galaxie procédurale de la page d'accueil et composants shadcn/ui.",
+    "obligation": "Aucune notice spécifique fournie avec le gabarit."
+  },
+  {
+    "id": "shadcn-ui",
+    "titre": "shadcn/ui",
+    "auteur": "shadcn",
+    "url": "https://github.com/shadcn-ui/ui",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md",
+    "categorie": "bibliotheque",
+    "usage": "Composants d'interface (boutons, curseurs, onglets…).",
+    "obligation": "Conserver la notice de copyright MIT."
+  },
+  {
+    "id": "hyg",
+    "titre": "HYG Database v4.4",
+    "auteur": "David Nash (astronexus)",
+    "url": "https://codeberg.org/astronexus/hyg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "categorie": "donnees",
+    "usage": "Positions, magnitudes, distances et types spectraux des étoiles (pages Ciel et Voisinage).",
+    "obligation": "Créditer l'auteur ; les fichiers dérivés public/data/stars.json et public/data/voisinage.json sont diffusés sous la même licence CC BY-SA 4.0."
+  },
+  {
+    "id": "d3-celestial",
+    "titre": "d3-celestial",
+    "auteur": "Olaf Frohn",
+    "url": "https://github.com/ofrohn/d3-celestial",
+    "licence": "BSD-3-Clause",
+    "licenceUrl": "https://github.com/ofrohn/d3-celestial/blob/master/LICENSE",
+    "categorie": "donnees",
+    "usage": "Tracés des constellations (constellations.lines.json) et noms français (constellations.json).",
+    "obligation": "Reproduire la notice BSD ci-dessous.",
+    "notice": "Copyright (c) 2015, Olaf Frohn. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+  },
+  {
+    "id": "openngc",
+    "titre": "OpenNGC",
+    "auteur": "Mattia Verga",
+    "url": "https://github.com/mattiaverga/OpenNGC",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "categorie": "donnees",
+    "usage": "Positions, types et magnitudes des objets du catalogue de Messier (page Galaxies).",
+    "obligation": "Créditer l'auteur ; public/data/messier.json est diffusé sous CC BY-SA 4.0 ; remerciements aux bases sources ci-dessous.",
+    "notice": "OpenNGC a été construit à partir de : NASA/IPAC Extragalactic Database (NED) — « This research has made use of the NASA/IPAC Extragalactic Database (NED) which is operated by the Jet Propulsion Laboratory, California Institute of Technology, under contract with the National Aeronautics and Space Administration. » ; HyperLEDA — « We acknowledge the usage of the HyperLeda database (http://leda.univ-lyon1.fr) » ; SIMBAD — « This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France » ; HEASARC ; positions et notes NGC/IC de Harold Corwin."
+  },
+  {
+    "id": "nasa-exoplanet-archive",
+    "titre": "NASA Exoplanet Archive — table Planetary Systems Composite Parameters (pscomppars)",
+    "auteur": "NASA Exoplanet Science Institute (Caltech/IPAC)",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "licence": "Usage libre avec remerciement",
+    "licenceUrl": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+    "categorie": "donnees",
+    "usage": "Liste des exoplanètes confirmées (page Exoplanètes).",
+    "obligation": "Afficher la phrase de remerciement et la date de l'instantané.",
+    "notice": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+  },
+  {
+    "id": "nasa-factsheet",
+    "titre": "NASA Planetary Fact Sheets (NSSDCA)",
+    "auteur": "David R. Williams, NASA Goddard Space Flight Center",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "licence": "Domaine public (œuvre du gouvernement des États-Unis)",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "categorie": "donnees",
+    "usage": "Chiffres clés des planètes, de Pluton et de Cérès.",
+    "obligation": "Citer la source ; ne pas suggérer un soutien de la NASA."
+  },
+  {
+    "id": "jpl-horizons",
+    "titre": "JPL Horizons System",
+    "auteur": "NASA Jet Propulsion Laboratory, Solar System Dynamics",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "licence": "Données publiques (gouvernement des États-Unis)",
+    "licenceUrl": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+    "categorie": "donnees",
+    "usage": "Éphémérides de référence pour vérifier les positions calculées (tests automatisés).",
+    "obligation": "Citer la source."
+  },
+  {
+    "id": "solar-system-scope",
+    "titre": "Solar System Scope — textures des planètes",
+    "auteur": "INOVE / Solar System Scope",
+    "url": "https://www.solarsystemscope.com/textures/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "categorie": "images",
+    "usage": "Textures des globes du Soleil, des planètes et de la Lune (converties en WebP).",
+    "obligation": "Créditer « Solar System Scope (CC BY 4.0) »."
+  },
+  {
+    "id": "nasa-images",
+    "titre": "NASA Image and Video Library",
+    "auteur": "NASA",
+    "url": "https://images.nasa.gov/",
+    "licence": "En général non soumis au droit d'auteur — crédit propre à chaque image",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "categorie": "images",
+    "usage": "Galeries d'images des fiches planètes (affichées depuis images-api.nasa.gov, non stockées).",
+    "obligation": "Afficher le crédit de chaque image ; ne jamais utiliser le logo NASA ni suggérer un soutien de la NASA."
+  },
+  {
+    "id": "esa-hubble",
+    "titre": "ESA/Hubble",
+    "auteur": "ESA/Hubble & NASA",
+    "url": "https://esahubble.org/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://esahubble.org/copyright/",
+    "categorie": "images",
+    "usage": "Images de galaxies et nébuleuses (page Galaxies).",
+    "obligation": "Afficher le crédit exact sous chaque image."
+  },
+  {
+    "id": "esa-webb",
+    "titre": "ESA/Webb",
+    "auteur": "ESA/Webb, NASA & CSA",
+    "url": "https://esawebb.org/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://esawebb.org/copyright/",
+    "categorie": "images",
+    "usage": "Images du télescope spatial James Webb (page Galaxies).",
+    "obligation": "Afficher le crédit exact sous chaque image."
+  },
+  {
+    "id": "nasa-apod",
+    "titre": "NASA Astronomy Picture of the Day (APOD)",
+    "auteur": "NASA / Michigan Technological University — droits propres à chaque image",
+    "url": "https://apod.nasa.gov/",
+    "licence": "Variable : souvent © du photographe",
+    "licenceUrl": "https://apod.nasa.gov/apod/lib/about_apod.html",
+    "categorie": "images",
+    "usage": "Image du jour, affichée avec son crédit et un lien vers l'original ; jamais stockée ni redistribuée.",
+    "obligation": "Afficher le champ copyright quand il existe ; lien vers l'original."
+  }
+]

@@ -1,169 +1,82 @@
-"use client"
+import Link from "next/link"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SceneFrame } from "@/components/scene/scene-frame"
+import { GalaxyViewer } from "@/components/scene/scenes"
+import { OUTILS, PARCOURS } from "@/lib/nav"
 
-import { Canvas } from "@react-three/fiber"
-import { Environment, Stars } from "@react-three/drei"
-import { Suspense, useState, useEffect } from "react"
-import { Galaxy } from "@/components/galaxy"
-import { GalaxyControls } from "@/components/galaxy-controls"
-import { LoadingScreen } from "@/components/loading-screen"
-import { ConstellationOverlay } from "@/components/constellation-overlay"
-import { StarLabels } from "@/components/star-labels"
-import { UIOverlay } from "@/components/ui-overlay"
-import { CameraControls } from "@/components/camera-controls"
-import type * as THREE from "three"
-
-export default function GalaxyViewer() {
-  const [galaxyParams, setGalaxyParams] = useState({
-    count: 100000,
-    size: 0.01,
-    radius: 5,
-    branches: 4,
-    spin: 1,
-    randomness: 0.2,
-    randomnessPower: 3,
-    insideColor: "#ff6030",
-    outsideColor: "#1b3984",
-  })
-
-  const [autoRotate, setAutoRotate] = useState(false)
-  const [showConstellations, setShowConstellations] = useState(false)
-  const [showStarLabels, setShowStarLabels] = useState(false)
-  const [qualityMode, setQualityMode] = useState<"high" | "medium" | "low">("high")
-  const [cameraPosition, setCameraPosition] = useState<THREE.Vector3>()
-  const [cameraTarget, setCameraTarget] = useState<THREE.Vector3>()
-
-  const handleScreenshot = () => {
-    const canvas = document.querySelector("canvas")
-    if (canvas) {
-      const link = document.createElement("a")
-      link.download = `galaxy-${Date.now()}.png`
-      link.href = canvas.toDataURL()
-      link.click()
-    }
-  }
-
-  const handleToggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen()
-    } else {
-      document.exitFullscreen()
-    }
-  }
-
-  const handleResetView = () => {
-    // This will be handled by the camera controls
-  }
-
-  const handleCameraChange = (position: THREE.Vector3, target: THREE.Vector3) => {
-    setCameraPosition(position)
-    setCameraTarget(target)
-  }
-
-  // Adjust galaxy count based on quality
-  const adjustedParams = {
-    ...galaxyParams,
-    count:
-      qualityMode === "high"
-        ? galaxyParams.count
-        : qualityMode === "medium"
-          ? Math.floor(galaxyParams.count * 0.6)
-          : Math.floor(galaxyParams.count * 0.3),
-  }
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      switch (event.key.toLowerCase()) {
-        case "r":
-          handleResetView()
-          break
-        case "s":
-          handleScreenshot()
-          break
-        case "f":
-          handleToggleFullscreen()
-          break
-        case "a":
-          setAutoRotate(!autoRotate)
-          break
-        case "c":
-          setShowConstellations(!showConstellations)
-          break
-        case "l":
-          setShowStarLabels(!showStarLabels)
-          break
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [autoRotate, showConstellations, showStarLabels])
-
+export default function Accueil() {
   return (
-    <div className="w-full h-screen bg-black relative">
-      <Canvas
-        camera={{
-          position: [6, 3, 6],
-          fov: 75,
-          near: 0.1,
-          far: 1000,
-        }}
-        gl={{ antialias: true }}
-      >
-        <Suspense fallback={null}>
-          {/* Lighting */}
-          <ambientLight intensity={0.1} />
-          <pointLight position={[0, 0, 0]} intensity={0.5} color="#ffffff" />
+    <>
+      <main id="contenu">
+        <div className="relative h-dvh pt-[var(--header-h)]">
+          <SceneFrame
+            label="Galaxie spirale en 3D (vue d'artiste)"
+            className="h-full"
+            fallback={<p>Une galaxie spirale est un disque d&apos;étoiles aux bras enroulés autour d&apos;un bulbe central.</p>}
+          >
+            <GalaxyViewer />
+          </SceneFrame>
 
-          {/* Environment */}
-          <Environment preset="night" />
-          <Stars radius={300} depth={60} count={5000} factor={7} saturation={0} fade />
-
-          {/* Galaxy */}
-          <Galaxy {...adjustedParams} />
-          <ConstellationOverlay visible={showConstellations} />
-          <StarLabels visible={showStarLabels} />
-
-          {/* Controls */}
-          <CameraControls autoRotate={autoRotate} onCameraChange={handleCameraChange} />
-        </Suspense>
-      </Canvas>
-
-      {/* UI Overlay */}
-      <UIOverlay
-        onResetView={handleResetView}
-        onScreenshot={handleScreenshot}
-        onToggleFullscreen={handleToggleFullscreen}
-        cameraPosition={cameraPosition}
-        cameraTarget={cameraTarget}
-      />
-
-      {/* UI Controls */}
-      <GalaxyControls
-        params={galaxyParams}
-        onChange={setGalaxyParams}
-        onAutoRotateChange={setAutoRotate}
-        onConstellationsChange={setShowConstellations}
-        onStarLabelsChange={setShowStarLabels}
-        onQualityChange={setQualityMode}
-      />
-
-      {/* Loading Screen */}
-      <Suspense fallback={<LoadingScreen />}>
-        <div />
-      </Suspense>
-
-      {/* Info Panel */}
-      <div className="absolute top-4 left-4 text-white bg-black/50 backdrop-blur-sm rounded-lg p-4 max-w-sm">
-        <h1 className="text-xl font-bold mb-2">Milky Way Galaxy Viewer</h1>
-        <p className="text-sm text-gray-300 mb-2">
-          Explore our galaxy in 3D space with realistic spiral structure and star distribution.
-        </p>
-        <div className="text-xs text-gray-400">
-          <p>• Drag to rotate view</p>
-          <p>• Scroll to zoom in/out</p>
-          <p>• Right-click + drag to pan</p>
+          <div className="pointer-events-none absolute left-4 right-4 top-[calc(var(--header-h)+1rem)] sm:left-6">
+            <div className="pointer-events-auto max-w-lg space-y-3 rounded-xl border border-border/60 bg-background/70 p-5 backdrop-blur-md">
+              <h1 className="text-3xl font-semibold sm:text-4xl">Explorer l&apos;Univers, du plus proche au plus lointain</h1>
+              <p className="text-muted-foreground">
+                Des planètes à leur vraie position, le ciel étoilé réel, des milliers d&apos;exoplanètes : chaque donnée vient d&apos;une source
+                ouverte et citée.
+              </p>
+              <p className="rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-sm">
+                <strong>Vue d&apos;artiste, modèle simplifié</strong> — cette galaxie est générée par ordinateur ; ce n&apos;est pas une carte de
+                la Voie lactée.
+              </p>
+              <Link
+                href="/systeme-solaire"
+                className="inline-flex items-center rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                Commencer par le Système solaire →
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+
+        <section aria-labelledby="parcours-titre" className="bg-starfield">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+            <h2 id="parcours-titre" className="mb-2 text-3xl font-semibold">
+              Le parcours
+            </h2>
+            <p className="mb-8 max-w-2xl text-muted-foreground">
+              Sept étapes, de notre voisinage immédiat jusqu&apos;aux limites de l&apos;Univers observable. Tu peux les suivre dans l&apos;ordre
+              ou piocher.
+            </p>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {PARCOURS.map((p, i) => (
+                <li key={p.href}>
+                  <Link
+                    href={p.href}
+                    className="group block h-full rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/60"
+                  >
+                    <span className="font-mono text-xs text-primary">Étape {String(i + 1).padStart(2, "0")}</span>
+                    <span className="mt-1 block font-display text-xl font-semibold group-hover:text-primary">{p.titre}</span>
+                    <span className="mt-2 block text-sm text-muted-foreground">{p.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <h2 className="mb-4 mt-14 text-2xl font-semibold">Et aussi</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {OUTILS.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className="block h-full rounded-xl border border-border p-5 hover:border-accent/60">
+                    <span className="block font-semibold">{p.titre}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{p.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   )
 }

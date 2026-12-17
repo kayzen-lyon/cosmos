@@ -1,42 +1,30 @@
 "use client"
 
-import { useRef } from "react"
-import { useFrame, useThree } from "@react-three/fiber"
+import type { ComponentRef, RefObject } from "react"
 import { OrbitControls as DreiOrbitControls } from "@react-three/drei"
-import type * as THREE from "three"
+
+export type OrbitControlsHandle = ComponentRef<typeof DreiOrbitControls>
 
 interface CameraControlsProps {
   autoRotate: boolean
-  onCameraChange?: (position: THREE.Vector3, target: THREE.Vector3) => void
+  controlsRef: RefObject<OrbitControlsHandle | null>
+  minDistance?: number
+  maxDistance?: number
 }
 
-export function CameraControls({ autoRotate, onCameraChange }: CameraControlsProps) {
-  const controlsRef = useRef<any>()
-  const { camera } = useThree()
-
-  useFrame(() => {
-    if (controlsRef.current && onCameraChange) {
-      onCameraChange(camera.position, controlsRef.current.target)
-    }
-  })
-
-  const resetView = () => {
-    if (controlsRef.current) {
-      controlsRef.current.reset()
-    }
-  }
-
+export function CameraControls({ autoRotate, controlsRef, minDistance = 2, maxDistance = 50 }: CameraControlsProps) {
   return (
     <DreiOrbitControls
       ref={controlsRef}
-      enablePan={true}
-      enableZoom={true}
-      enableRotate={true}
-      minDistance={2}
-      maxDistance={50}
+      makeDefault
+      enablePan
+      enableZoom
+      enableRotate
+      minDistance={minDistance}
+      maxDistance={maxDistance}
       autoRotate={autoRotate}
       autoRotateSpeed={0.3}
-      enableDamping={true}
+      enableDamping
       dampingFactor={0.05}
     />
   )
