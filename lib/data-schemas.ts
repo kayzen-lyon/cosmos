@@ -73,7 +73,18 @@ export const MessierFileSchema = z.object({ meta: MetaSchema, objets: z.array(Me
 export type MessierFile = z.infer<typeof MessierFileSchema>
 
 /** Exoplanète : [nom, étoile hôte, méthode, année, période (j), rayon (R⊕), masse (M⊕), distance (pc), température d'équilibre (K), flux reçu (Terre = 1)] */
-export const ExoplanetRowSchema = z.tuple([z.string(), z.string(), z.string(), z.number().int(), optNum, optNum, optNum, optNum, optNum, optNum])
+export const ExoplanetRowSchema = z.tuple([
+  z.string(),
+  z.string(),
+  z.string(),
+  z.number().int(),
+  optNum,
+  optNum,
+  optNum,
+  optNum,
+  optNum,
+  optNum,
+])
 export type ExoplanetRow = z.infer<typeof ExoplanetRowSchema>
 export const ExoplanetsFileSchema = z.object({
   meta: MetaSchema,

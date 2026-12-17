@@ -76,7 +76,11 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
 
         <div className="space-y-6">
           <figure>
-            <SceneFrame label={`Globe 3D de ${p.nom}`} className="aspect-square rounded-xl border border-border" fallback={<p>Globe 3D indisponible.</p>}>
+            <SceneFrame
+              label={`Globe 3D de ${p.nom}`}
+              className="aspect-square rounded-xl border border-border"
+              fallback={<p>Globe 3D indisponible.</p>}
+            >
               <PlanetGlobe slug={slug} obliquite={p.chiffres.obliquite} />
             </SceneFrame>
             <figcaption className="mt-2 text-xs text-muted-foreground">
@@ -102,8 +106,11 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
               ))}
             </dl>
             <p className="mt-3 text-xs text-muted-foreground">
-              Source : <a href={p.source.url} className="underline">NASA Planetary Fact Sheet</a>, relevé le {PLANETS_META.dateExtraction}.{" "}
-              {p.source.note}
+              Source :{" "}
+              <a href={p.source.url} className="underline">
+                NASA Planetary Fact Sheet
+              </a>
+              , relevé le {PLANETS_META.dateExtraction}. {p.source.note}
             </p>
           </section>
         </div>
@@ -133,8 +140,8 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
           Images de la NASA
         </h2>
         <p className="mb-4 text-sm text-muted-foreground">
-          Sélection automatique dans la NASA Image and Video Library (titres originaux en anglais). Les images sont affichées depuis le site de
-          la NASA, avec le crédit fourni pour chacune.
+          Sélection automatique dans la NASA Image and Video Library (titres originaux en anglais). Les images sont affichées depuis le site
+          de la NASA, avec le crédit fourni pour chacune.
         </p>
         {images === null ? (
           <p className="text-muted-foreground">Galerie momentanément indisponible (le service de la NASA n&apos;a pas répondu).</p>
@@ -148,7 +155,13 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
                   {/* eslint-disable-next-line @next/next/no-img-element -- image distante affichée sans stockage ni transformation */}
                   <img src={img.apercu} alt={img.titre} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                   <figcaption className="p-3 text-xs">
-                    <a href={img.page} className="font-medium text-foreground underline underline-offset-4" rel="noopener noreferrer" target="_blank" lang="en">
+                    <a
+                      href={img.page}
+                      className="font-medium text-foreground underline underline-offset-4"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      lang="en"
+                    >
                       {img.titre}
                     </a>
                     <span className="mt-1 block text-muted-foreground">
@@ -178,7 +191,11 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
         )}
       </nav>
 
-      <PageSources ids={[...new Set([...(fiche?.frontmatter.sources ?? []), "nasa-factsheet", "nasa-images", ...(textured ? ["solar-system-scope"] : [])])]} />
+      <PageSources
+        ids={[
+          ...new Set([...(fiche?.frontmatter.sources ?? []), "nasa-factsheet", "nasa-images", ...(textured ? ["solar-system-scope"] : [])]),
+        ]}
+      />
     </PageShell>
   )
 }

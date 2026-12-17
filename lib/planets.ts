@@ -71,7 +71,11 @@ export function keyFacts(p: Planet): { label: string; valeur: string; detail?: s
       detail: c.masse !== null && p.slug !== "terre" ? `${formatNumber(c.masse / 5.97, 4)} × la Terre` : undefined,
     },
     { label: "Masse volumique moyenne", valeur: fmt(c.densite, "kg/m³", 0) },
-    { label: "Gravité à la surface", valeur: fmt(c.gravite, "m/s²", 1), detail: c.gravite !== null ? `${formatNumber(c.gravite / 9.8, 2)} × la Terre` : undefined },
+    {
+      label: "Gravité à la surface",
+      valeur: fmt(c.gravite, "m/s²", 1),
+      detail: c.gravite !== null ? `${formatNumber(c.gravite / 9.8, 2)} × la Terre` : undefined,
+    },
     {
       label: "Distance moyenne au Soleil",
       valeur:
@@ -90,7 +94,10 @@ export function keyFacts(p: Planet): { label: string; valeur: string; detail?: s
           : c.periodeAnnees !== undefined
             ? `${formatNumber(c.periodeAnnees, 2)} années terrestres`
             : ND,
-      detail: c.periodeOrbitale !== null && c.periodeOrbitale > 700 ? `≈ ${formatNumber(c.periodeOrbitale / 365.25, 1)} années terrestres` : undefined,
+      detail:
+        c.periodeOrbitale !== null && c.periodeOrbitale > 700
+          ? `≈ ${formatNumber(c.periodeOrbitale / 365.25, 1)} années terrestres`
+          : undefined,
     },
     {
       label: "Rotation sur elle-même",
@@ -102,7 +109,12 @@ export function keyFacts(p: Planet): { label: string; valeur: string; detail?: s
     { label: "Température moyenne", valeur: fmt(c.temperatureMoyenne, "°C", 0) },
     {
       label: "Pression à la surface",
-      valeur: c.pression === null ? (p.type === "gazeuse" || p.type === "glaces" ? "pas de surface solide" : ND) : `${formatNumber(c.pression, 5)} bar`,
+      valeur:
+        c.pression === null
+          ? p.type === "gazeuse" || p.type === "glaces"
+            ? "pas de surface solide"
+            : ND
+          : `${formatNumber(c.pression, 5)} bar`,
     },
     { label: "Lunes connues", valeur: c.lunes === null ? ND : formatNumber(c.lunes, 0) },
     { label: "Anneaux", valeur: c.anneaux === null ? ND : c.anneaux ? "oui" : "non" },

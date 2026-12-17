@@ -17,6 +17,7 @@ export const PARCOURS: NavItem[] = [
 
 export const OUTILS: NavItem[] = [
   { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
+  { href: "/asteroides", titre: "Astéroïdes proches", description: "Les astéroïdes qui passent près de la Terre cette semaine." },
   { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur trois niveaux." },
   { href: "/glossaire", titre: "Glossaire", description: "Les mots de l'astronomie expliqués simplement." },
   { href: "/sources", titre: "Sources", description: "Toutes les données, images et licences utilisées." },

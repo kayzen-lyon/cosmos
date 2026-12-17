@@ -89,7 +89,11 @@ export function generateGalaxy(p: GalaxyParams): { positions: Float32Array; colo
   const signedPow = () => Math.pow(rand(), p.randomnessPower) * (rand() < 0.5 ? 1 : -1)
 
   // Pour les irrégulières : quelques amas répartis au hasard.
-  const clumps = Array.from({ length: 9 }, () => [gaussian(rand) * p.radius * 0.45, gaussian(rand) * p.radius * 0.12, gaussian(rand) * p.radius * 0.35])
+  const clumps = Array.from({ length: 9 }, () => [
+    gaussian(rand) * p.radius * 0.45,
+    gaussian(rand) * p.radius * 0.12,
+    gaussian(rand) * p.radius * 0.35,
+  ])
 
   for (let i = 0; i < p.count; i++) {
     const i3 = i * 3

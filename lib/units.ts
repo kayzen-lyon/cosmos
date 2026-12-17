@@ -31,8 +31,7 @@ export const metersToKm = (m: number) => m / 1000
 /** Temps mis par la lumière pour parcourir une distance donnée en km, en secondes. */
 export const lightTravelSeconds = (km: number) => km / SPEED_OF_LIGHT_KM_S
 
-const nf = (digits: number) =>
-  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: digits, minimumFractionDigits: 0 })
+const nf = (digits: number) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: digits, minimumFractionDigits: 0 })
 
 /** Formate un nombre à la française (espace fine comme séparateur de milliers, virgule décimale). */
 export function formatNumber(value: number, digits = 2): string {

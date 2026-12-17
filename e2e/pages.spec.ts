@@ -1,0 +1,66 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, test } from "@playwright/test"
+
+const PAGES: [string, string][] = [
+  ["/", "Explorer l'Univers"],
+  ["/systeme-solaire", "Système solaire"],
+  ["/planetes", "Les planètes"],
+  ["/planetes/saturne", "Saturne"],
+  ["/ciel", "Le ciel étoilé"],
+  ["/voisinage", "Notre voisinage stellaire"],
+  ["/galaxies", "Les galaxies"],
+  ["/exoplanetes", "Les exoplanètes"],
+  ["/echelles", "Les échelles de l'Univers"],
+  ["/image-du-jour", "Image du jour"],
+  ["/asteroides", "Astéroïdes proches"],
+  ["/quiz", "Quiz"],
+  ["/glossaire", "Glossaire"],
+  ["/sources", "Sources et licences"],
+]
+
+for (const [path, titre] of PAGES) {
+  test(`${path} : titre, sources et accessibilité`, async ({ page }) => {
+    const erreurs: string[] = []
+    page.on("pageerror", (e) => erreurs.push(e.message))
+    await page.goto(path)
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(titre)
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr")
+    // Chaque page de contenu se termine par l'encadré « Sources de cette page ».
+    if (path !== "/" && path !== "/sources") await expect(page.getByRole("heading", { name: "Sources de cette page" })).toBeVisible()
+    // Les scènes WebGL sont exclues de l'analyse axe (canvas sans contenu textuel) ; leurs alternatives texte, elles, sont analysées.
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude("canvas").analyze()
+    expect(axe.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([])
+    expect(erreurs).toEqual([])
+  })
+}
+
+test("la galaxie d'accueil porte la mention « vue d'artiste »", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByText(/vue d'artiste, modèle simplifié/i).first()).toBeVisible()
+})
+
+test("le quiz donne une explication sourcée après une réponse", async ({ page }) => {
+  await page.goto("/quiz")
+  await page.getByRole("button", { name: /Débutant/ }).click()
+  await page.locator("ul li button").first().click()
+  await expect(page.getByText("Source :")).toBeVisible()
+  await expect(page.getByRole("button", { name: "Question suivante" })).toBeVisible()
+})
+
+test("aucune clé d'API dans le HTML de l'image du jour", async ({ page }) => {
+  const res = await page.goto("/image-du-jour")
+  const html = (await res?.text()) ?? ""
+  expect(html).not.toMatch(/api_key=/)
+})
+
+test("robots et sitemap", async ({ request }) => {
+  expect((await request.get("/robots.txt")).ok()).toBeTruthy()
+  const sitemap = await (await request.get("/sitemap.xml")).text()
+  expect(sitemap).toContain("/planetes/ceres")
+})
+
+test("page 404 en français", async ({ page }) => {
+  const res = await page.goto("/nexiste-pas")
+  expect(res?.status()).toBe(404)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("perdue")
+})

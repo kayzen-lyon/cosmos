@@ -222,5 +222,16 @@
     "categorie": "donnees",
     "usage": "Lien vers la fiche officielle de chaque astéroïde.",
     "obligation": "Lien vers la fiche d'origine."
+  },
+  {
+    "id": "cneos-groupes",
+    "titre": "NEO Basics — NEO Groups",
+    "auteur": "NASA / JPL Center for Near Earth Object Studies (CNEOS)",
+    "url": "https://cneos.jpl.nasa.gov/about/neo_groups.html",
+    "licence": "Données publiques de la NASA",
+    "licenceUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+    "categorie": "textes",
+    "usage": "Définition des astéroïdes « potentiellement dangereux ».",
+    "obligation": "Citer la source."
   }
 ]

@@ -15,8 +15,8 @@ export default function SystemeSolairePage() {
   return (
     <PageShell wide>
       <PageHeader surtitre="Étape 01" titre="Le Système solaire">
-        Les huit planètes et Pluton tournent autour du Soleil. Ici, leurs positions sont <strong>calculées</strong> pour la date choisie : fais
-        avancer le temps, change d&apos;échelle, clique sur une planète.
+        Les huit planètes et Pluton tournent autour du Soleil. Ici, leurs positions sont <strong>calculées</strong> pour la date choisie :
+        fais avancer le temps, change d&apos;échelle, clique sur une planète.
       </PageHeader>
 
       <SceneFrame
@@ -24,7 +24,11 @@ export default function SystemeSolairePage() {
         className="h-[78dvh] min-h-[520px] rounded-xl border border-border"
         fallback={
           <p>
-            Consulte les <Link href="/planetes" className="underline">fiches des planètes</Link> pour leurs distances au Soleil.
+            Consulte les{" "}
+            <Link href="/planetes" className="underline">
+              fiches des planètes
+            </Link>{" "}
+            pour leurs distances au Soleil.
           </p>
         }
       >
@@ -40,23 +44,36 @@ export default function SystemeSolairePage() {
             normal.
           </p>
           <p>
-            L&apos;<strong>échelle pédagogique</strong> triche, et le dit : les distances sont compressées (on utilise la racine carrée de la
-            distance) et les planètes sont grossies. Les directions, elles, restent justes.
+            L&apos;<strong>échelle pédagogique</strong> triche, et le dit : les distances sont compressées (on utilise la racine carrée de
+            la distance) et les planètes sont grossies. Les directions, elles, restent justes.
           </p>
         </section>
         <section className="prose-cosmos">
           <h2>D&apos;où viennent les positions ?</h2>
           <p>
             Elles sont calculées dans ton navigateur par la bibliothèque libre Astronomy Engine. Nous les avons comparées aux éphémérides de
-            référence du JPL (NASA) : pour la Terre au 1er janvier 2025, l&apos;écart est d&apos;environ 900 km, soit 0,2 % de la distance Terre-Lune ou 0,0006 % de la distance Terre-Soleil :
-            à l&apos;échelle du Système solaire, c&apos;est négligeable.
+            référence du JPL (NASA) : pour la Terre au 1er janvier 2025, l&apos;écart est d&apos;environ 900 km, soit 0,2 % de la distance
+            Terre-Lune ou 0,0006 % de la distance Terre-Soleil : à l&apos;échelle du Système solaire, c&apos;est négligeable.
           </p>
           <p>Les étoiles du fond sont de vraies étoiles (catalogue HYG), placées dans leur vraie direction.</p>
         </section>
       </div>
 
       <PageSources
-        ids={["astronomy-engine", "jpl-horizons", "nasa-factsheet", "solar-system-scope", "hyg", "threejs", "react-three", "imcce-saisons-2025", "imcce-oppositions", "nasa-equinoxes-solstices", "nasa-mars-opposition-2025", "nasa-apod-mars-boucle"]}
+        ids={[
+          "astronomy-engine",
+          "jpl-horizons",
+          "nasa-factsheet",
+          "solar-system-scope",
+          "hyg",
+          "threejs",
+          "react-three",
+          "imcce-saisons-2025",
+          "imcce-oppositions",
+          "nasa-equinoxes-solstices",
+          "nasa-mars-opposition-2025",
+          "nasa-apod-mars-boucle",
+        ]}
         note="Visites guidées : dates d'après l'IMCCE et la NASA. Textures des planètes : Solar System Scope (CC BY 4.0). Pluton n'a pas de texture : aucune carte globale libre et complète n'a été retenue."
       />
     </PageShell>

@@ -63,7 +63,7 @@ export function sceneDistance(au: number, mode: ScaleMode): number {
 
 /** Rayon d'affichage d'un corps. Échelle réelle : même échelle que les distances. Pédagogique : agrandi et compressé. */
 export function sceneRadius(diametreKm: number, mode: ScaleMode): number {
-  if (mode === "reelle") return ((diametreKm / 2) / 149_597_870.7) * REAL_UNITS_PER_AU
+  if (mode === "reelle") return (diametreKm / 2 / 149_597_870.7) * REAL_UNITS_PER_AU
   return 0.25 + Math.pow(diametreKm / 12756, 0.45) * 0.45
 }
 

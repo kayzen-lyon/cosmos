@@ -32,6 +32,8 @@ export const TYPES: Record<string, string> = {
 /** Noms usuels français des objets les plus connus (les autres gardent le nom commun d'OpenNGC). */
 const NOMS_FR: Record<number, string> = {
   1: "Nébuleuse du Crabe",
+  6: "Amas du Papillon",
+  7: "Amas de Ptolémée",
   8: "Nébuleuse de la Lagune",
   13: "Grand amas d'Hercule",
   16: "Nébuleuse de l'Aigle",
@@ -45,8 +47,13 @@ const NOMS_FR: Record<number, string> = {
   45: "Pléiades",
   51: "Galaxie du Tourbillon",
   57: "Nébuleuse annulaire de la Lyre",
+  63: "Galaxie du Tournesol",
+  64: "Galaxie de l'Œil noir",
+  83: "Galaxie du Moulinet austral",
+  76: "Petite nébuleuse de l'Haltère",
   81: "Galaxie de Bode",
   82: "Galaxie du Cigare",
+  97: "Nébuleuse du Hibou",
   101: "Galaxie du Moulinet",
   104: "Galaxie du Sombrero",
 }

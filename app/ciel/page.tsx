@@ -35,8 +35,8 @@ export default function CielPage() {
       </SceneFrame>
       <p className="mt-2 text-xs text-muted-foreground">
         Vue de la sphère céleste entière depuis la Terre, sans horizon ni atmosphère : une partie de ces étoiles n&apos;est jamais visible
-        depuis la France. Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Les planètes sont placées à leur
-        position du jour.
+        depuis la France. Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Les planètes sont placées à
+        leur position du jour.
       </p>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
@@ -49,10 +49,18 @@ export default function CielPage() {
               <caption className="sr-only">Étoiles classées par magnitude apparente (hors Soleil)</caption>
               <thead className="bg-card text-left text-muted-foreground">
                 <tr>
-                  <th scope="col" className="p-2">Étoile</th>
-                  <th scope="col" className="p-2">Constellation</th>
-                  <th scope="col" className="p-2 text-right">Magnitude</th>
-                  <th scope="col" className="p-2 text-right">Distance</th>
+                  <th scope="col" className="p-2">
+                    Étoile
+                  </th>
+                  <th scope="col" className="p-2">
+                    Constellation
+                  </th>
+                  <th scope="col" className="p-2 text-right">
+                    Magnitude
+                  </th>
+                  <th scope="col" className="p-2 text-right">
+                    Distance
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -71,7 +79,8 @@ export default function CielPage() {
             </table>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Plus la magnitude est petite, plus l&apos;étoile est brillante. « al » = années-lumière. Une distance très grande est moins précise.
+            Plus la magnitude est petite, plus l&apos;étoile est brillante. « al » = années-lumière. Une distance très grande est moins
+            précise.
           </p>
         </section>
 

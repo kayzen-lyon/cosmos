@@ -13,9 +13,7 @@ export const FicheFrontmatterSchema = z.object({
   slug: z.string(),
   categorie: z.string(),
   accroche: z.string(),
-  missions: z
-    .array(z.object({ nom: z.string(), agence: z.string(), annee: z.number().int(), description: z.string() }))
-    .default([]),
+  missions: z.array(z.object({ nom: z.string(), agence: z.string(), annee: z.number().int(), description: z.string() })).default([]),
   sources: z.array(z.string()).min(1),
 })
 export type FicheFrontmatter = z.infer<typeof FicheFrontmatterSchema>

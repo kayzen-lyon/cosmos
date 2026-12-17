@@ -23,3 +23,8 @@ export const SkyExplorer = dynamic(() => import("@/components/sky/sky-explorer")
   ssr: false,
   loading: () => <SceneLoading texte="Chargement du ciel…" />,
 })
+
+export const NeighborhoodViewer = dynamic(() => import("@/components/neighborhood/neighborhood-viewer"), {
+  ssr: false,
+  loading: () => <SceneLoading texte="Placement des étoiles voisines…" />,
+})

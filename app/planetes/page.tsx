@@ -23,11 +23,18 @@ export default function PlanetesPage() {
           const t = thumb(p.slug)
           return (
             <li key={p.slug}>
-              <Link href={`/planetes/${p.slug}`} className="group block h-full rounded-xl border border-border bg-card/70 p-4 hover:border-primary/60">
+              <Link
+                href={`/planetes/${p.slug}`}
+                className="group block h-full rounded-xl border border-border bg-card/70 p-4 hover:border-primary/60"
+              >
                 <div
                   aria-hidden
                   className="mx-auto mb-3 aspect-square w-24 rounded-full shadow-[inset_-12px_-8px_24px_rgba(0,0,0,0.75)]"
-                  style={t ? { backgroundImage: `url(${t})`, backgroundSize: "200% 100%", backgroundPosition: "30% 50%" } : { background: p.slug === "pluton" ? "#c9b8a3" : "#8d8a86" }}
+                  style={
+                    t
+                      ? { backgroundImage: `url(${t})`, backgroundSize: "200% 100%", backgroundPosition: "30% 50%" }
+                      : { background: p.slug === "pluton" ? "#c9b8a3" : "#8d8a86" }
+                  }
                 />
                 <span className="block font-display text-xl font-semibold group-hover:text-primary">{p.nom}</span>
                 <span className="block text-xs text-muted-foreground">{TYPE_LABEL[p.type]}</span>

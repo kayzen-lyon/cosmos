@@ -21,12 +21,12 @@ export default function Accueil() {
             <div className="pointer-events-auto max-w-lg space-y-3 rounded-xl border border-border/60 bg-background/70 p-5 backdrop-blur-md">
               <h1 className="text-3xl font-semibold sm:text-4xl">Explorer l&apos;Univers, du plus proche au plus lointain</h1>
               <p className="text-muted-foreground">
-                Des planètes à leur vraie position, le ciel étoilé réel, des milliers d&apos;exoplanètes : chaque donnée vient d&apos;une source
-                ouverte et citée.
+                Des planètes à leur vraie position, le ciel étoilé réel, des milliers d&apos;exoplanètes : chaque donnée vient d&apos;une
+                source ouverte et citée.
               </p>
               <p className="rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-sm">
-                <strong>Vue d&apos;artiste, modèle simplifié</strong> — cette galaxie est générée par ordinateur ; ce n&apos;est pas une carte de
-                la Voie lactée.
+                <strong>Vue d&apos;artiste, modèle simplifié</strong> — cette galaxie est générée par ordinateur ; ce n&apos;est pas une
+                carte de la Voie lactée.
               </p>
               <Link
                 href="/systeme-solaire"
@@ -44,8 +44,8 @@ export default function Accueil() {
               Le parcours
             </h2>
             <p className="mb-8 max-w-2xl text-muted-foreground">
-              Sept étapes, de notre voisinage immédiat jusqu&apos;aux limites de l&apos;Univers observable. Tu peux les suivre dans l&apos;ordre
-              ou piocher.
+              Sept étapes, de notre voisinage immédiat jusqu&apos;aux limites de l&apos;Univers observable. Tu peux les suivre dans
+              l&apos;ordre ou piocher.
             </p>
             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {PARCOURS.map((p, i) => (
