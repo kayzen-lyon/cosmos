@@ -6,6 +6,8 @@ export function SiteFooter() {
     <footer className="grain relative overflow-hidden border-t border-hairline bg-[hsl(232_40%_4%)]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-16 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/kosmos-embleme.webp" alt="" width={417} height={297} loading="lazy" decoding="async" className="h-14 w-auto" />
           <p className="eyebrow">Atlas éducatif · données ouvertes</p>
           <p className="measure text-muted-foreground">{SITE.description}</p>
           <p className="measure text-muted-foreground">
@@ -14,6 +16,13 @@ export function SiteFooter() {
             <Link href="/sources" className="text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-accent">
               page Sources
             </Link>
+            .
+          </p>
+          <p className="text-muted-foreground">
+            {SITE.nom} est un projet{" "}
+            <a href={SITE.editeurUrl} className="font-semibold text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-accent">
+              {SITE.editeur}
+            </a>
             .
           </p>
         </div>

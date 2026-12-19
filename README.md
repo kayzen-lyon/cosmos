@@ -1,9 +1,9 @@
-# Cosmos
+# Kosmos by KAYZEN
 
 Site éducatif en français pour explorer l'Univers, du Système solaire aux galaxies lointaines. Il contient des scènes 3D et ne publie que
 des données ouvertes, chacune avec sa source.
 
-Cosmos est un site indépendant : il n'est ni affilié à la NASA, à l'ESA ou aux autres organismes cités, ni approuvé par eux.
+Kosmos est un site indépendant : il n'est ni affilié à la NASA, à l'ESA ou aux autres organismes cités, ni approuvé par eux.
 
 ## Pages
 

@@ -19,7 +19,7 @@ export default function SourcesPage() {
       </PageHeader>
 
       <div className="encadre mb-10 text-muted-foreground">
-        Cosmos est un site éducatif indépendant. Il n&apos;est ni affilié à la NASA, à l&apos;ESA ou aux autres organismes cités, ni
+        Kosmos est un site éducatif indépendant. Il n&apos;est ni affilié à la NASA, à l&apos;ESA ou aux autres organismes cités, ni
         approuvé par eux. Les fichiers de données dérivés (public/data) sont diffusés sous la même licence que leur source.
       </div>
 

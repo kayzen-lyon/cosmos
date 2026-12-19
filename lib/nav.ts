@@ -24,7 +24,9 @@ export const OUTILS: NavItem[] = [
 ]
 
 export const SITE = {
-  nom: "Cosmos",
+  nom: "Kosmos",
+  editeur: "KAYZEN",
+  editeurUrl: "https://kayzen-lyon.com",
   slogan: "Explorer l'Univers, du Système solaire aux galaxies lointaines",
   description:
     "Site éducatif en français pour découvrir le Système solaire, les étoiles, les galaxies et les exoplanètes, avec des scènes 3D et des données ouvertes sourcées.",

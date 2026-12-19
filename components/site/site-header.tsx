@@ -3,13 +3,11 @@ import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 import { MenuDetails } from "./menu-details"
 import { NavLink } from "./nav-link"
 
+/** Emblème Kosmos (planète et anneaux), fichier en haute définition pour les écrans Retina. */
 function Logo() {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7">
-      <circle cx="16" cy="16" r="4.5" fill="hsl(var(--primary))" />
-      <ellipse cx="16" cy="16" rx="13" ry="4.6" fill="none" stroke="hsl(var(--foreground) / 0.85)" strokeWidth="1.1" transform="rotate(-25 16 16)" />
-      <circle cx="27.2" cy="10.6" r="1.6" fill="hsl(var(--accent))" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/brand/kosmos-embleme.webp" alt="" width={417} height={297} decoding="async" className="h-9 w-auto" />
   )
 }
 
@@ -23,7 +21,7 @@ export function SiteHeader() {
         Aller au contenu
       </a>
       <div className="mx-auto flex h-full max-w-7xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl tracking-tight">
+        <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
           <Logo />
           {SITE.nom}
         </Link>

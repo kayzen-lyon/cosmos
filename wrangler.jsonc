@@ -4,6 +4,8 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Domaine du site : Cloudflare crée l'enregistrement DNS et le certificat (zone kayzen-lyon.com du même compte).
+  "routes": [{ "pattern": "kosmos.kayzen-lyon.com", "custom_domain": true }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
