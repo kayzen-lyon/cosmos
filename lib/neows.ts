@@ -14,7 +14,7 @@ const Objet = z.object({
   estimated_diameter: z.object({ meters: z.object({ estimated_diameter_min: z.number(), estimated_diameter_max: z.number() }) }),
   close_approach_data: z.array(Approche),
 })
-export const FeedSchema = z.object({ element_count: z.number(), near_earth_objects: z.record(z.array(Objet)) })
+export const FeedSchema = z.object({ element_count: z.number(), near_earth_objects: z.record(z.string(), z.array(Objet)) })
 
 export interface Passage {
   id: string
