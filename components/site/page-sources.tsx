@@ -20,7 +20,7 @@ export function PageSources({ ids, note }: { ids: string[]; note?: string }) {
                 <a href={s.url} className="text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-accent" rel="noopener noreferrer" target="_blank">
                   {s.titre}
                 </a>
-                <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                <span className="min-w-0 break-words font-mono text-xs text-muted-foreground sm:max-w-[50%] sm:text-right">
                   {s.auteur} · {s.licence}
                 </span>
               </li>

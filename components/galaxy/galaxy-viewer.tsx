@@ -1,7 +1,7 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
-import { Canvas } from "@react-three/fiber"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { Canvas, useThree } from "@react-three/fiber"
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei"
 import { Camera, Maximize, Pause, Play, RotateCcw } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -14,7 +14,35 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion"
 const QUALITY_FACTOR: Record<Quality, number> = { high: 1, medium: 0.6, low: 0.3 }
 const QUALITY_ORDER: Quality[] = ["low", "medium", "high"]
 
-export default function GalaxyViewer({ initialShape = "spirale", showPresets = false }: { initialShape?: GalaxyShape; showPresets?: boolean }) {
+/**
+ * Décale l'image de la caméra vers la droite (fraction de la largeur), sur grand écran seulement : la galaxie
+ * se place à côté du texte d'ouverture au lieu de passer dessous. La rotation et le zoom restent centrés sur elle.
+ */
+function DecalageVue({ fraction }: { fraction: number }) {
+  const camera = useThree((s) => s.camera)
+  const { width, height } = useThree((s) => s.size)
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => {
+    if (!("setViewOffset" in camera)) return
+    const cam = camera as import("three").PerspectiveCamera
+    if (fraction > 0 && width >= 1024) cam.setViewOffset(width, height, -width * fraction, 0, width, height)
+    else cam.clearViewOffset()
+    cam.updateProjectionMatrix()
+    invalidate()
+  }, [camera, width, height, fraction, invalidate])
+  return null
+}
+
+export default function GalaxyViewer({
+  initialShape = "spirale",
+  showPresets = false,
+  decalage = 0,
+}: {
+  initialShape?: GalaxyShape
+  showPresets?: boolean
+  /** Fraction de la largeur dont l'image est poussée vers la droite sur grand écran (accueil). */
+  decalage?: number
+}) {
   const reducedMotion = useReducedMotion()
   const [params, setParams] = useState(GALAXY_PRESETS[initialShape].params)
   const [autoRotateChoice, setAutoRotate] = useState<boolean | null>(null)
@@ -66,6 +94,7 @@ export default function GalaxyViewer({ initialShape = "spirale", showPresets = f
         <AdaptiveDpr pixelated />
         <Galaxy {...adjusted} animate={!reducedMotion} />
         <CameraControls autoRotate={autoRotate} controlsRef={controlsRef} />
+        <DecalageVue fraction={decalage} />
       </Canvas>
 
       <p id="galaxie-aide" className="sr-only">

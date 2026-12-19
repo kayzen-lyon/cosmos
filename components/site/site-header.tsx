@@ -29,7 +29,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Parcours" className="hidden flex-1 justify-center lg:flex">
-          <ul className="flex items-center text-sm">
+          <ul className="flex items-center whitespace-nowrap text-sm">
             {PARCOURS.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href}>{item.titre}</NavLink>

@@ -182,3 +182,8 @@ Quand un même changement touche plusieurs pages, il est compté une fois par pa
 151. Voisinage : même débordement sur téléphone, même correction.
 152. Galeries défilantes : les libellés réservés aux lecteurs d'écran sortaient de la zone et élargissaient la page ; ils y sont contenus.
 153. Glossaire : les sections masquées par la recherche restaient affichées à cause de leur grille ; corrigé.
+154. Accueil : sur grand écran, l'image de la galaxie est décalée vers la droite pour ne plus passer sous le texte (la rotation reste centrée sur elle).
+155. Accueil : le voile derrière le texte est plus dense, et il s'efface en bas pour laisser lisible la barre d'outils de la scène.
+156. Accueil : l'indice « Découvrir » est remonté au-dessus de la ligne de la barre d'outils.
+157. Menu : les libellés ne se coupent plus sur deux lignes entre 1024 et 1280 px de large.
+158. Sources de chaque page : un libellé d'auteur ou de licence trop long élargissait la page (barre de défilement horizontale) ; il passe maintenant à la ligne.

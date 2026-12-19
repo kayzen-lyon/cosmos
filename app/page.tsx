@@ -58,12 +58,12 @@ export default function Accueil() {
             className="h-full"
             fallback={<p>Une galaxie spirale est un disque d&apos;étoiles aux bras enroulés autour d&apos;un bulbe central.</p>}
           >
-            <GalaxyViewer />
+            <GalaxyViewer decalage={0.3} />
           </SceneFrame>
 
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,hsl(var(--background)/0.95)_12%,hsl(var(--background)/0.55)_45%,transparent_70%)] lg:bg-[radial-gradient(ellipse_75%_100%_at_0%_50%,hsl(var(--background)/0.95)_15%,hsl(var(--background)/0.6)_50%,transparent_78%)]"
+            className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_72%,transparent_90%)] bg-[linear-gradient(180deg,hsl(var(--background)/0.95)_12%,hsl(var(--background)/0.55)_45%,transparent_70%)] lg:bg-[radial-gradient(ellipse_80%_110%_at_0%_50%,hsl(var(--background)/0.95)_30%,hsl(var(--background)/0.7)_55%,transparent_80%)]"
           />
 
           <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+2rem)] lg:top-1/2 lg:-translate-y-1/2">
@@ -97,7 +97,7 @@ export default function Accueil() {
           </div>
           <a
             href="#decouvrir"
-            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground lg:flex"
+            className="absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground lg:flex"
           >
             Découvrir
             <span aria-hidden className="indice-defilement block h-8 w-px overflow-hidden bg-foreground/15">
