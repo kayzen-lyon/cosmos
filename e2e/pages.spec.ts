@@ -11,6 +11,7 @@ const PAGES: [string, string][] = [
   ["/galaxies", "Les galaxies"],
   ["/exoplanetes", "Les exoplanètes"],
   ["/echelles", "Les échelles de l'Univers"],
+  ["/en-direct", "Le ciel en direct"],
   ["/image-du-jour", "Image du jour"],
   ["/asteroides", "Astéroïdes proches"],
   ["/quiz", "Quiz"],
@@ -22,6 +23,8 @@ for (const [path, titre] of PAGES) {
   test(`${path} : titre, sources et accessibilité`, async ({ page }) => {
     const erreurs: string[] = []
     page.on("pageerror", (e) => erreurs.push(e.message))
+    // Animations coupées : sinon axe peut mesurer le contraste d'un bouton en plein fondu d'apparition.
+    await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto(path)
     await expect(page.getByRole("heading", { level: 1 })).toContainText(titre)
     await expect(page.locator("html")).toHaveAttribute("lang", "fr")

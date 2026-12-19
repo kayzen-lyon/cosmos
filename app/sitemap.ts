@@ -5,7 +5,7 @@ import { PLANETS } from "@/lib/planets"
 /** Plan du site : la date est celle de la construction, le contenu ne changeant qu'à chaque déploiement. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const maintenant = new Date()
-  const quotidien = new Set(["/image-du-jour", "/asteroides"])
+  const quotidien = new Set(["/en-direct", "/image-du-jour", "/asteroides"])
   const entree = (href: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: new URL(href, SITE.url).toString(),
     lastModified: maintenant,

@@ -266,5 +266,56 @@
     "categorie": "images",
     "usage": "Texture du globe de Cérès (réduite en 2048 × 1024, format WebP).",
     "obligation": "Citer les auteurs."
+  },
+  {
+    "id": "satellite-js",
+    "titre": "satellite.js",
+    "auteur": "Shashwat Kandadai et contributeurs",
+    "url": "https://github.com/shashwatak/satellite-js",
+    "licence": "MIT",
+    "licenceUrl": "https://github.com/shashwatak/satellite-js/blob/develop/LICENSE.md",
+    "categorie": "bibliotheque",
+    "usage": "Calcul de la position de l'ISS et de Tiangong (modèle SGP4), dans le navigateur.",
+    "obligation": "Conserver la notice de licence MIT."
+  },
+  {
+    "id": "imcce-miriade",
+    "titre": "Miriade — éphémérides de l'IMCCE",
+    "auteur": "IMCCE, Observatoire de Paris – PSL",
+    "url": "https://ssp.imcce.fr/webservices/miriade/",
+    "licence": "Service public gratuit, sans clé",
+    "categorie": "donnees",
+    "usage": "Hauteur, direction, magnitude et phase de la Lune et des planètes vues de Lyon pour la soirée, interrogées côté serveur avec un cache d'une heure.",
+    "obligation": "Citer l'IMCCE comme source des éphémérides."
+  },
+  {
+    "id": "celestrak",
+    "titre": "CelesTrak — éléments orbitaux (GP)",
+    "auteur": "T. S. Kelso, CelesTrak",
+    "url": "https://celestrak.org/NORAD/elements/",
+    "licence": "Données publiques, accès gratuit",
+    "categorie": "donnees",
+    "usage": "Éléments orbitaux de l'ISS et de Tiangong, téléchargés côté serveur toutes les 6 heures au plus.",
+    "obligation": "Citer CelesTrak ; ne pas interroger le service plus souvent que nécessaire."
+  },
+  {
+    "id": "noaa-swpc",
+    "titre": "NOAA Space Weather Prediction Center — indice Kp",
+    "auteur": "NOAA / Space Weather Prediction Center",
+    "url": "https://www.swpc.noaa.gov/products/planetary-k-index",
+    "licence": "Données publiques (gouvernement des États-Unis)",
+    "categorie": "donnees",
+    "usage": "Indice Kp planétaire mesuré et prévu, interrogé côté serveur avec un cache de 30 minutes.",
+    "obligation": "Citer la NOAA ; ne pas laisser entendre une approbation de la NOAA."
+  },
+  {
+    "id": "launch-library-2",
+    "titre": "Launch Library 2",
+    "auteur": "The Space Devs",
+    "url": "https://thespacedevs.com/llapi",
+    "licence": "Offre gratuite de l'API (15 requêtes par heure)",
+    "categorie": "donnees",
+    "usage": "Liste des prochains lancements, toutes agences, interrogée côté serveur avec un cache de 30 minutes.",
+    "obligation": "Citer The Space Devs ; respecter la limite de requêtes."
   }
 ]

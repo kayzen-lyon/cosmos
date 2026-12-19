@@ -16,6 +16,7 @@ export const PARCOURS: NavItem[] = [
 ]
 
 export const OUTILS: NavItem[] = [
+  { href: "/en-direct", titre: "En direct", description: "Le ciel de ce soir à Lyon, l'ISS, les aurores et les lancements." },
   { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
   { href: "/asteroides", titre: "Astéroïdes proches", description: "Les astéroïdes qui passent près de la Terre cette semaine." },
   { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur trois niveaux." },

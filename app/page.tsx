@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { BookOpen, CircleHelp, Image as ImageIcon, Library, Orbit } from "lucide-react"
+import { BookOpen, CircleHelp, Image as ImageIcon, Library, Orbit, Satellite } from "lucide-react"
 import { Globe } from "@/components/planets/globe"
 import { Compteur } from "@/components/site/compteur"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -31,6 +31,7 @@ function chiffresCles() {
 
 /** Icône fine (1,5 px) de chaque outil. */
 const ICONES_OUTILS: Record<string, typeof Orbit> = {
+  "/en-direct": Satellite,
   "/image-du-jour": ImageIcon,
   "/asteroides": Orbit,
   "/quiz": CircleHelp,
@@ -206,9 +207,9 @@ export default function Accueil() {
                 Et aussi
               </h2>
             </div>
-            <ul className="grid gap-px overflow-hidden rounded-carte border border-hairline bg-[hsl(var(--hairline))] sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="grid gap-px overflow-hidden rounded-carte border border-hairline bg-[hsl(var(--hairline))] sm:grid-cols-2 lg:grid-cols-3">
               {OUTILS.map((p) => (
-                <li key={p.href} className="bg-background sm:last:col-span-2 lg:last:col-span-1">
+                <li key={p.href} className="bg-background">
                   <Link href={p.href} className="group flex h-full flex-col justify-between gap-6 p-6 transition-colors hover:bg-card">
                     <span>
                       {(() => {
