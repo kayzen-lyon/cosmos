@@ -186,13 +186,24 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
         <p role="status" className="pointer-events-auto max-w-2xl verre rounded-2xl border-accent/40 px-5 py-2.5 text-center text-sm">
           {mode === "pedagogique" ? (
             <>
-              <strong>Échelle pédagogique</strong> : distances compressées (racine carrée de la distance) et planètes très agrandies. Les
-              positions et les directions sont réelles, les tailles et les écarts non.
+              <strong>Échelle pédagogique</strong>
+              {/* Sur téléphone, une version courte : la version complète recouvrirait les visites guidées. */}
+              <span className="sm:hidden"> : distances compressées, planètes agrandies. Seules les positions sont réelles.</span>
+              <span className="max-sm:hidden">
+                {" "}
+                : distances compressées (racine carrée de la distance) et planètes très agrandies. Les positions et les directions sont
+                réelles, les tailles et les écarts non.
+              </span>
             </>
           ) : (
             <>
-              <strong>Échelle réelle</strong> : distances et tailles à la même échelle (10 unités = 1 UA). Les planètes sont alors
-              minuscules : leurs étiquettes indiquent où elles se trouvent.
+              <strong>Échelle réelle</strong>
+              <span className="sm:hidden"> : distances et tailles à la même échelle ; les étiquettes situent les planètes.</span>
+              <span className="max-sm:hidden">
+                {" "}
+                : distances et tailles à la même échelle (10 unités = 1 UA). Les planètes sont alors minuscules : leurs étiquettes indiquent
+                où elles se trouvent.
+              </span>
             </>
           )}
         </p>
@@ -263,7 +274,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
 
       {/* Visites guidées */}
       {tours.length > 0 && (
-        <div className="absolute left-3 top-16 w-[min(90vw,18rem)] space-y-2">
+        <div className="absolute left-3 top-16 w-[min(90vw,18rem)] space-y-2 max-sm:top-[6rem]">
           {!tour ? (
             <details className="verre p-3 text-sm">
               <summary className="cursor-pointer font-semibold">Visites guidées</summary>
@@ -307,7 +318,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
 
       {/* Panneau de l'objet sélectionné */}
       {selected && (
-        <div role="region" aria-label="Objet sélectionné" className="absolute right-3 top-16 w-[min(90vw,19rem)] verre p-5 text-sm">
+        <div role="region" aria-label="Objet sélectionné" className="absolute right-3 top-16 w-[min(90vw,19rem)] verre p-5 text-sm max-sm:top-[6rem]">
           <div className="flex items-start justify-between">
             <p className="font-display text-xl font-semibold">{selected === "soleil" ? "Soleil" : sel?.nom}</p>
             <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => select(null)} aria-label="Fermer">

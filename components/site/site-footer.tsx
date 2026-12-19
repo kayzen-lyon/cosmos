@@ -59,7 +59,7 @@ export function SiteFooter() {
         {SITE.nom}
       </p>
       <div className="relative border-t border-hairline">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-muted-foreground sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pb-20 pt-5 text-xs text-muted-foreground sm:px-6 sm:pb-5 sm:pr-20">
           <p>
             © {new Date().getFullYear()} {SITE.editeur} · {SITE.nom}
           </p>
