@@ -37,12 +37,12 @@ export default function VoisinagePage() {
 
       <SceneFrame
         label="Carte 3D des étoiles voisines"
-        className="h-[70dvh] min-h-[460px] rounded-xl border border-border"
+        className="h-[70dvh] min-h-[460px] cadre-scene"
         fallback={<p>Le tableau sous la scène liste toutes les étoiles voisines avec leur distance.</p>}
       >
         <NeighborhoodViewer stars={stars} />
       </SceneFrame>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="legende">
         Distances et directions réelles (1 unité = 1 parsec). La taille des points dépend de la luminosité de l&apos;étoile et n&apos;est
         pas à l&apos;échelle. Les traits verticaux relient chaque étoile au plan de l&apos;équateur céleste, pour aider à lire la
         profondeur.
@@ -74,13 +74,13 @@ export default function VoisinagePage() {
             Liste des étoiles voisines
           </h2>
           <div
-            className="max-h-[32rem] overflow-auto rounded-xl border border-border"
+            className="max-h-[32rem] cadre-tableau overflow-y-auto"
             tabIndex={0}
             aria-label="Tableau défilant des étoiles voisines"
           >
-            <table className="w-full text-sm">
+            <table className="tableau">
               <caption className="sr-only">Étoiles à moins de 5 parsecs, de la plus proche à la plus lointaine</caption>
-              <thead className="sticky top-0 bg-card text-left text-muted-foreground">
+              <thead className="sticky top-0">
                 <tr>
                   <th scope="col" className="p-2">
                     Étoile
@@ -98,7 +98,7 @@ export default function VoisinagePage() {
               </thead>
               <tbody>
                 {stars.map((s, i) => (
-                  <tr key={`${s.nom}-${i}`} className="border-t border-border">
+                  <tr key={`${s.nom}-${i}`}>
                     <th scope="row" className="p-2 text-left font-medium">
                       {nomAffiche(s.nom)}
                     </th>

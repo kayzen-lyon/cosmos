@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, email: false, address: false },
+  category: "education",
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
 }
 
@@ -33,6 +35,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${body.variable} ${display.variable} ${serif.variable}`}>
+      <head>
+        {/* Préconnexion aux serveurs qui fournissent les images affichées depuis leur origine. */}
+        <link rel="preconnect" href="https://images-assets.nasa.gov" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://apod.nasa.gov" />
+        <link rel="dns-prefetch" href="https://cdn.esahubble.org" />
+        <link rel="dns-prefetch" href="https://cdn.esawebb.org" />
+      </head>
       <body className="min-h-dvh font-sans antialiased">
         <SiteHeader />
         {children}

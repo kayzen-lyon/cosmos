@@ -21,7 +21,7 @@ export default function SystemeSolairePage() {
 
       <SceneFrame
         label="Système solaire en 3D"
-        className="h-[78dvh] min-h-[520px] rounded-xl border border-border"
+        className="h-[78dvh] min-h-[520px] cadre-scene"
         fallback={
           <p>
             Consulte les{" "}

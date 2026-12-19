@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
+import { MenuDetails } from "./menu-details"
 import { NavLink } from "./nav-link"
 
 function Logo() {
@@ -43,15 +44,15 @@ export function SiteHeader() {
             <NavLink href="/glossaire">Glossaire</NavLink>
           </span>
 
-          {/* Menu complet : <details> natif, fonctionne sans JavaScript et au clavier. */}
-          <details className="group relative ml-1">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 transition-colors hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
+          {/* Menu complet : <details> natif, fonctionne sans JavaScript et au clavier ; se referme après navigation ou avec Échap. */}
+          <MenuDetails className="group relative ml-1">
+            <summary aria-label="Menu complet du site" className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 transition-colors hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
               <span>Menu</span>
               <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3 transition-transform duration-300 group-open:rotate-180">
                 <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </summary>
-            <div className="absolute right-0 mt-3 border border-hairline w-[min(92vw,38rem)] overflow-hidden rounded-carte bg-popover p-2 shadow-e4">
+            <div className="absolute right-0 mt-3 max-h-[calc(100dvh-var(--header-h)-1.5rem)] w-[min(92vw,38rem)] overflow-y-auto overscroll-contain rounded-carte border border-hairline bg-popover p-2 shadow-e4 group-open:animate-in group-open:fade-in-0 group-open:slide-in-from-top-1">
               <div className="grid gap-1 sm:grid-cols-2">
                 <div className="p-3">
                   <p className="eyebrow mb-3">Parcours</p>
@@ -81,7 +82,7 @@ export function SiteHeader() {
                 </div>
               </div>
             </div>
-          </details>
+          </MenuDetails>
         </div>
       </div>
     </header>

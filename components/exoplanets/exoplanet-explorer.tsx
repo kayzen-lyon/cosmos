@@ -107,7 +107,7 @@ export default function ExoplanetExplorer() {
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-border bg-card/60 p-4">
+      <div className="flex flex-wrap items-end gap-4 panel p-4">
         <label className="flex flex-col gap-1 text-sm">
           Méthode de détection
           <select
@@ -116,7 +116,7 @@ export default function ExoplanetExplorer() {
               setMethode(e.target.value)
               setPage(0)
             }}
-            className="rounded-md border border-border bg-background px-2 py-1.5"
+            className="champ"
           >
             <option value="toutes">Toutes ({formatNumber(data.planetes.length, 0)})</option>
             {methodes.map(([m, n]) => (
@@ -136,7 +136,7 @@ export default function ExoplanetExplorer() {
               setPage(0)
             }}
             placeholder="ex. TRAPPIST-1, Kepler-22…"
-            className="w-64 rounded-md border border-border bg-background px-2 py-1.5"
+            className="champ w-64"
           />
         </label>
         <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -276,10 +276,10 @@ export default function ExoplanetExplorer() {
         <h2 id="t-planetes" className="mb-3 text-2xl font-semibold">
           Le catalogue
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
+        <div className="cadre-tableau">
+          <table className="tableau">
             <caption className="sr-only">Exoplanètes confirmées, triables par colonne</caption>
-            <thead className="bg-card text-left text-muted-foreground">
+            <thead>
               <tr>
                 {enTete("nom", "Planète")}
                 <th scope="col" className="p-2">
@@ -293,7 +293,7 @@ export default function ExoplanetExplorer() {
             </thead>
             <tbody>
               {visibles.map((p: ExoplanetRow) => (
-                <tr key={p[0]} className="border-t border-border">
+                <tr key={p[0]}>
                   <th scope="row" className="p-2 text-left font-medium">
                     {p[0]}
                   </th>
@@ -312,7 +312,7 @@ export default function ExoplanetExplorer() {
             type="button"
             disabled={p0 === 0}
             onClick={() => setPage(p0 - 1)}
-            className="rounded-md border border-border px-3 py-1 disabled:opacity-40"
+            className="pastille disabled:pointer-events-none disabled:opacity-40"
           >
             Précédente
           </button>
@@ -323,7 +323,7 @@ export default function ExoplanetExplorer() {
             type="button"
             disabled={p0 >= pages - 1}
             onClick={() => setPage(p0 + 1)}
-            className="rounded-md border border-border px-3 py-1 disabled:opacity-40"
+            className="pastille disabled:pointer-events-none disabled:opacity-40"
           >
             Suivante
           </button>

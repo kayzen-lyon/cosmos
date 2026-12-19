@@ -28,12 +28,12 @@ export default function CielPage() {
 
       <SceneFrame
         label="Carte 3D du ciel"
-        className="h-[75dvh] min-h-[480px] rounded-xl border border-border"
+        className="h-[75dvh] min-h-[480px] cadre-scene"
         fallback={<p>Les tableaux sous la carte listent les étoiles les plus brillantes et les constellations.</p>}
       >
         <SkyExplorer />
       </SceneFrame>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="legende">
         Vue de la sphère céleste entière depuis la Terre, sans horizon ni atmosphère : une partie de ces étoiles n&apos;est jamais visible
         depuis la France. Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Les planètes sont placées à
         leur position du jour.
@@ -44,10 +44,10 @@ export default function CielPage() {
           <h2 id="brillantes" className="mb-3 text-2xl font-semibold">
             Les 20 étoiles les plus brillantes
           </h2>
-          <div className="overflow-x-auto rounded-xl border border-border">
-            <table className="w-full text-sm">
+          <div className="cadre-tableau">
+            <table className="tableau">
               <caption className="sr-only">Étoiles classées par magnitude apparente (hors Soleil)</caption>
-              <thead className="bg-card text-left text-muted-foreground">
+              <thead>
                 <tr>
                   <th scope="col" className="p-2">
                     Étoile
@@ -65,7 +65,7 @@ export default function CielPage() {
               </thead>
               <tbody>
                 {brightest.map((s) => (
-                  <tr key={`${s[0]}-${s[1]}`} className="border-t border-border">
+                  <tr key={`${s[0]}-${s[1]}`}>
                     <th scope="row" className="p-2 text-left font-medium">
                       {s[5] ? nomAffiche(s[5]) : s[6]}
                       {s[6] && <span className="ml-2 text-xs font-normal text-muted-foreground">{s[6]}</span>}

@@ -5,20 +5,27 @@ import { PARCOURS } from "@/lib/nav"
 export default function NotFound() {
   return (
     <PageShell>
+      <p aria-hidden className="pointer-events-none -mb-6 select-none font-serif text-[clamp(7rem,24vw,14rem)] leading-none text-foreground/[0.07]">
+        404
+      </p>
       <PageHeader surtitre="Erreur 404" titre="Cette page s'est perdue dans l'espace">
         L&apos;adresse demandée n&apos;existe pas. Reprends le voyage depuis l&apos;une de ces étapes.
       </PageHeader>
+      <div className="mb-6">
+        <Link href="/" className="btn-action group">
+          Revenir à l&apos;accueil
+          <span aria-hidden className="fleche inline-block">
+            →
+          </span>
+        </Link>
+      </div>
       <ul className="grid gap-3 sm:grid-cols-2">
-        <li>
-          <Link href="/" className="block rounded-xl border border-border bg-card/60 p-4 hover:border-primary">
-            Accueil
-          </Link>
-        </li>
-        {PARCOURS.map((p) => (
+        {PARCOURS.map((p, i) => (
           <li key={p.href}>
-            <Link href={p.href} className="block rounded-xl border border-border bg-card/60 p-4 hover:border-primary">
-              <span className="font-medium">{p.titre}</span>
-              <span className="block text-sm text-muted-foreground">{p.description}</span>
+            <Link href={p.href} className="panel-lien h-full p-5">
+              <span className="font-mono text-[0.6875rem] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-1 block font-serif text-2xl">{p.titre}</span>
+              <span className="mt-1 block text-sm text-muted-foreground">{p.description}</span>
             </Link>
           </li>
         ))}

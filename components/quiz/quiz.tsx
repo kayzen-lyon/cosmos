@@ -74,11 +74,11 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
             <button
               type="button"
               onClick={() => demarrer(n)}
-              className="h-full w-full rounded-xl border border-border bg-card/60 p-5 text-left transition hover:border-primary"
+              className="h-full w-full panel-lien p-6 text-left"
             >
-              <span className="block text-xl font-semibold">{n.titre}</span>
+              <span className="block font-serif text-3xl">{n.titre}</span>
               <span className="mt-2 block text-sm text-muted-foreground">{n.description}</span>
-              <span className="mt-3 block text-xs text-muted-foreground">
+              <span className="mt-4 block border-t border-hairline pt-3 font-mono text-xs text-muted-foreground">
                 {n.questions.length} questions
                 {records[n.id] != null && ` · ton record : ${records[n.id]}/${n.questions.length}`}
               </span>
@@ -91,22 +91,26 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
 
   if (fini) {
     return (
-      <div className="rounded-xl border border-border bg-card/60 p-6">
-        <h2 ref={titreRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+      <div className="panel p-6 sm:p-10">
+        <p className="eyebrow">Niveau {niveau.titre} terminé</p>
+        <h2 ref={titreRef} tabIndex={-1} className="mt-4 text-h2 outline-none">
           Score : {score} / {niveau.questions.length}
         </h2>
+        <div className="mt-5 h-1 max-w-md overflow-hidden rounded-full bg-foreground/10" aria-hidden>
+          <div className="h-full rounded-full bg-accent" style={{ width: `${(score / niveau.questions.length) * 100}%` }} />
+        </div>
         <p className="mt-2 text-muted-foreground">
           Niveau {niveau.titre}. Ton record est gardé sur cet appareil uniquement (stockage local du navigateur).
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => demarrer(niveau)}
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+            className="btn-action"
           >
             Recommencer
           </button>
-          <button type="button" onClick={() => setNiveau(null)} className="rounded-md border border-border px-4 py-2">
+          <button type="button" onClick={() => setNiveau(null)} className="btn-quiet">
             Choisir un autre niveau
           </button>
         </div>
@@ -118,23 +122,32 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
   const repondu = reponse !== null
 
   return (
-    <div className="rounded-xl border border-border bg-card/60 p-6">
-      <p className="text-sm text-muted-foreground">
-        {niveau.titre} · question {index + 1} sur {niveau.questions.length} · score {score}
-      </p>
-      <h2 ref={titreRef} tabIndex={-1} className="mt-2 text-xl font-semibold outline-none">
+    <div className="panel p-6 sm:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+        <p>
+          {niveau.titre} · question {index + 1} sur {niveau.questions.length}
+        </p>
+        <p>score {score}</p>
+      </div>
+      <div className="mt-3 h-1 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
+        <div
+          className="h-full rounded-full bg-accent transition-[width] duration-700 ease-sortie"
+          style={{ width: `${((index + (repondu ? 1 : 0)) / niveau.questions.length) * 100}%` }}
+        />
+      </div>
+      <h2 ref={titreRef} tabIndex={-1} className="mt-8 text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] outline-none">
         {q.question}
       </h2>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
         {q.choix.map((c, i) => {
           const bonne = i === q.bonneReponse
           const etat = !repondu
             ? ""
             : bonne
-              ? "border-emerald-400 bg-emerald-400/10"
+              ? "border-chart-4 bg-chart-4/10"
               : i === reponse
-                ? "border-rose-400 bg-rose-400/10"
-                : "opacity-60"
+                ? "border-destructive bg-destructive/10"
+                : "opacity-55"
           return (
             <li key={c}>
               <button
@@ -144,9 +157,12 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
                   setReponse(i)
                   if (bonne) setScore((s) => s + 1)
                 }}
-                className={`w-full rounded-lg border border-border px-4 py-3 text-left transition enabled:hover:border-primary ${etat}`}
+                className={`flex min-h-14 w-full items-center gap-3 rounded-xl border border-foreground/15 px-4 py-3 text-left transition-[border-color,background-color,opacity] duration-300 enabled:hover:border-foreground/40 enabled:hover:bg-foreground/5 ${etat}`}
               >
-                {c}
+                <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/20 font-mono text-xs">
+                  {String.fromCharCode(65 + i)}
+                </span>
+                <span className="flex-1">{c}</span>
                 {repondu && bonne && <span className="ml-2 text-sm">✓ bonne réponse</span>}
                 {repondu && !bonne && i === reponse && <span className="ml-2 text-sm">✗ ta réponse</span>}
               </button>
@@ -156,15 +172,15 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
       </ul>
       <div aria-live="polite">
         {repondu && (
-          <div className="mt-5 space-y-2 rounded-lg border border-border bg-background/60 p-4">
-            <p className="font-semibold">{reponse === q.bonneReponse ? "Bravo !" : "Pas tout à fait."}</p>
+          <div className="encadre mt-6 space-y-2">
+            <p className="font-display text-base font-semibold">{reponse === q.bonneReponse ? "Bravo !" : "Pas tout à fait."}</p>
             <p className="text-muted-foreground">{q.explication}</p>
             <p className="text-xs text-muted-foreground">
               Source :{" "}
               {q.sources.map((s, i) => (
                 <span key={s.id}>
                   {i > 0 && ", "}
-                  <a href={s.url} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                  <a href={s.url} className="lien" rel="noopener noreferrer" target="_blank">
                     {s.titre}
                   </a>
                 </span>
@@ -180,9 +196,12 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
             setIndex((i) => i + 1)
             setReponse(null)
           }}
-          className="mt-5 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+          className="btn-action group mt-6"
         >
           {index + 1 < niveau.questions.length ? "Question suivante" : "Voir mon score"}
+          <span aria-hidden className="fleche inline-block">
+            →
+          </span>
         </button>
       )}
     </div>

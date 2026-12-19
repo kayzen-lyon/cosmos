@@ -66,18 +66,21 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
   return (
     <PageShell wide>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="Fil d'Ariane" className="mb-4 text-sm text-muted-foreground">
+      <nav aria-label="Fil d'Ariane" className="mb-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
         <Link href="/planetes" className="hover:text-foreground">
           Planètes
-        </Link>{" "}
-        / <span aria-current="page">{p.nom}</span>
+        </Link>
+        <span aria-hidden>/</span>
+        <span aria-current="page" className="text-foreground">
+          {p.nom}
+        </span>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <p className="eyebrow">{fiche?.frontmatter.categorie ?? TYPE_LABEL[p.type]}</p>
           <h1 className="mt-4 text-h1">{p.nom}</h1>
-          {fiche && <p className="mt-4 text-xl text-muted-foreground text-pretty">{fiche.frontmatter.accroche}</p>}
+          {fiche && <p className="measure mt-5 text-xl leading-relaxed text-muted-foreground text-pretty">{fiche.frontmatter.accroche}</p>}
 
           <div className="mt-6">
             {fiche ? (
@@ -90,7 +93,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
           <figure>
             <SceneFrame
               label={`Globe 3D de ${p.nom}`}
@@ -99,7 +102,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
             >
               <PlanetGlobe slug={slug} obliquite={p.chiffres.obliquite} />
             </SceneFrame>
-            <figcaption className="mt-2 text-xs text-muted-foreground">
+            <figcaption className="legende">
               Axe incliné selon la NASA Fact Sheet. {texture.legende} Fais-le tourner avec la souris ou le doigt.
             </figcaption>
           </figure>
@@ -165,13 +168,21 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((img) => (
               <li key={img.id}>
-                <figure className="overflow-hidden rounded-xl border border-border bg-card/60">
+                <figure className="group h-full overflow-hidden panel">
                   {/* eslint-disable-next-line @next/next/no-img-element -- image distante affichée sans stockage ni transformation */}
-                  <img src={img.apercu} alt={img.titre} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                  <figcaption className="p-3 text-xs">
+                  <img
+                    src={img.apercu}
+                    alt={img.titre}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-sortie group-hover:scale-[1.03]"
+                  />
+                  <figcaption className="relative border-t border-hairline bg-card p-4 text-xs">
                     <a
                       href={img.page}
-                      className="font-medium text-foreground underline underline-offset-4"
+                      className="lien font-medium text-foreground"
                       rel="noopener noreferrer"
                       target="_blank"
                       lang="en"
@@ -190,18 +201,28 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
         )}
       </section>
 
-      <nav aria-label="Autres planètes" className="mt-12 flex justify-between gap-4 text-sm">
+      <nav aria-label="Autres planètes" className="mt-16 grid gap-px overflow-hidden rounded-carte border border-hairline bg-[hsl(var(--hairline))] sm:grid-cols-2">
         {prev ? (
-          <Link href={`/planetes/${prev.slug}`} className="rounded-md border border-border px-4 py-2 hover:border-primary/60">
-            ← {prev.nom}
+          <Link href={`/planetes/${prev.slug}`} className="group bg-background p-6 transition-colors hover:bg-card">
+            <span className="eyebrow">Planète précédente</span>
+            <span className="mt-2 flex items-center gap-3 font-serif text-3xl">
+              <span aria-hidden className="inline-block transition-transform duration-500 ease-sortie group-hover:-translate-x-1">←</span>
+              {prev.nom}
+            </span>
           </Link>
         ) : (
-          <span />
+          <span className="hidden bg-background sm:block" />
         )}
-        {next && (
-          <Link href={`/planetes/${next.slug}`} className="rounded-md border border-border px-4 py-2 hover:border-primary/60">
-            {next.nom} →
+        {next ? (
+          <Link href={`/planetes/${next.slug}`} className="group bg-background p-6 text-right transition-colors hover:bg-card">
+            <span className="eyebrow">Planète suivante</span>
+            <span className="mt-2 flex items-center justify-end gap-3 font-serif text-3xl">
+              {next.nom}
+              <span aria-hidden className="fleche inline-block">→</span>
+            </span>
           </Link>
+        ) : (
+          <span className="hidden bg-background sm:block" />
         )}
       </nav>
 

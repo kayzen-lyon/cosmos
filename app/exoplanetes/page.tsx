@@ -25,7 +25,7 @@ export default function ExoplanetesPage() {
         confirmées le {date}, date de notre extraction.
       </PageHeader>
 
-      <div className="mb-8 rounded-xl border border-amber-400/40 bg-amber-400/5 p-4 text-sm">
+      <div className="mb-8 encadre">
         Ces graphiques montrent des <strong>valeurs de catalogue, pas des images</strong> : presque toutes ces planètes n&apos;ont jamais
         été photographiées. On les détecte de façon indirecte, par leur effet sur la lumière ou le mouvement de leur étoile.
       </div>

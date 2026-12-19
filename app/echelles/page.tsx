@@ -23,31 +23,53 @@ export default function EchellesPage() {
         {toSuperscript(3)} = 1 000, 10{toSuperscript(6)} = 1 million. Gagner un exposant, c&apos;est être dix fois plus grand.
       </PageHeader>
 
-      <ol className="relative space-y-6 border-l border-border pl-6">
+      <ol className="relative space-y-5 pl-10 before:absolute before:bottom-4 before:left-[0.6875rem] before:top-4 before:w-px before:bg-gradient-to-b before:from-accent/70 before:via-foreground/20 before:to-transparent sm:pl-14 sm:before:left-[1.1875rem]">
         {SCALES.map((s, i) => {
           const e = exps[i]
           const ratio = i > 0 ? s.tailleMetres / SCALES[i - 1].tailleMetres : null
           const src = getSource(s.source)
           return (
             <li key={s.id} id={s.id} className="relative">
-              <span className="absolute -left-[1.85rem] top-2 h-3 w-3 rounded-full border-2 border-primary bg-background" aria-hidden />
-              <article className="rounded-xl border border-border bg-card/60 p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-xl font-semibold">{s.titre}</h2>
-                  <p className="font-mono text-sm text-primary">≈ 10{toSuperscript(Math.round(e))} m</p>
+              {/* Repère de la frise : le point grossit avec l'exposant. */}
+              <span
+                aria-hidden
+                className="absolute -left-10 top-7 flex h-6 w-6 items-center justify-center sm:-left-14 sm:h-10 sm:w-10"
+              >
+                <span
+                  className="rounded-full bg-accent shadow-[0_0_16px_hsl(var(--accent)/0.7)]"
+                  style={{ width: `${30 + ((e - min) / (max - min)) * 70}%`, height: `${30 + ((e - min) / (max - min)) * 70}%`, opacity: 0.35 + ((e - min) / (max - min)) * 0.65 }}
+                />
+              </span>
+              <article className="panel p-6 sm:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                  <div>
+                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
+                      Marche {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="mt-1 text-[2rem]">{s.titre}</h2>
+                  </div>
+                  <p className="font-serif text-4xl tabular-nums text-accent">
+                    10{toSuperscript(Math.round(e))}
+                    <span className="ml-1 font-mono text-sm text-muted-foreground">m</span>
+                  </p>
                 </div>
-                <p className="mt-1 text-sm font-medium">{s.tailleTexte}</p>
-                <div className="mt-3 h-2 w-full rounded-full bg-muted" aria-hidden>
+                <p className="mt-2 text-sm font-medium">{s.tailleTexte}</p>
+                <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-foreground/10" aria-hidden>
                   <div
-                    className="h-2 rounded-full bg-gradient-to-r from-accent to-primary"
+                    className="h-full rounded-full bg-gradient-to-r from-accent/60 to-accent"
                     style={{ width: `${Math.max(2, ((e - min) / (max - min)) * 100)}%` }}
                   />
                 </div>
-                <p className="mt-3 text-muted-foreground">{s.description}</p>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {ratio !== null && ratio >= 1 && <>Environ {formatNumber(ratio, ratio < 10 ? 1 : 0)} fois l&apos;étape précédente. </>}
+                <p className="measure mt-4 leading-relaxed text-muted-foreground">{s.description}</p>
+                <p className="mt-4 border-t border-hairline pt-3 text-xs text-muted-foreground">
+                  {ratio !== null && ratio >= 1 && (
+                    <>
+                      <span className="font-mono text-foreground">× {formatNumber(ratio, ratio < 10 ? 1 : 0)}</span> par rapport à l&apos;étape
+                      précédente ·{" "}
+                    </>
+                  )}
                   Source :{" "}
-                  <a href={src.url} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                  <a href={src.url} className="lien" rel="noopener noreferrer" target="_blank">
                     {src.titre}
                   </a>
                 </p>
@@ -56,8 +78,8 @@ export default function EchellesPage() {
           )
         })}
       </ol>
-      <p className="mt-4 text-xs text-muted-foreground">
-        La barre colorée est logarithmique : elle avance d&apos;un même pas chaque fois que la taille est multipliée par dix.
+      <p className="legende">
+        La barre et le point sont logarithmiques : ils avancent d&apos;un même pas chaque fois que la taille est multipliée par dix.
       </p>
 
       <PageSources ids={ids} />

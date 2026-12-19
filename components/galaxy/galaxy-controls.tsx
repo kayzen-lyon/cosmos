@@ -47,7 +47,7 @@ export function GalaxyControls({ params, onChange, quality, qualityAuto, onQuali
     <div
       role="region"
       aria-label="Réglages du modèle de galaxie"
-      className="max-h-[70vh] w-[min(92vw,20rem)] space-y-4 overflow-y-auto rounded-xl border border-border bg-background/90 p-4 backdrop-blur"
+      className="max-h-[70vh] w-[min(92vw,20rem)] space-y-4 overflow-y-auto verre p-5"
     >
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">Réglages du modèle</p>
@@ -101,7 +101,7 @@ export function GalaxyControls({ params, onChange, quality, qualityAuto, onQuali
         </label>
       </div>
 
-      <fieldset className="space-y-2 border-t border-border pt-3">
+      <fieldset className="space-y-2 border-t border-hairline pt-4">
         <legend className="text-xs text-muted-foreground">
           Qualité d&apos;affichage : {qualityAuto ? `automatique (${QUALITY_LABEL[quality].toLowerCase()})` : QUALITY_LABEL[quality]}
         </legend>

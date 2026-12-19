@@ -68,10 +68,28 @@
   }
   html {
     scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-color: hsl(var(--foreground) / 0.18) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "kern";
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+  }
+  img {
+    @apply bg-card/40;
+  }
+  table caption {
+    caption-side: top;
+  }
+  :target {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
   h1,
   h2,
@@ -178,6 +196,81 @@
     opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  /* Panneau de contenu : remplace les anciennes cartes bordure + fond. */
+  .panel {
+    @apply rounded-carte border bg-card/50;
+    border-color: hsl(var(--hairline));
+    box-shadow: var(--shadow-e1);
+  }
+  /* Panneau interactif : il se relève légèrement au survol. */
+  .panel-lien {
+    @apply panel block transition-[border-color,background-color,transform] duration-500 ease-sortie hover:-translate-y-0.5 hover:bg-card/80;
+  }
+  .panel-lien:hover {
+    border-color: hsl(var(--foreground) / 0.18);
+  }
+  /* Cadre des scènes 3D. */
+  .cadre-scene {
+    @apply rounded-carte border;
+    border-color: hsl(var(--hairline));
+    box-shadow: var(--shadow-e3);
+  }
+  /* Panneau posé sur une scène 3D : verre fumé, lisible au-dessus des étoiles. */
+  .verre {
+    @apply rounded-carte border bg-background/80 backdrop-blur-xl backdrop-saturate-150;
+    border-color: hsl(var(--foreground) / 0.1);
+    box-shadow: var(--shadow-e3);
+  }
+  /* Petit bouton d'outil sur une scène. */
+  .btn-outil {
+    @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-background/75 px-3.5 py-1.5 text-sm backdrop-blur-xl transition-colors hover:bg-foreground/10;
+    border-color: hsl(var(--foreground) / 0.12);
+  }
+  /* Champ de saisie. */
+  .champ {
+    @apply rounded-lg border bg-background/90 px-3 py-2 text-sm transition-colors focus-visible:border-accent;
+    border-color: hsl(var(--foreground) / 0.15);
+  }
+  /* Légende sous une scène ou une figure. */
+  .legende {
+    @apply mt-3 max-w-[80ch] text-xs leading-relaxed text-muted-foreground;
+  }
+  /* Pastille de navigation (lettres, catégories, filtres). */
+  .pastille {
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center rounded-full border px-3 py-1 text-sm transition-colors hover:bg-foreground/5;
+    border-color: hsl(var(--foreground) / 0.15);
+  }
+  /* Encadré d'avertissement : information importante sans alarme. */
+  .encadre {
+    @apply rounded-carte border-l-2 border-accent/70 bg-accent/[0.06] px-5 py-4 text-sm leading-relaxed;
+  }
+  /* Lien de texte discret. */
+  .lien {
+    @apply underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+  /* Tableaux de données. */
+  .tableau {
+    @apply w-full text-sm;
+    font-variant-numeric: tabular-nums;
+  }
+  .tableau thead {
+    @apply bg-card/90 text-left text-muted-foreground backdrop-blur;
+  }
+  .tableau thead th {
+    @apply px-3 py-2.5 font-mono text-[0.6875rem] font-normal uppercase tracking-[0.12em];
+  }
+  .tableau tbody tr {
+    @apply border-t transition-colors hover:bg-foreground/[0.03];
+    border-color: hsl(var(--hairline));
+  }
+  .tableau tbody th,
+  .tableau tbody td {
+    @apply px-3 py-2.5;
+  }
+  .cadre-tableau {
+    @apply overflow-x-auto rounded-carte border;
+    border-color: hsl(var(--hairline));
+  }
   .text-balance {
     text-wrap: balance;
   }
@@ -239,5 +332,64 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Interaction tactile : léger enfoncement des boutons principaux. */
+@media (hover: hover) {
+  .btn-action:active,
+  .btn-quiet:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Transparence réduite demandée par le système : panneaux opaques. */
+@media (prefers-reduced-transparency: reduce) {
+  .verre,
+  .btn-outil {
+    background-color: hsl(var(--background));
+    backdrop-filter: none;
+  }
+}
+
+/* Couleurs forcées (contraste élevé de Windows) : les filets restent visibles. */
+@media (forced-colors: active) {
+  .panel,
+  .panel-lien,
+  .verre,
+  .cadre-scene,
+  .cadre-tableau,
+  .pastille,
+  .btn-quiet {
+    border-color: CanvasText;
+  }
+  .eyebrow::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* Impression : texte noir sur blanc, sans en-tête fixe ni scènes 3D. */
+@media print {
+  header.fixed,
+  footer,
+  canvas,
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+  body,
+  main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  .grain::after {
+    display: none;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
   }
 }

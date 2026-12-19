@@ -49,7 +49,7 @@ export function SceneLoading({ texte = "Chargement de la scène 3D…" }: { text
   return (
     <div role="status" className="absolute inset-0 flex items-center justify-center bg-black">
       <div className="text-center">
-        <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-2 border-muted border-t-primary" />
+        <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border border-foreground/15 border-t-accent" />
         <p className="text-sm text-muted-foreground">{texte}</p>
       </div>
     </div>

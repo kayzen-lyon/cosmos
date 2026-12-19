@@ -123,7 +123,7 @@ export default function NeighborhoodViewer({ stars }: { stars: Neighbor[] }) {
       <div className="absolute left-3 top-3 flex flex-wrap gap-2">
         <button
           type="button"
-          className="rounded-md border border-border bg-background/80 px-3 py-1.5 text-sm backdrop-blur hover:bg-accent/20"
+          className="btn-outil"
           onClick={() => setAutoRotate((v) => !v)}
           aria-pressed={autoRotate}
         >
@@ -131,7 +131,7 @@ export default function NeighborhoodViewer({ stars }: { stars: Neighbor[] }) {
         </button>
         <button
           type="button"
-          className="rounded-md border border-border bg-background/80 px-3 py-1.5 text-sm backdrop-blur hover:bg-accent/20"
+          className="btn-outil"
           onClick={() => setAllNames((v) => !v)}
           aria-pressed={allNames}
         >
@@ -139,7 +139,7 @@ export default function NeighborhoodViewer({ stars }: { stars: Neighbor[] }) {
         </button>
         <button
           type="button"
-          className="rounded-md border border-border bg-background/80 px-3 py-1.5 text-sm backdrop-blur hover:bg-accent/20"
+          className="btn-outil"
           onClick={() => controlsRef.current?.reset()}
         >
           Réinitialiser la vue
@@ -148,7 +148,7 @@ export default function NeighborhoodViewer({ stars }: { stars: Neighbor[] }) {
 
       {star && (
         <div
-          className="absolute bottom-3 right-3 w-72 rounded-xl border border-border bg-background/90 p-4 text-sm backdrop-blur"
+          className="absolute bottom-3 right-3 w-72 verre p-5 text-sm"
           role="region"
           aria-live="polite"
           aria-label="Étoile sélectionnée"

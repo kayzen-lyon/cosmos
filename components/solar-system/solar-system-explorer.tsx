@@ -183,7 +183,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
 
       {/* Bandeau d'échelle : toujours visible. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center p-3">
-        <p role="status" className="pointer-events-auto max-w-2xl rounded-lg border border-primary/50 bg-background/85 px-4 py-2 text-center text-sm backdrop-blur">
+        <p role="status" className="pointer-events-auto max-w-2xl verre rounded-2xl border-accent/40 px-5 py-2.5 text-center text-sm">
           {mode === "pedagogique" ? (
             <>
               <strong>Échelle pédagogique</strong> : distances compressées (racine carrée de la distance) et planètes très agrandies. Les
@@ -224,7 +224,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
               max="2100-12-31"
               value={toInputValue(displayTime)}
               onChange={(e) => e.target.value && setTime(Date.parse(`${e.target.value}T12:00:00Z`))}
-              className="rounded-md border border-input bg-background px-2 py-1"
+              className="champ py-1.5"
             />
           </label>
           <div role="radiogroup" aria-label="Échelle" className="ml-auto flex gap-1">
@@ -265,12 +265,12 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
       {tours.length > 0 && (
         <div className="absolute left-3 top-16 w-[min(90vw,18rem)] space-y-2">
           {!tour ? (
-            <details className="rounded-lg border border-border bg-background/85 p-3 text-sm backdrop-blur">
+            <details className="verre p-3 text-sm">
               <summary className="cursor-pointer font-semibold">Visites guidées</summary>
               <ul className="mt-2 space-y-1">
                 {tours.map((t) => (
                   <li key={t.id}>
-                    <button type="button" onClick={() => goToStep(t, 0)} className="w-full rounded px-2 py-1 text-left hover:bg-secondary">
+                    <button type="button" onClick={() => goToStep(t, 0)} className="w-full rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-foreground/10">
                       <span className="font-medium">{t.titre}</span>
                       <span className="block text-xs text-muted-foreground">{t.description}</span>
                     </button>
@@ -279,7 +279,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
               </ul>
             </details>
           ) : (
-            <div role="region" aria-label={`Visite : ${tour.tour.titre}`} className="rounded-lg border border-accent/60 bg-background/90 p-3 text-sm backdrop-blur">
+            <div role="region" aria-label={`Visite : ${tour.tour.titre}`} className="verre border-accent/50 p-3 text-sm">
               <div className="mb-1 flex items-center justify-between">
                 <p className="font-semibold">{tour.tour.titre}</p>
                 <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setTour(null)} aria-label="Quitter la visite">
@@ -307,7 +307,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
 
       {/* Panneau de l'objet sélectionné */}
       {selected && (
-        <div role="region" aria-label="Objet sélectionné" className="absolute right-3 top-16 w-[min(90vw,19rem)] rounded-lg border border-border bg-background/90 p-4 text-sm backdrop-blur">
+        <div role="region" aria-label="Objet sélectionné" className="absolute right-3 top-16 w-[min(90vw,19rem)] verre p-5 text-sm">
           <div className="flex items-start justify-between">
             <p className="font-display text-xl font-semibold">{selected === "soleil" ? "Soleil" : sel?.nom}</p>
             <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => select(null)} aria-label="Fermer">
@@ -348,7 +348,7 @@ export default function SolarSystemExplorer({ tours = [] }: { tours?: Tour[] }) 
       )}
 
       {/* Alternative textuelle : liste des objets visibles, navigable au clavier. */}
-      <div id="liste-objets" hidden={!showList} className="absolute bottom-32 right-3 max-h-[50vh] w-[min(92vw,24rem)] overflow-auto rounded-lg border border-border bg-background/95 p-3 text-sm">
+      <div id="liste-objets" hidden={!showList} className="absolute bottom-32 right-3 max-h-[50vh] w-[min(92vw,24rem)] overflow-auto verre p-3 text-sm">
         <table className="w-full">
           <caption className="mb-2 text-left font-semibold">Objets de la scène, le {dateFmt.format(date)}</caption>
           <thead className="text-xs text-muted-foreground">

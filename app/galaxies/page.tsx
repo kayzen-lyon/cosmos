@@ -83,12 +83,12 @@ export default function GalaxiesPage() {
 
       <SceneFrame
         label="Modèle 3D de galaxie (vue d'artiste)"
-        className="h-[72dvh] min-h-[480px] rounded-xl border border-border"
+        className="h-[72dvh] min-h-[480px] cadre-scene"
         fallback={<p>Les galaxies se classent en spirales, spirales barrées, elliptiques et irrégulières.</p>}
       >
         <GalaxyViewer showPresets />
       </SceneFrame>
-      <p className="mt-2 text-xs font-medium text-amber-300">
+      <p className="legende font-medium text-foreground/85">
         Vue d&apos;artiste, modèle simplifié — pas une carte de la Voie lactée ni d&apos;une galaxie réelle. Les étoiles sont tirées au
         hasard selon une forme choisie.
       </p>
@@ -118,20 +118,22 @@ export default function GalaxiesPage() {
             const page = `https://${img.site}.org/images/${img.id}/`
             return (
               <li key={img.id}>
-                <figure className="overflow-hidden rounded-xl border border-border bg-card">
+                <figure className="group h-full overflow-hidden panel">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://cdn.${img.site}.org/archives/images/screen/${img.id}.jpg`}
                     alt={img.titre}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover"
+                    width={800}
+                    height={600}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-sortie group-hover:scale-[1.03]"
                   />
-                  <figcaption className="space-y-1 p-3 text-sm">
-                    <p className="font-medium">{img.titre}</p>
+                  <figcaption className="relative space-y-1.5 border-t border-hairline bg-card p-4 text-sm">
+                    <p className="font-display font-semibold">{img.titre}</p>
                     <p className="text-xs text-muted-foreground">
                       Crédit : {img.credit} — CC BY 4.0.{" "}
-                      <a href={page} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                      <a href={page} className="lien" rel="noopener noreferrer" target="_blank">
                         <span lang="en">{img.original}</span>
                       </a>
                     </p>
@@ -156,10 +158,10 @@ export default function GalaxiesPage() {
             .join(", ")}
           . Le catalogue OpenNGC n&apos;attribue M102 à aucun objet : nous suivons la NASA, qui l&apos;identifie à la galaxie du Fuseau (NGC 5866).
         </p>
-        <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full text-sm">
+        <div className="cadre-tableau">
+          <table className="tableau">
             <caption className="sr-only">Galaxies du catalogue de Messier, par numéro</caption>
-            <thead className="bg-card text-left text-muted-foreground">
+            <thead>
               <tr>
                 <th scope="col" className="p-2">
                   Objet
@@ -183,7 +185,7 @@ export default function GalaxiesPage() {
             </thead>
             <tbody>
               {galaxies.map((g) => (
-                <tr key={g.m} className="border-t border-border">
+                <tr key={g.m}>
                   <th scope="row" className="p-2 text-left font-medium">
                     M{g.m}
                     {g.ngc && <span className="ml-2 text-xs font-normal text-muted-foreground">{g.ngc}</span>}
@@ -192,7 +194,7 @@ export default function GalaxiesPage() {
                     {g.nom ?? "—"}
                   </td>
                   <td className="p-2">{g.con ?? "—"}</td>
-                  <td className="p-2 font-mono text-xs">
+                  <td className="p-2 whitespace-nowrap font-mono text-xs">
                     {formatRa(g.ra)} · {formatDec(g.dec)}
                   </td>
                   <td className="p-2 text-right font-mono">{g.mag === null ? "n. d." : formatNumber(g.mag, 1)}</td>
@@ -202,7 +204,7 @@ export default function GalaxiesPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="legende">
           Taille apparente : grand axe en minutes d&apos;arc (la pleine Lune mesure environ 32′ en moyenne, d&apos;après la fiche NASA de la
           Lune). « n. d. » : donnée non disponible.
         </p>

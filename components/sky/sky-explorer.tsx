@@ -214,15 +214,15 @@ export default function SkyExplorer() {
             placeholder="Chercher une étoile, une constellation, une planète…"
             aria-label="Chercher une étoile, une constellation ou une planète"
             aria-controls="resultats-ciel"
-            className="w-full rounded-md border border-input bg-background/90 py-2 pl-9 pr-3 text-sm backdrop-blur"
+            className="champ w-full rounded-full py-2.5 pl-9 pr-4 backdrop-blur-xl"
           />
         </div>
         {query.trim().length >= 2 && (
-          <ul id="resultats-ciel" aria-live="polite" className="max-h-72 overflow-auto rounded-md border border-border bg-background/95 p-1 text-sm">
+          <ul id="resultats-ciel" aria-live="polite" className="max-h-72 overflow-auto verre p-1.5 text-sm">
             {results.length === 0 && <li className="px-2 py-1 text-muted-foreground">Aucun résultat.</li>}
             {results.map((r, i) => (
               <li key={`${r.label}-${i}`}>
-                <button type="button" onClick={() => (r.select(), setQuery(""))} className="w-full rounded px-2 py-1 text-left hover:bg-secondary focus:bg-secondary">
+                <button type="button" onClick={() => (r.select(), setQuery(""))} className="w-full rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-foreground/10 focus:bg-foreground/10">
                   {r.label} <span className="text-xs text-muted-foreground">· {r.detail}</span>
                 </button>
               </li>
@@ -241,7 +241,7 @@ export default function SkyExplorer() {
         <Button size="sm" variant={showPlanets ? "secondary" : "outline"} aria-pressed={showPlanets} onClick={() => setShowPlanets(!showPlanets)}>
           Planètes du jour
         </Button>
-        <label className="flex items-center gap-2 rounded-md bg-background/80 px-2 py-1">
+        <label className="flex items-center gap-2 rounded-full bg-background/75 px-3 py-1.5 backdrop-blur-xl">
           <span>Magnitude limite : {formatNumber(limit, 1)}</span>
           <input type="range" min={2} max={6.5} step={0.5} value={limit} onChange={(e) => setLimit(Number(e.target.value))} className="accent-[hsl(var(--primary))]" />
         </label>
@@ -254,7 +254,7 @@ export default function SkyExplorer() {
       </div>
 
       {selection && (
-        <div role="region" aria-label="Objet sélectionné" aria-live="polite" className="absolute right-3 top-3 w-[min(92vw,19rem)] rounded-lg border border-border bg-background/95 p-4 text-sm">
+        <div role="region" aria-label="Objet sélectionné" aria-live="polite" className="absolute right-3 top-3 w-[min(92vw,19rem)] verre p-5 text-sm">
           <div className="flex items-start justify-between gap-2">
             <p className="font-display text-xl font-semibold">
               {selection.kind === "etoile"
