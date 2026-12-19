@@ -1,0 +1,9 @@
+# Secrets et fichiers locaux : jamais envoyés à Vercel.
+.env*
+.dev.vars
+.open-next
+.next
+.wrangler
+node_modules
+test-results
+playwright-report

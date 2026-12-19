@@ -4,8 +4,7 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // Domaine du site : Cloudflare crée l'enregistrement DNS et le certificat (zone kayzen-lyon.com du même compte).
-  "routes": [{ "pattern": "kosmos.kayzen-lyon.com", "custom_domain": true }],
+  // Plus de domaine ici : kosmos.kayzen-lyon.com est servi par Vercel depuis le 2026-12-19 (Worker bloqué, erreur 1103).
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
