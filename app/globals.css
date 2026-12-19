@@ -43,6 +43,21 @@
     --sidebar-accent-foreground: 40 25% 94%;
     --sidebar-border: 230 22% 20%;
     --sidebar-ring: 38 92% 62%;
+
+    /* Discipline du signal : l'ambre --primary ne marque que l'action principale (et les liens).
+       Les repères (surtitres, numéros, points) prennent --accent ou --muted-foreground. */
+    --hairline: 230 22% 100% / 0.08;
+    --radius-carte: 1rem;
+    --shadow-e1: 0 1px 0 0 hsl(0 0% 100% / 0.04) inset, 0 1px 2px hsl(232 60% 2% / 0.5);
+    --shadow-e2: 0 1px 0 0 hsl(0 0% 100% / 0.05) inset, 0 8px 24px -8px hsl(232 60% 2% / 0.7);
+    --shadow-e3: 0 1px 0 0 hsl(0 0% 100% / 0.06) inset, 0 18px 48px -16px hsl(232 60% 2% / 0.85);
+    --shadow-e4: 0 1px 0 0 hsl(0 0% 100% / 0.07) inset, 0 32px 80px -24px hsl(232 60% 1% / 0.95);
+    --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Échelle typographique fluide. */
+    --fs-h1: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+    --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    --fs-h3: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem);
     color-scheme: dark;
   }
 }
@@ -65,6 +80,18 @@
     @apply font-display tracking-tight;
     text-wrap: balance;
   }
+  /* Titres éditoriaux : serif fine à une seule graisse (pas de faux gras). */
+  h1,
+  h2 {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+  }
+  h1 em,
+  h2 em {
+    font-style: italic;
+    color: hsl(var(--foreground) / 0.72);
+  }
   :focus-visible {
     outline: 3px solid hsl(var(--ring));
     outline-offset: 2px;
@@ -76,6 +103,81 @@
 }
 
 @layer utilities {
+  /* Les classes de graisse posées sur un h1/h2 ne doivent pas produire un faux gras de la serif. */
+  h1.font-semibold,
+  h2.font-semibold,
+  h1.font-bold,
+  h2.font-bold {
+    font-weight: 400;
+  }
+  .text-h1 {
+    font-size: var(--fs-h1);
+  }
+  .text-h2 {
+    font-size: var(--fs-h2);
+  }
+  .measure {
+    max-width: 68ch;
+  }
+  /* Surtitre technique : chasse fixe, capitales espacées, point de repère cyan. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-muted-foreground;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-accent;
+    box-shadow: 0 0 10px hsl(var(--accent) / 0.8);
+  }
+  /* Filet fin, plus discret que --border. */
+  .border-hairline {
+    border-color: hsl(var(--hairline));
+  }
+  /* Surface « instrument » : fond légèrement relevé, liseré lumineux en haut. */
+  .surface {
+    background: linear-gradient(180deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.6));
+    border: 1px solid hsl(var(--hairline));
+    box-shadow: var(--shadow-e2);
+  }
+  /* Bouton d'action principal (un seul par écran). */
+  .btn-action {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-display font-semibold text-primary-foreground;
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.4), 0 10px 30px -10px hsl(var(--primary) / 0.6);
+    transition:
+      transform 0.4s var(--ease-sortie),
+      box-shadow 0.4s var(--ease-sortie),
+      background-color 0.2s;
+  }
+  .btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.6), 0 16px 40px -12px hsl(var(--primary) / 0.75);
+  }
+  /* Bouton secondaire neutre. */
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 font-display font-medium text-foreground transition-colors hover:bg-foreground/5;
+    border-color: hsl(var(--foreground) / 0.18);
+  }
+  /* Flèche qui glisse au survol du parent .group. */
+  .fleche {
+    transition: transform 0.5s var(--ease-sortie);
+  }
+  .group:hover .fleche,
+  .group:focus-visible .fleche {
+    transform: translateX(4px);
+  }
+  /* Grain photographique très léger, pour casser l'aplat numérique. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   .text-balance {
     text-wrap: balance;
   }
@@ -101,7 +203,7 @@
     max-width: 68ch;
   }
   .prose-cosmos h2 {
-    @apply mt-10 mb-3 text-2xl font-semibold text-foreground;
+    @apply mt-12 mb-3 text-[2rem] text-foreground;
   }
   .prose-cosmos h3 {
     @apply mt-8 mb-2 text-xl font-semibold text-foreground;

@@ -3,26 +3,26 @@ import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card/40">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="space-y-3">
-          <p className="font-display text-lg font-semibold">{SITE.nom}</p>
-          <p className="max-w-md text-muted-foreground">{SITE.description}</p>
-          <p className="max-w-md text-muted-foreground">
-            Site indépendant, non affilié à la NASA, à l&apos;ESA ni à aucune agence spatiale. Les données et images
-            proviennent de sources ouvertes, toutes citées sur la{" "}
-            <Link href="/sources" className="text-primary underline underline-offset-4">
+    <footer className="grain relative overflow-hidden border-t border-hairline bg-[hsl(232_40%_4%)]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-16 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="space-y-4">
+          <p className="eyebrow">Atlas éducatif · données ouvertes</p>
+          <p className="measure text-muted-foreground">{SITE.description}</p>
+          <p className="measure text-muted-foreground">
+            Site indépendant, non affilié à la NASA, à l&apos;ESA ni à aucune agence spatiale. Les données et images proviennent de sources
+            ouvertes, toutes citées sur la{" "}
+            <Link href="/sources" className="text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-accent">
               page Sources
             </Link>
             .
           </p>
         </div>
         <nav aria-label="Parcours (pied de page)">
-          <p className="mb-2 font-semibold">Parcours</p>
-          <ul className="space-y-1 text-muted-foreground">
+          <p className="eyebrow mb-4">Parcours</p>
+          <ul className="space-y-2 text-muted-foreground">
             {PARCOURS.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className="hover:text-foreground">
+                <Link href={i.href} className="transition-colors hover:text-foreground">
                   {i.titre}
                 </Link>
               </li>
@@ -30,11 +30,11 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="Outils (pied de page)">
-          <p className="mb-2 font-semibold">Outils</p>
-          <ul className="space-y-1 text-muted-foreground">
+          <p className="eyebrow mb-4">Outils</p>
+          <ul className="space-y-2 text-muted-foreground">
             {OUTILS.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className="hover:text-foreground">
+                <Link href={i.href} className="transition-colors hover:text-foreground">
                   {i.titre}
                 </Link>
               </li>
@@ -42,6 +42,13 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
+      {/* Signature : le nom du site en très grand, purement décoratif. */}
+      <p
+        aria-hidden
+        className="pointer-events-none select-none px-4 text-center font-serif text-[clamp(5rem,22vw,20rem)] leading-[0.8] tracking-tight text-transparent [-webkit-text-stroke:1px_hsl(var(--foreground)/0.12)] [background:linear-gradient(180deg,hsl(var(--foreground)/0.09),transparent_85%)] [-webkit-background-clip:text] [background-clip:text]"
+      >
+        {SITE.nom}
+      </p>
     </footer>
   )
 }

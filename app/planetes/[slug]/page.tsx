@@ -75,8 +75,8 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{fiche?.frontmatter.categorie ?? TYPE_LABEL[p.type]}</p>
-          <h1 className="mt-2 text-5xl font-semibold">{p.nom}</h1>
+          <p className="eyebrow">{fiche?.frontmatter.categorie ?? TYPE_LABEL[p.type]}</p>
+          <h1 className="mt-4 text-h1">{p.nom}</h1>
           {fiche && <p className="mt-4 text-xl text-muted-foreground text-pretty">{fiche.frontmatter.accroche}</p>}
 
           <div className="mt-6">
@@ -94,7 +94,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
           <figure>
             <SceneFrame
               label={`Globe 3D de ${p.nom}`}
-              className="aspect-square rounded-xl border border-border"
+              className="aspect-square rounded-carte border border-hairline shadow-e3"
               fallback={<p>Globe 3D indisponible.</p>}
             >
               <PlanetGlobe slug={slug} obliquite={p.chiffres.obliquite} />
@@ -104,15 +104,15 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
             </figcaption>
           </figure>
 
-          <section aria-labelledby="chiffres" className="rounded-xl border border-border bg-card/70 p-5">
-            <h2 id="chiffres" className="mb-3 text-xl font-semibold">
+          <section aria-labelledby="chiffres" className="surface rounded-carte p-6">
+            <h2 id="chiffres" className="mb-3 text-3xl">
               Chiffres clés
             </h2>
-            <dl className="divide-y divide-border text-sm">
+            <dl className="divide-y divide-[hsl(var(--hairline))] text-sm">
               {keyFacts(p).map((r) => (
                 <div key={r.label} className="grid grid-cols-[1fr_auto] gap-x-4 py-2">
                   <dt className="text-muted-foreground">{r.label}</dt>
-                  <dd className="text-right font-medium">
+                  <dd className="text-right font-medium tabular-nums">
                     {r.valeur}
                     {r.detail && <span className="block text-xs font-normal text-muted-foreground">{r.detail}</span>}
                   </dd>
@@ -137,8 +137,8 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
           </h2>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {fiche.frontmatter.missions.map((m) => (
-              <li key={m.nom} className="rounded-xl border border-border bg-card/60 p-4">
-                <p className="font-mono text-xs text-primary">
+              <li key={m.nom} className="surface rounded-carte p-5">
+                <p className="font-mono text-xs text-accent">
                   {m.annee} · {m.agence}
                 </p>
                 <p className="font-display text-lg font-semibold">{m.nom}</p>

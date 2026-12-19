@@ -13,7 +13,18 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      /* Élévations codifiées : aucune autre ombre dans le site. */
+      boxShadow: {
+        e1: 'var(--shadow-e1)',
+        e2: 'var(--shadow-e2)',
+        e3: 'var(--shadow-e3)',
+        e4: 'var(--shadow-e4)',
+      },
+      transitionTimingFunction: {
+        sortie: 'var(--ease-sortie)',
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -68,6 +79,7 @@ const config: Config = {
         },
       },
       borderRadius: {
+        carte: 'var(--radius-carte)',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
@@ -98,4 +110,4 @@ const config: Config = {
   },
   plugins: [animate],
 }
-export default config
+export default config

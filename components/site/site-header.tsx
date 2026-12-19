@@ -1,83 +1,77 @@
 import Link from "next/link"
 import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
+import { NavLink } from "./nav-link"
 
 function Logo() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7">
-      <circle cx="16" cy="16" r="5" fill="hsl(var(--primary))" />
-      <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="hsl(var(--accent))" strokeWidth="1.5" transform="rotate(-25 16 16)" />
-      <circle cx="27" cy="11" r="1.8" fill="hsl(var(--foreground))" />
+      <circle cx="16" cy="16" r="4.5" fill="hsl(var(--primary))" />
+      <ellipse cx="16" cy="16" rx="13" ry="4.6" fill="none" stroke="hsl(var(--foreground) / 0.85)" strokeWidth="1.1" transform="rotate(-25 16 16)" />
+      <circle cx="27.2" cy="10.6" r="1.6" fill="hsl(var(--accent))" />
     </svg>
   )
 }
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-border/60 bg-background/75 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-hairline bg-background/60 backdrop-blur-xl backdrop-saturate-150">
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Aller au contenu
       </a>
       <div className="mx-auto flex h-full max-w-7xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
+        <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl tracking-tight">
           <Logo />
           {SITE.nom}
         </Link>
 
-        <nav aria-label="Parcours" className="hidden flex-1 lg:block">
-          <ul className="flex items-center gap-1 text-sm">
+        <nav aria-label="Parcours" className="hidden flex-1 justify-center lg:flex">
+          <ul className="flex items-center text-sm">
             {PARCOURS.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                >
-                  {item.titre}
-                </Link>
+                <NavLink href={item.href}>{item.titre}</NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 text-sm">
-          <Link href="/quiz" className="hidden rounded-md px-2.5 py-2 text-muted-foreground hover:text-foreground sm:block">
-            Quiz
-          </Link>
-          <Link href="/glossaire" className="hidden rounded-md px-2.5 py-2 text-muted-foreground hover:text-foreground sm:block">
-            Glossaire
-          </Link>
+        <div className="ml-auto flex items-center gap-1 text-sm lg:ml-0">
+          <span className="hidden sm:contents">
+            <NavLink href="/quiz">Quiz</NavLink>
+            <NavLink href="/glossaire">Glossaire</NavLink>
+          </span>
 
           {/* Menu complet : <details> natif, fonctionne sans JavaScript et au clavier. */}
-          <details className="group relative">
-            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-border px-3 py-2 hover:bg-secondary [&::-webkit-details-marker]:hidden">
+          <details className="group relative ml-1">
+            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 transition-colors hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
               <span>Menu</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3 transition-transform group-open:rotate-180">
-                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+              <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3 transition-transform duration-300 group-open:rotate-180">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </summary>
-            <div className="absolute right-0 mt-2 w-[min(92vw,36rem)] rounded-xl border border-border bg-popover p-4 shadow-2xl">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Parcours</p>
-                  <ul className="space-y-1">
+            <div className="absolute right-0 mt-3 border border-hairline w-[min(92vw,38rem)] overflow-hidden rounded-carte bg-popover p-2 shadow-e4">
+              <div className="grid gap-1 sm:grid-cols-2">
+                <div className="p-3">
+                  <p className="eyebrow mb-3">Parcours</p>
+                  <ul className="space-y-0.5">
                     {PARCOURS.map((item, i) => (
                       <li key={item.href}>
-                        <Link href={item.href} className="block rounded-md px-2 py-1.5 hover:bg-secondary">
-                          <span className="mr-2 font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
+                        <Link href={item.href} className="flex items-baseline gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-foreground/5">
+                          <span className="font-mono text-[0.6875rem] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                           {item.titre}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Outils</p>
-                  <ul className="space-y-1">
+                <div className="rounded-xl bg-foreground/[0.03] p-3">
+                  <p className="eyebrow mb-3">Outils</p>
+                  <ul className="space-y-0.5">
                     {OUTILS.map((item) => (
                       <li key={item.href}>
-                        <Link href={item.href} className="block rounded-md px-2 py-1.5 hover:bg-secondary">
+                        <Link href={item.href} className="block rounded-lg px-2 py-1.5 transition-colors hover:bg-foreground/5">
                           {item.titre}
                           <span className="block text-xs text-muted-foreground">{item.description}</span>
                         </Link>
