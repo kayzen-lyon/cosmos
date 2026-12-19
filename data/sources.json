@@ -317,5 +317,55 @@
     "categorie": "donnees",
     "usage": "Liste des prochains lancements, toutes agences, interrogée côté serveur avec un cache de 30 minutes.",
     "obligation": "Citer The Space Devs ; respecter la limite de requêtes."
+  },
+  {
+    "id": "usno",
+    "titre": "USNO Astronomical Applications — API",
+    "auteur": "U.S. Naval Observatory",
+    "url": "https://aa.usno.navy.mil/data/api",
+    "licence": "Données publiques (gouvernement des États-Unis)",
+    "categorie": "donnees",
+    "usage": "Lever, passage et coucher de la Lune à Lyon, dates et heures des phases, interrogés côté serveur avec un cache d'un jour au moins.",
+    "obligation": "Citer l'USNO ; ne pas laisser entendre une approbation de l'U.S. Navy."
+  },
+  {
+    "id": "nasa-eclipses",
+    "titre": "NASA Eclipse Web Site — catalogues des éclipses",
+    "auteur": "Fred Espenak, NASA Goddard Space Flight Center",
+    "url": "https://eclipse.gsfc.nasa.gov/eclipse.html",
+    "licence": "Données publiques (NASA)",
+    "categorie": "donnees",
+    "usage": "Dates, types et heures du maximum des éclipses jusqu'à fin 2028.",
+    "obligation": "Citer « Eclipse Predictions by Fred Espenak, NASA's GSFC »."
+  },
+  {
+    "id": "usgs-gazetteer",
+    "titre": "Gazetteer of Planetary Nomenclature",
+    "auteur": "UAI / USGS Astrogeology Science Center",
+    "url": "https://planetarynames.wr.usgs.gov/",
+    "licence": "Domaine public (gouvernement des États-Unis)",
+    "categorie": "donnees",
+    "usage": "Noms officiels, positions et tailles des mers, cratères et montagnes de la Lune de l'atlas (extrait le 19 décembre 2026).",
+    "obligation": "Citer le Gazetteer of Planetary Nomenclature (UAI, USGS)."
+  },
+  {
+    "id": "lroc",
+    "titre": "LROC — coordonnées des engins posés sur la Lune",
+    "auteur": "Lunar Reconnaissance Orbiter Camera, Arizona State University / NASA",
+    "url": "https://lroc.im-ldi.com/",
+    "licence": "Données publiques (NASA)",
+    "categorie": "donnees",
+    "usage": "Positions des atterrisseurs mesurées sur les images de la sonde LRO.",
+    "obligation": "Citer NASA/GSFC/Arizona State University."
+  },
+  {
+    "id": "nssdc",
+    "titre": "NSSDC — sites d'atterrissage lunaires",
+    "auteur": "NASA Space Science Data Coordinated Archive",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+    "licence": "Données publiques (NASA)",
+    "categorie": "donnees",
+    "usage": "Positions des modules Apollo et des sondes jamais retrouvées par LRO (Luna 9, Luna 13).",
+    "obligation": "Citer la NASA (NSSDC)."
   }
 ]

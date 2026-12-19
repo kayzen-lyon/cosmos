@@ -3,6 +3,9 @@ import { expect, test } from "@playwright/test"
 
 const PAGES: [string, string][] = [
   ["/", "Explorer l'Univers"],
+  ["/lune", "La Lune en ce moment"],
+  ["/lune/calendrier", "Calendrier lunaire"],
+  ["/lune/carte", "Atlas de la Lune"],
   ["/systeme-solaire", "Système solaire"],
   ["/planetes", "Les planètes"],
   ["/planetes/saturne", "Saturne"],

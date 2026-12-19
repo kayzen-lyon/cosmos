@@ -1,0 +1,942 @@
+{
+ "source": "Gazetteer of Planetary Nomenclature (UAI / USGS Astrogeology), extrait le 2026-12-19 : mers, océan, lacs, golfes et marais de plus de 150 km, cratères de plus de 150 km et cratères célèbres, montagnes de plus de 250 km. Longitudes comptées vers l'est, de -180 à 180.",
+ "reliefs": [
+  {
+   "nom": "Oceanus Procellarum",
+   "type": "Oceanus",
+   "lat": 20.67,
+   "lon": -56.68,
+   "diametre": 2592,
+   "nomFr": "Océan des Tempêtes"
+  },
+  {
+   "nom": "Mare Frigoris",
+   "type": "Mare",
+   "lat": 57.59,
+   "lon": -0.01,
+   "diametre": 1446,
+   "nomFr": "Mer du Froid"
+  },
+  {
+   "nom": "Mare Imbrium",
+   "type": "Mare",
+   "lat": 34.72,
+   "lon": -14.91,
+   "diametre": 1146,
+   "nomFr": "Mer des Pluies"
+  },
+  {
+   "nom": "Mare Australe",
+   "type": "Mare",
+   "lat": -47.77,
+   "lon": 91.99,
+   "diametre": 997,
+   "nomFr": "Mer Australe"
+  },
+  {
+   "nom": "Montes Cordillera",
+   "type": "Mons",
+   "lat": -19.44,
+   "lon": -94.93,
+   "diametre": 964,
+   "nomFr": "Cordillère"
+  },
+  {
+   "nom": "Mare Tranquillitatis",
+   "type": "Mare",
+   "lat": 8.35,
+   "lon": 30.83,
+   "diametre": 876,
+   "nomFr": "Mer de la Tranquillité"
+  },
+  {
+   "nom": "Mare Fecunditatis",
+   "type": "Mare",
+   "lat": -7.83,
+   "lon": 53.67,
+   "diametre": 840,
+   "nomFr": "Mer de la Fécondité"
+  },
+  {
+   "nom": "Mare Nubium",
+   "type": "Mare",
+   "lat": -20.59,
+   "lon": -17.29,
+   "diametre": 714,
+   "nomFr": "Mer des Nuées"
+  },
+  {
+   "nom": "Montes Rook",
+   "type": "Mons",
+   "lat": -19.49,
+   "lon": -94.95,
+   "diametre": 682,
+   "nomFr": "Monts Rook"
+  },
+  {
+   "nom": "Mare Serenitatis",
+   "type": "Mare",
+   "lat": 27.29,
+   "lon": 18.36,
+   "diametre": 674,
+   "nomFr": "Mer de la Sérénité"
+  },
+  {
+   "nom": "Montes Apenninus",
+   "type": "Mons",
+   "lat": 19.87,
+   "lon": 0.03,
+   "diametre": 600,
+   "nomFr": "Apennins"
+  },
+  {
+   "nom": "Mare Crisium",
+   "type": "Mare",
+   "lat": 16.18,
+   "lon": 59.1,
+   "diametre": 556,
+   "nomFr": "Mer des Crises"
+  },
+  {
+   "nom": "Hertzsprung",
+   "type": "Crater",
+   "lat": 1.37,
+   "lon": -128.66,
+   "diametre": 536
+  },
+  {
+   "nom": "Apollo",
+   "type": "Crater",
+   "lat": -35.69,
+   "lon": -151.48,
+   "diametre": 524
+  },
+  {
+   "nom": "Mare Insularum",
+   "type": "Mare",
+   "lat": 7.79,
+   "lon": -30.64,
+   "diametre": 512,
+   "nomFr": "Mer des Îles"
+  },
+  {
+   "nom": "Montes Caucasus",
+   "type": "Mons",
+   "lat": 37.52,
+   "lon": 9.93,
+   "diametre": 444,
+   "nomFr": "Caucase"
+  },
+  {
+   "nom": "Lacus Somniorum",
+   "type": "Lacus",
+   "lat": 37.56,
+   "lon": 30.8,
+   "diametre": 425,
+   "nomFr": "Lac des Songes"
+  },
+  {
+   "nom": "Korolev",
+   "type": "Crater",
+   "lat": -4.19,
+   "lon": -157.41,
+   "diametre": 423
+  },
+  {
+   "nom": "Montes Jura",
+   "type": "Mons",
+   "lat": 47.49,
+   "lon": -36.11,
+   "diametre": 421,
+   "nomFr": "Jura"
+  },
+  {
+   "nom": "Mare Humorum",
+   "type": "Mare",
+   "lat": -24.48,
+   "lon": -38.57,
+   "diametre": 420,
+   "nomFr": "Mer des Humeurs"
+  },
+  {
+   "nom": "Montes Haemus",
+   "type": "Mons",
+   "lat": 17.11,
+   "lon": 12.03,
+   "diametre": 385,
+   "nomFr": "Haemus"
+  },
+  {
+   "nom": "Lacus Veris",
+   "type": "Lacus",
+   "lat": -16.48,
+   "lon": -85.91,
+   "diametre": 383,
+   "nomFr": "Lac du Printemps"
+  },
+  {
+   "nom": "Lorentz",
+   "type": "Crater",
+   "lat": 34.59,
+   "lon": -97.19,
+   "diametre": 378
+  },
+  {
+   "nom": "Mare Smythii",
+   "type": "Mare",
+   "lat": -1.71,
+   "lon": 87.05,
+   "diametre": 374,
+   "nomFr": "Mer de Smyth"
+  },
+  {
+   "nom": "Mare Marginis",
+   "type": "Mare",
+   "lat": 12.7,
+   "lon": 86.52,
+   "diametre": 358,
+   "nomFr": "Mer Marginale"
+  },
+  {
+   "nom": "Mare Cognitum",
+   "type": "Mare",
+   "lat": -10.53,
+   "lon": -22.31,
+   "diametre": 350,
+   "nomFr": "Mer Connue"
+  },
+  {
+   "nom": "Poincare",
+   "type": "Crater",
+   "lat": -56.86,
+   "lon": 163.99,
+   "diametre": 346
+  },
+  {
+   "nom": "Mare Nectaris",
+   "type": "Mare",
+   "lat": -15.19,
+   "lon": 34.6,
+   "diametre": 339,
+   "nomFr": "Mer du Nectar"
+  },
+  {
+   "nom": "Harkhebi",
+   "type": "Crater",
+   "lat": 40.87,
+   "lon": 98.74,
+   "diametre": 337
+  },
+  {
+   "nom": "Montes Alpes",
+   "type": "Mons",
+   "lat": 48.36,
+   "lon": -0.58,
+   "diametre": 334,
+   "nomFr": "Alpes"
+  },
+  {
+   "nom": "Montes Carpatus",
+   "type": "Mons",
+   "lat": 14.57,
+   "lon": -23.62,
+   "diametre": 334,
+   "nomFr": "Carpates"
+  },
+  {
+   "nom": "Birkhoff",
+   "type": "Crater",
+   "lat": 58.45,
+   "lon": -145.65,
+   "diametre": 330
+  },
+  {
+   "nom": "Mendeleev",
+   "type": "Crater",
+   "lat": 5.38,
+   "lon": 141.17,
+   "diametre": 325
+  },
+  {
+   "nom": "Planck",
+   "type": "Crater",
+   "lat": -57.27,
+   "lon": 135.34,
+   "diametre": 319
+  },
+  {
+   "nom": "Schrodinger",
+   "type": "Crater",
+   "lat": -74.73,
+   "lon": 132.93,
+   "diametre": 316
+  },
+  {
+   "nom": "Sinus Aestuum",
+   "type": "Sinus",
+   "lat": 12.1,
+   "lon": -8.34,
+   "diametre": 316
+  },
+  {
+   "nom": "Bailly",
+   "type": "Crater",
+   "lat": -66.82,
+   "lon": -68.9,
+   "diametre": 301
+  },
+  {
+   "nom": "Palus Epidemiarum",
+   "type": "Palus",
+   "lat": -32.0,
+   "lon": -27.54,
+   "diametre": 300,
+   "nomFr": "Marais des Épidémies"
+  },
+  {
+   "nom": "Mare Orientale",
+   "type": "Mare",
+   "lat": -19.87,
+   "lon": -94.67,
+   "diametre": 294,
+   "nomFr": "Mer Orientale"
+  },
+  {
+   "nom": "Sinus Medii",
+   "type": "Sinus",
+   "lat": 1.63,
+   "lon": 1.03,
+   "diametre": 287,
+   "nomFr": "Golfe du Centre"
+  },
+  {
+   "nom": "Mare Ingenii",
+   "type": "Mare",
+   "lat": -33.25,
+   "lon": 164.83,
+   "diametre": 282,
+   "nomFr": "Mer de l'Ingéniosité"
+  },
+  {
+   "nom": "Mare Moscoviense",
+   "type": "Mare",
+   "lat": 27.28,
+   "lon": 148.12,
+   "diametre": 276,
+   "nomFr": "Mer de Moscou"
+  },
+  {
+   "nom": "Gagarin",
+   "type": "Crater",
+   "lat": -19.66,
+   "lon": 149.35,
+   "diametre": 262
+  },
+  {
+   "nom": "Milne",
+   "type": "Crater",
+   "lat": -31.0,
+   "lon": 112.78,
+   "diametre": 260
+  },
+  {
+   "nom": "Montes Pyrenaeus",
+   "type": "Mons",
+   "lat": -14.05,
+   "lon": 41.51,
+   "diametre": 251,
+   "nomFr": "Pyrénées"
+  },
+  {
+   "nom": "Sinus Iridum",
+   "type": "Sinus",
+   "lat": 45.01,
+   "lon": -31.67,
+   "diametre": 249,
+   "nomFr": "Golfe des Iris"
+  },
+  {
+   "nom": "Mare Undarum",
+   "type": "Mare",
+   "lat": 7.49,
+   "lon": 68.66,
+   "diametre": 245,
+   "nomFr": "Mer des Ondes"
+  },
+  {
+   "nom": "Mare Vaporum",
+   "type": "Mare",
+   "lat": 13.2,
+   "lon": 4.09,
+   "diametre": 242,
+   "nomFr": "Mer des Vapeurs"
+  },
+  {
+   "nom": "Fermi",
+   "type": "Crater",
+   "lat": -19.61,
+   "lon": 123.24,
+   "diametre": 241
+  },
+  {
+   "nom": "Van de Graaff",
+   "type": "Crater",
+   "lat": -27.04,
+   "lon": 172.01,
+   "diametre": 240
+  },
+  {
+   "nom": "Leibnitz",
+   "type": "Crater",
+   "lat": -38.24,
+   "lon": 179.35,
+   "diametre": 237
+  },
+  {
+   "nom": "Grimaldi",
+   "type": "Crater",
+   "lat": -5.38,
+   "lon": -68.36,
+   "diametre": 235
+  },
+  {
+   "nom": "d Alembert",
+   "type": "Crater",
+   "lat": 51.07,
+   "lon": 164.89,
+   "diametre": 234
+  },
+  {
+   "nom": "Pasteur",
+   "type": "Crater",
+   "lat": -11.58,
+   "lon": 104.91,
+   "diametre": 233
+  },
+  {
+   "nom": "Galois",
+   "type": "Crater",
+   "lat": -13.94,
+   "lon": -152.99,
+   "diametre": 232
+  },
+  {
+   "nom": "Clavius",
+   "type": "Crater",
+   "lat": -58.62,
+   "lon": -14.73,
+   "diametre": 231
+  },
+  {
+   "nom": "Mare Humboldtianum",
+   "type": "Mare",
+   "lat": 56.92,
+   "lon": 81.54,
+   "diametre": 231,
+   "nomFr": "Mer de Humboldt"
+  },
+  {
+   "nom": "Deslandres",
+   "type": "Crater",
+   "lat": -32.55,
+   "lon": -5.57,
+   "diametre": 227
+  },
+  {
+   "nom": "Campbell",
+   "type": "Crater",
+   "lat": 45.57,
+   "lon": 152.91,
+   "diametre": 222
+  },
+  {
+   "nom": "Sinus Asperitatis",
+   "type": "Sinus",
+   "lat": -5.41,
+   "lon": 27.49,
+   "diametre": 219,
+   "nomFr": "Golfe des Aspérités"
+  },
+  {
+   "nom": "Landau",
+   "type": "Crater",
+   "lat": 42.16,
+   "lon": -119.34,
+   "diametre": 218
+  },
+  {
+   "nom": "Belkovich",
+   "type": "Crater",
+   "lat": 61.53,
+   "lon": 90.15,
+   "diametre": 215
+  },
+  {
+   "nom": "Poczobutt",
+   "type": "Crater",
+   "lat": 57.27,
+   "lon": -99.23,
+   "diametre": 212
+  },
+  {
+   "nom": "Schickard",
+   "type": "Crater",
+   "lat": -44.38,
+   "lon": -55.11,
+   "diametre": 212
+  },
+  {
+   "nom": "Schwarzschild",
+   "type": "Crater",
+   "lat": 70.08,
+   "lon": 121.57,
+   "diametre": 211
+  },
+  {
+   "nom": "Lacus Temporis",
+   "type": "Lacus",
+   "lat": 46.77,
+   "lon": 56.21,
+   "diametre": 205,
+   "nomFr": "Lac du Temps"
+  },
+  {
+   "nom": "Janssen",
+   "type": "Crater",
+   "lat": -44.96,
+   "lon": 40.82,
+   "diametre": 201
+  },
+  {
+   "nom": "Oppenheimer",
+   "type": "Crater",
+   "lat": -35.32,
+   "lon": -166.03,
+   "diametre": 201
+  },
+  {
+   "nom": "Humboldt",
+   "type": "Crater",
+   "lat": -27.02,
+   "lon": 80.96,
+   "diametre": 199
+  },
+  {
+   "nom": "Lacus Excellentiae",
+   "type": "Lacus",
+   "lat": -35.65,
+   "lon": -43.58,
+   "diametre": 198,
+   "nomFr": "Lac de l'Excellence"
+  },
+  {
+   "nom": "Lacus Autumni",
+   "type": "Lacus",
+   "lat": -11.81,
+   "lon": -83.17,
+   "diametre": 196,
+   "nomFr": "Lac de l'Automne"
+  },
+  {
+   "nom": "Sinus Roris",
+   "type": "Sinus",
+   "lat": 50.26,
+   "lon": -50.86,
+   "diametre": 195,
+   "nomFr": "Golfe de la Rosée"
+  },
+  {
+   "nom": "Sinus Amoris",
+   "type": "Sinus",
+   "lat": 19.92,
+   "lon": 37.29,
+   "diametre": 189,
+   "nomFr": "Golfe de l'Amour"
+  },
+  {
+   "nom": "Zeeman",
+   "type": "Crater",
+   "lat": -75.07,
+   "lon": -135.06,
+   "diametre": 187
+  },
+  {
+   "nom": "Von Karman",
+   "type": "Crater",
+   "lat": -44.45,
+   "lon": 176.25,
+   "diametre": 186
+  },
+  {
+   "nom": "Petavius",
+   "type": "Crater",
+   "lat": -25.39,
+   "lon": 60.78,
+   "diametre": 184
+  },
+  {
+   "nom": "Tsiolkovskiy",
+   "type": "Crater",
+   "lat": -20.38,
+   "lon": 128.97,
+   "diametre": 184
+  },
+  {
+   "nom": "Mandel shtam",
+   "type": "Crater",
+   "lat": 5.7,
+   "lon": 162.39,
+   "diametre": 182
+  },
+  {
+   "nom": "Einstein",
+   "type": "Crater",
+   "lat": 16.6,
+   "lon": -88.65,
+   "diametre": 181
+  },
+  {
+   "nom": "Rozhdestvenskiy",
+   "type": "Crater",
+   "lat": 84.99,
+   "lon": -157.89,
+   "diametre": 181
+  },
+  {
+   "nom": "Palus Putredinis",
+   "type": "Palus",
+   "lat": 27.36,
+   "lon": 0.0,
+   "diametre": 180,
+   "nomFr": "Marais de la Putréfaction"
+  },
+  {
+   "nom": "Chebyshev",
+   "type": "Crater",
+   "lat": -34.01,
+   "lon": -132.88,
+   "diametre": 179
+  },
+  {
+   "nom": "Fabry",
+   "type": "Crater",
+   "lat": 43.07,
+   "lon": 100.68,
+   "diametre": 179
+  },
+  {
+   "nom": "Schiller",
+   "type": "Crater",
+   "lat": -51.72,
+   "lon": -39.78,
+   "diametre": 179
+  },
+  {
+   "nom": "Mach",
+   "type": "Crater",
+   "lat": 18.13,
+   "lon": -149.24,
+   "diametre": 175
+  },
+  {
+   "nom": "Hilbert",
+   "type": "Crater",
+   "lat": -17.87,
+   "lon": 108.32,
+   "diametre": 173
+  },
+  {
+   "nom": "Joliot",
+   "type": "Crater",
+   "lat": 25.79,
+   "lon": 93.39,
+   "diametre": 173
+  },
+  {
+   "nom": "Vertregt",
+   "type": "Crater",
+   "lat": -19.3,
+   "lon": 171.12,
+   "diametre": 173
+  },
+  {
+   "nom": "Gauss",
+   "type": "Crater",
+   "lat": 36.01,
+   "lon": 79.08,
+   "diametre": 171
+  },
+  {
+   "nom": "W  Bond",
+   "type": "Crater",
+   "lat": 65.41,
+   "lon": 3.52,
+   "diametre": 171
+  },
+  {
+   "nom": "Rowland",
+   "type": "Crater",
+   "lat": 56.98,
+   "lon": -162.48,
+   "diametre": 166
+  },
+  {
+   "nom": "Compton",
+   "type": "Crater",
+   "lat": 55.86,
+   "lon": 104.05,
+   "diametre": 165
+  },
+  {
+   "nom": "Heaviside",
+   "type": "Crater",
+   "lat": -10.44,
+   "lon": 166.77,
+   "diametre": 164
+  },
+  {
+   "nom": "Struve",
+   "type": "Crater",
+   "lat": 23.41,
+   "lon": -76.65,
+   "diametre": 164
+  },
+  {
+   "nom": "Hausen",
+   "type": "Crater",
+   "lat": -65.11,
+   "lon": -88.49,
+   "diametre": 163
+  },
+  {
+   "nom": "Palus Somni",
+   "type": "Palus",
+   "lat": 13.69,
+   "lon": 44.72,
+   "diametre": 163,
+   "nomFr": "Marais du Sommeil"
+  },
+  {
+   "nom": "Richardson",
+   "type": "Crater",
+   "lat": 30.93,
+   "lon": 99.89,
+   "diametre": 163
+  },
+  {
+   "nom": "Drygalski",
+   "type": "Crater",
+   "lat": -79.57,
+   "lon": -87.18,
+   "diametre": 162
+  },
+  {
+   "nom": "Lagrange",
+   "type": "Crater",
+   "lat": -32.6,
+   "lon": -71.45,
+   "diametre": 162
+  },
+  {
+   "nom": "Lippmann",
+   "type": "Crater",
+   "lat": -55.43,
+   "lon": -114.32,
+   "diametre": 160
+  },
+  {
+   "nom": "Tsander  Zander",
+   "type": "Crater",
+   "lat": 5.39,
+   "lon": -149.69,
+   "diametre": 160
+  },
+  {
+   "nom": "Lacus Mortis",
+   "type": "Lacus",
+   "lat": 45.13,
+   "lon": 27.32,
+   "diametre": 159,
+   "nomFr": "Lac de la Mort"
+  },
+  {
+   "nom": "Sinus Concordiae",
+   "type": "Sinus",
+   "lat": 10.98,
+   "lon": 42.47,
+   "diametre": 159,
+   "nomFr": "Golfe de la Concorde"
+  },
+  {
+   "nom": "Ashbrook",
+   "type": "Crater",
+   "lat": -81.1,
+   "lon": -110.58,
+   "diametre": 158
+  },
+  {
+   "nom": "Keeler",
+   "type": "Crater",
+   "lat": -9.78,
+   "lon": 161.78,
+   "diametre": 158
+  },
+  {
+   "nom": "Hedin",
+   "type": "Crater",
+   "lat": 2.87,
+   "lon": -76.57,
+   "diametre": 157
+  },
+  {
+   "nom": "Maginus",
+   "type": "Crater",
+   "lat": -50.03,
+   "lon": -5.98,
+   "diametre": 156
+  },
+  {
+   "nom": "Riccioli",
+   "type": "Crater",
+   "lat": -2.9,
+   "lon": -74.42,
+   "diametre": 156
+  },
+  {
+   "nom": "J  Herschel",
+   "type": "Crater",
+   "lat": 62.31,
+   "lon": -41.86,
+   "diametre": 154
+  },
+  {
+   "nom": "Lacus Timoris",
+   "type": "Lacus",
+   "lat": -39.42,
+   "lon": -27.95,
+   "diametre": 154,
+   "nomFr": "Lac de la Peur"
+  },
+  {
+   "nom": "Ptolemaeus",
+   "type": "Crater",
+   "lat": -9.16,
+   "lon": -1.84,
+   "diametre": 154
+  },
+  {
+   "nom": "Roche",
+   "type": "Crater",
+   "lat": -42.37,
+   "lon": 136.54,
+   "diametre": 153
+  },
+  {
+   "nom": "Lyot",
+   "type": "Crater",
+   "lat": -50.47,
+   "lon": 84.8,
+   "diametre": 151
+  },
+  {
+   "nom": "Sommerfeld",
+   "type": "Crater",
+   "lat": 64.83,
+   "lon": -161.54,
+   "diametre": 151
+  },
+  {
+   "nom": "Mare Anguis",
+   "type": "Mare",
+   "lat": 22.43,
+   "lon": 67.58,
+   "diametre": 146,
+   "nomFr": "Mer du Serpent"
+  },
+  {
+   "nom": "Mare Spumans",
+   "type": "Mare",
+   "lat": 1.3,
+   "lon": 65.3,
+   "diametre": 143,
+   "nomFr": "Mer Écumante"
+  },
+  {
+   "nom": "Langrenus",
+   "type": "Crater",
+   "lat": -8.86,
+   "lon": 61.04,
+   "diametre": 132
+  },
+  {
+   "nom": "Plato",
+   "type": "Crater",
+   "lat": 51.62,
+   "lon": -9.38,
+   "diametre": 101
+  },
+  {
+   "nom": "Theophilus",
+   "type": "Crater",
+   "lat": -11.45,
+   "lon": 26.28,
+   "diametre": 99
+  },
+  {
+   "nom": "Copernicus",
+   "type": "Crater",
+   "lat": 9.62,
+   "lon": -20.08,
+   "diametre": 96
+  },
+  {
+   "nom": "Daedalus",
+   "type": "Crater",
+   "lat": -5.83,
+   "lon": 179.4,
+   "diametre": 94
+  },
+  {
+   "nom": "Tycho",
+   "type": "Crater",
+   "lat": -43.3,
+   "lon": -11.22,
+   "diametre": 85
+  },
+  {
+   "nom": "Archimedes",
+   "type": "Crater",
+   "lat": 29.72,
+   "lon": -3.99,
+   "diametre": 81
+  },
+  {
+   "nom": "Eratosthenes",
+   "type": "Crater",
+   "lat": 14.47,
+   "lon": -11.32,
+   "diametre": 59
+  },
+  {
+   "nom": "Aristarchus",
+   "type": "Crater",
+   "lat": 23.73,
+   "lon": -47.49,
+   "diametre": 40
+  },
+  {
+   "nom": "Kepler",
+   "type": "Crater",
+   "lat": 8.12,
+   "lon": -38.01,
+   "diametre": 29
+  },
+  {
+   "nom": "Shackleton",
+   "type": "Crater",
+   "lat": -89.67,
+   "lon": 129.78,
+   "diametre": 21
+  }
+ ]
+}

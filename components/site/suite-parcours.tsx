@@ -25,7 +25,7 @@ export function SuiteParcours({ actuel }: { actuel: string }) {
           <Link href="/" className="group bg-background p-6 transition-colors hover:bg-card sm:p-8">
             <span className="text-sm text-muted-foreground">← Retour</span>
             <span className="mt-2 block font-display text-2xl font-bold tracking-tight">Accueil</span>
-            <span className="mt-1 block text-sm text-muted-foreground">Le parcours complet, en sept étapes.</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Le parcours complet, en huit étapes.</span>
           </Link>
         )}
         {suiv ? (

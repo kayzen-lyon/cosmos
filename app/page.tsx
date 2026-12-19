@@ -172,7 +172,7 @@ export default function Accueil() {
                 Le parcours
               </h2>
               <p className="measure mt-5 leading-relaxed text-muted-foreground">
-                Sept étapes, de notre voisinage immédiat jusqu&apos;aux limites de l&apos;Univers observable. Tu peux les suivre dans
+                Huit étapes, de notre voisinage immédiat jusqu&apos;aux limites de l&apos;Univers observable. Tu peux les suivre dans
                 l&apos;ordre ou piocher.
               </p>
             </div>
@@ -238,7 +238,7 @@ export default function Accueil() {
               Commence par notre étoile, <em>finis aux confins de l&apos;Univers</em>
             </h2>
             <p className="measure mx-auto mt-5 leading-relaxed text-muted-foreground">
-              Sept étapes, des données réelles et sourcées, et un quiz pour vérifier ce que tu as retenu.
+              Huit étapes, des données réelles et sourcées, et un quiz pour vérifier ce que tu as retenu.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link href="/systeme-solaire" className="btn-action group">

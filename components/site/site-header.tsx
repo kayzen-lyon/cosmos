@@ -23,12 +23,12 @@ export function SiteHeader() {
         Aller au contenu
       </a>
       <div className="mx-auto flex h-full max-w-7xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-display text-xl font-bold tracking-tight">
           <Logo />
           {SITE.nom}
         </Link>
 
-        <nav aria-label="Parcours" className="hidden flex-1 justify-center lg:flex">
+        <nav aria-label="Parcours" className="hidden flex-1 justify-center xl:flex">
           <ul className="flex items-center whitespace-nowrap text-sm">
             {PARCOURS.map((item) => (
               <li key={item.href}>
@@ -38,7 +38,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 text-sm lg:ml-0">
+        <div className="ml-auto flex items-center gap-1 text-sm xl:ml-0">
           <span className="hidden sm:contents">
             <NavLink href="/quiz">Quiz</NavLink>
             <NavLink href="/glossaire">Glossaire</NavLink>

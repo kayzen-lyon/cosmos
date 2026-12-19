@@ -6,6 +6,7 @@ export interface NavItem {
 
 /** Parcours « du proche au lointain », dans l'ordre de lecture conseillé. */
 export const PARCOURS: NavItem[] = [
+  { href: "/lune", titre: "La Lune", description: "La Lune en ce moment, son calendrier et son atlas." },
   { href: "/systeme-solaire", titre: "Système solaire", description: "Les planètes à leur vraie position, à la date de ton choix." },
   { href: "/planetes", titre: "Planètes", description: "Une fiche pour chaque planète, avec Pluton et Cérès." },
   { href: "/ciel", titre: "Le ciel", description: "Les étoiles visibles à l'œil nu et les 88 constellations." },
