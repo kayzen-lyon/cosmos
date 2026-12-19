@@ -54,10 +54,28 @@ export function SiteFooter() {
       {/* Signature : le nom du site en très grand, purement décoratif. */}
       <p
         aria-hidden
-        className="pointer-events-none select-none px-4 text-center font-serif text-[clamp(5rem,22vw,20rem)] leading-[0.8] tracking-tight text-transparent [-webkit-text-stroke:1px_hsl(var(--foreground)/0.12)] [background:linear-gradient(180deg,hsl(var(--foreground)/0.09),transparent_85%)] [-webkit-background-clip:text] [background-clip:text]"
+        className="pointer-events-none select-none px-4 text-center font-display font-bold tracking-tight text-[clamp(5rem,22vw,20rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1px_hsl(var(--foreground)/0.12)] [background:linear-gradient(180deg,hsl(var(--foreground)/0.09),transparent_85%)] [-webkit-background-clip:text] [background-clip:text]"
       >
         {SITE.nom}
       </p>
+      <div className="relative border-t border-hairline">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-muted-foreground sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {SITE.editeur} · {SITE.nom}
+          </p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/sources" className="transition-colors hover:text-foreground">
+              Sources et licences
+            </Link>
+            <a href="https://github.com/kayzen-lyon/kosmos" className="transition-colors hover:text-foreground">
+              Code source (licence MIT)
+            </a>
+            <a href="#contenu" className="transition-colors hover:text-foreground">
+              Haut de page ↑
+            </a>
+          </p>
+        </div>
+      </div>
     </footer>
   )
 }

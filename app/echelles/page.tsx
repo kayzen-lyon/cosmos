@@ -1,14 +1,19 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
+import { SuiteParcours } from "@/components/site/suite-parcours"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { SCALES } from "@/lib/scales"
 import { getSource } from "@/lib/sources"
 import { formatNumber, toSuperscript } from "@/lib/units"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Les échelles de l'Univers",
-  description: "De la Terre à l'Univers observable, par puissances de dix : chaque étape avec sa taille et sa source.",
-}
+  description:
+    "De la Terre à l'Univers observable, par puissances de dix : chaque étape avec sa taille et sa source.",
+  path: "/echelles",
+})
 
 export default function EchellesPage() {
   const exps = SCALES.map((s) => Math.log10(s.tailleMetres))
@@ -18,6 +23,7 @@ export default function EchellesPage() {
 
   return (
     <PageShell>
+      <JsonLd data={breadcrumbLd([{ nom: "Échelles", path: "/echelles" }])} />
       <PageHeader surtitre="Étape 07" titre="Les échelles de l'Univers">
         Chaque marche multiplie la taille. Pour garder tout sur une seule page, on compte en <strong>puissances de dix</strong> : 10
         {toSuperscript(3)} = 1 000, 10{toSuperscript(6)} = 1 million. Gagner un exposant, c&apos;est être dix fois plus grand.
@@ -48,7 +54,7 @@ export default function EchellesPage() {
                     </p>
                     <h2 className="mt-1 text-[2rem]">{s.titre}</h2>
                   </div>
-                  <p className="font-serif text-4xl tabular-nums text-accent">
+                  <p className="font-display font-bold tracking-tight text-4xl tabular-nums text-accent">
                     10{toSuperscript(Math.round(e))}
                     <span className="ml-1 font-mono text-sm text-muted-foreground">m</span>
                   </p>
@@ -83,6 +89,7 @@ export default function EchellesPage() {
       </p>
 
       <PageSources ids={ids} />
+      <SuiteParcours actuel="/echelles" />
     </PageShell>
   )
 }

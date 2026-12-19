@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { JsonLd } from "@/components/site/json-ld"
+import { absolu, breadcrumbLd, pageMeta } from "@/lib/seo"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MDXRemote } from "next-mdx-remote/rsc"
@@ -7,9 +9,9 @@ import { PlanetGlobe } from "@/components/scene/scenes"
 import { PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { glossaryRehype, readFiche } from "@/lib/content"
+import { formatNumber } from "@/lib/units"
 import { PLANETS, PLANETS_META, TYPE_LABEL, getPlanet, keyFacts } from "@/lib/planets"
 import { searchNasaImages } from "@/lib/nasa-images"
-import { SITE } from "@/lib/nav"
 
 // Fiches figées au build : leur texte est lu sur disque, ce qui est impossible dans un Worker Cloudflare.
 
@@ -37,7 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getPlanet(slug)
   const fiche = readFiche(slug)
   if (!p) return {}
-  return { title: `${p.nom} — fiche`, description: fiche?.frontmatter.accroche ?? `Chiffres clés et exploration de ${p.nom}.` }
+  return pageMeta({
+    title: `${p.nom} — fiche`,
+    description: fiche?.frontmatter.accroche ?? `Chiffres clés et exploration de ${p.nom}.`,
+    path: `/planetes/${slug}`,
+  })
 }
 
 export default async function PlanetePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -59,13 +65,21 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
     inLanguage: "fr",
     educationalLevel: "Collège",
     learningResourceType: "Fiche documentaire",
-    url: `${SITE.url}/planetes/${slug}`,
+    url: absolu(`/planetes/${slug}`),
+    image: absolu(`/textures/${slug}-1k.webp`),
+    isPartOf: { "@id": `${absolu("/")}#site` },
     about: { "@type": "Thing", name: p.nom },
   }
 
   return (
     <PageShell wide>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbLd([
+          { nom: "Planètes", path: "/planetes" },
+          { nom: p.nom, path: `/planetes/${slug}` },
+        ])}
+      />
       <nav aria-label="Fil d'Ariane" className="mb-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
         <Link href="/planetes" className="hover:text-foreground">
           Planètes
@@ -124,12 +138,14 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
             </dl>
             <p className="mt-3 text-xs text-muted-foreground">
               Source :{" "}
-              <a href={p.source.url} className="underline">
+              <a href={p.source.url} className="lien">
                 NASA Planetary Fact Sheet
               </a>
               , relevé le {PLANETS_META.dateExtraction}. {p.source.note}
             </p>
           </section>
+
+          {slug !== "terre" && <ComparaisonTerre p={p} />}
         </div>
       </div>
 
@@ -205,7 +221,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
         {prev ? (
           <Link href={`/planetes/${prev.slug}`} className="group bg-background p-6 transition-colors hover:bg-card">
             <span className="eyebrow">Planète précédente</span>
-            <span className="mt-2 flex items-center gap-3 font-serif text-3xl">
+            <span className="mt-2 flex items-center gap-3 font-display font-bold tracking-tight text-3xl">
               <span aria-hidden className="inline-block transition-transform duration-500 ease-sortie group-hover:-translate-x-1">←</span>
               {prev.nom}
             </span>
@@ -216,7 +232,7 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
         {next ? (
           <Link href={`/planetes/${next.slug}`} className="group bg-background p-6 text-right transition-colors hover:bg-card">
             <span className="eyebrow">Planète suivante</span>
-            <span className="mt-2 flex items-center justify-end gap-3 font-serif text-3xl">
+            <span className="mt-2 flex items-center justify-end gap-3 font-display font-bold tracking-tight text-3xl">
               {next.nom}
               <span aria-hidden className="fleche inline-block">→</span>
             </span>
@@ -232,5 +248,54 @@ export default async function PlanetePage({ params }: { params: Promise<{ slug: 
         ]}
       />
     </PageShell>
+  )
+}
+
+type Planete = NonNullable<ReturnType<typeof getPlanet>>
+
+/** La planète face à la Terre, sur trois grandeurs de la fiche NASA : barres à la même échelle, rapport écrit en clair. */
+function ComparaisonTerre({ p }: { p: Planete }) {
+  const terre = getPlanet("terre")
+  if (!terre) return null
+  const lignes = [
+    { label: "Diamètre", a: p.chiffres.diametre, t: terre.chiffres.diametre },
+    { label: "Masse", a: p.chiffres.masse, t: terre.chiffres.masse },
+    { label: "Gravité à la surface", a: p.chiffres.gravite, t: terre.chiffres.gravite },
+  ].filter((l): l is { label: string; a: number; t: number } => l.a !== null && l.t !== null && l.t > 0)
+  if (lignes.length === 0) return null
+  return (
+    <section aria-labelledby="comparaison-terre" className="surface rounded-carte p-6">
+      <h2 id="comparaison-terre" className="mb-4 text-2xl">
+        Comparée à la Terre
+      </h2>
+      <ul className="space-y-4 text-sm">
+        {lignes.map((l) => {
+          const k = l.a / l.t
+          const max = Math.max(l.a, l.t)
+          return (
+            <li key={l.label}>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-muted-foreground">{l.label}</span>
+                <span className="font-display font-bold tabular-nums">
+                  {k >= 0.995 && k <= 1.005 ? "comme la Terre" : `× ${formatNumber(k, k < 0.1 ? 3 : 2)}`}
+                </span>
+              </div>
+              <div aria-hidden className="mt-2 space-y-1">
+                <span className="block h-1.5 rounded-full bg-accent" style={{ width: `${Math.max(1.5, (l.a / max) * 100)}%` }} />
+                <span className="block h-1.5 rounded-full bg-foreground/25" style={{ width: `${Math.max(1.5, (l.t / max) * 100)}%` }} />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mt-4 flex gap-4 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="h-1.5 w-3 rounded-full bg-accent" /> {p.nom}
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="h-1.5 w-3 rounded-full bg-foreground/25" /> Terre
+        </span>
+      </p>
+    </section>
   )
 }

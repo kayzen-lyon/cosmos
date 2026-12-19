@@ -40,6 +40,7 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
   const [score, setScore] = useState(0)
   const [records, setRecords] = useState<Record<string, number | null>>({})
   const titreRef = useRef<HTMLHeadingElement>(null)
+  const suivanteRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => setRecords(Object.fromEntries(niveaux.map((n) => [n.id, lireRecord(n.id)]))), [niveaux])
   useEffect(() => titreRef.current?.focus(), [niveau, index])
@@ -59,6 +60,34 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
     }
   }, [fini, niveau, score])
 
+  const repondre = (i: number) => {
+    if (!niveau || reponse !== null) return
+    setReponse(i)
+    if (i === niveau.questions[index].bonneReponse) setScore((s) => s + 1)
+  }
+
+  // Clavier : touches 1 à 4 ou A à D pour répondre (hors champ de saisie).
+  useEffect(() => {
+    if (!niveau || fini || reponse !== null) return
+    const n = niveau.questions[index].choix.length
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select")) return
+      const k = e.key.toLowerCase()
+      const i = /^[1-9]$/.test(k) ? Number(k) - 1 : /^[a-z]$/.test(k) ? k.charCodeAt(0) - 97 : -1
+      if (i >= 0 && i < n) {
+        e.preventDefault()
+        repondre(i)
+      }
+    }
+    window.addEventListener("keydown", surTouche)
+    return () => window.removeEventListener("keydown", surTouche)
+  })
+
+  // Après une réponse, le focus passe sur « Question suivante » : Entrée suffit pour continuer.
+  useEffect(() => {
+    if (reponse !== null) suivanteRef.current?.focus({ preventScroll: true })
+  }, [reponse])
+
   const demarrer = (n: QuizNiveau) => {
     setNiveau(n)
     setIndex(0)
@@ -76,7 +105,7 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
               onClick={() => demarrer(n)}
               className="h-full w-full panel-lien p-6 text-left"
             >
-              <span className="block font-serif text-3xl">{n.titre}</span>
+              <span className="block font-display font-bold tracking-tight text-3xl">{n.titre}</span>
               <span className="mt-2 block text-sm text-muted-foreground">{n.description}</span>
               <span className="mt-4 block border-t border-hairline pt-3 font-mono text-xs text-muted-foreground">
                 {n.questions.length} questions
@@ -99,6 +128,7 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
         <div className="mt-5 h-1 max-w-md overflow-hidden rounded-full bg-foreground/10" aria-hidden>
           <div className="h-full rounded-full bg-accent" style={{ width: `${(score / niveau.questions.length) * 100}%` }} />
         </div>
+        <p className="mt-6 font-display text-xl font-bold">{appreciation(score / niveau.questions.length)}</p>
         <p className="mt-2 text-muted-foreground">
           Niveau {niveau.titre}. Ton record est gardé sur cet appareil uniquement (stockage local du navigateur).
         </p>
@@ -153,10 +183,7 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
               <button
                 type="button"
                 disabled={repondu}
-                onClick={() => {
-                  setReponse(i)
-                  if (bonne) setScore((s) => s + 1)
-                }}
+                onClick={() => repondre(i)}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border border-foreground/15 px-4 py-3 text-left transition-[border-color,background-color,opacity] duration-300 enabled:hover:border-foreground/40 enabled:hover:bg-foreground/5 ${etat}`}
               >
                 <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-foreground/20 font-mono text-xs">
@@ -189,8 +216,15 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
           </div>
         )}
       </div>
+      {!repondu && (
+        <p className="mt-5 hidden text-xs text-muted-foreground sm:block">
+          Astuce : réponds au clavier avec les touches <kbd className="font-mono">A</kbd> à{" "}
+          <kbd className="font-mono">{String.fromCharCode(64 + q.choix.length)}</kbd>.
+        </p>
+      )}
       {repondu && (
         <button
+          ref={suivanteRef}
           type="button"
           onClick={() => {
             setIndex((i) => i + 1)
@@ -206,4 +240,12 @@ export default function Quiz({ niveaux }: { niveaux: QuizNiveau[] }) {
       )}
     </div>
   )
+}
+
+/** Message de fin selon la part de bonnes réponses. */
+function appreciation(part: number) {
+  if (part === 1) return "Sans faute, bravo !"
+  if (part >= 0.8) return "Excellent, tu connais bien le sujet."
+  if (part >= 0.5) return "Bien joué, encore un effort pour le sans-faute."
+  return "Continue d'explorer : les explications sont là pour ça."
 }

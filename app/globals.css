@@ -54,10 +54,12 @@
     --shadow-e4: 0 1px 0 0 hsl(0 0% 100% / 0.07) inset, 0 32px 80px -24px hsl(232 60% 1% / 0.95);
     --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Échelle typographique fluide. */
-    --fs-h1: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
-    --fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    /* Échelle typographique fluide de la charte KAYZEN. */
+    --fs-h1: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
+    --fs-h2: clamp(1.625rem, 1.2rem + 1.8vw, 2.75rem);
     --fs-h3: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem);
+    --tracking-display: -0.04em;
+    --tracking-heading: -0.025em;
     color-scheme: dark;
   }
 }
@@ -91,24 +93,31 @@
   :target {
     scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
+  /* Titres KAYZEN : Outfit en gras, interlettrage négatif (voix de la marque). */
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight;
+    @apply font-display font-bold;
+    letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
-  /* Titres éditoriaux : serif fine à une seule graisse (pas de faux gras). */
-  h1,
-  h2 {
-    font-family: var(--font-serif), Georgia, serif;
-    letter-spacing: -0.015em;
-    line-height: 1.04;
+  h1 {
+    letter-spacing: var(--tracking-display);
+    line-height: 1.06;
   }
+  h2 {
+    line-height: 1.14;
+  }
+  h3 {
+    @apply font-semibold;
+    line-height: 1.25;
+  }
+  /* Partie secondaire d'un titre : même graisse, ton atténué (Outfit n'a pas d'italique). */
   h1 em,
   h2 em {
-    font-style: italic;
-    color: hsl(var(--foreground) / 0.72);
+    font-style: normal;
+    color: hsl(var(--foreground) / 0.6);
   }
   :focus-visible {
     outline: 3px solid hsl(var(--ring));
@@ -121,13 +130,6 @@
 }
 
 @layer utilities {
-  /* Les classes de graisse posées sur un h1/h2 ne doivent pas produire un faux gras de la serif. */
-  h1.font-semibold,
-  h2.font-semibold,
-  h1.font-bold,
-  h2.font-bold {
-    font-weight: 400;
-  }
   .text-h1 {
     font-size: var(--fs-h1);
   }
@@ -158,7 +160,7 @@
   }
   /* Bouton d'action principal (un seul par écran). */
   .btn-action {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-display font-semibold text-primary-foreground;
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-display font-bold text-primary-foreground;
     box-shadow: 0 0 0 1px hsl(var(--primary) / 0.4), 0 10px 30px -10px hsl(var(--primary) / 0.6);
     transition:
       transform 0.4s var(--ease-sortie),
@@ -171,7 +173,7 @@
   }
   /* Bouton secondaire neutre. */
   .btn-quiet {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 font-display font-medium text-foreground transition-colors hover:bg-foreground/5;
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-2.5 font-display font-semibold text-foreground transition-colors hover:bg-foreground/5;
     border-color: hsl(var(--foreground) / 0.18);
   }
   /* Flèche qui glisse au survol du parent .group. */
@@ -296,7 +298,7 @@
     max-width: 68ch;
   }
   .prose-cosmos h2 {
-    @apply mt-12 mb-3 text-[2rem] text-foreground;
+    @apply mt-12 mb-3 text-[1.75rem] text-foreground;
   }
   .prose-cosmos h3 {
     @apply mt-8 mb-2 text-xl font-semibold text-foreground;
@@ -392,4 +394,87 @@
     content: " (" attr(href) ")";
     font-size: 0.8em;
   }
+}
+
+/* En-tête : plus dense et ombré dès que la page défile. */
+html[data-defile] .en-tete {
+  background-color: hsl(var(--background) / 0.86);
+  box-shadow: var(--shadow-e2);
+}
+/* Barre de progression de lecture, posée sur le filet bas de l'en-tête. */
+.progression-lecture {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(var(--progression, 0));
+  background: linear-gradient(90deg, hsl(var(--accent) / 0.4), hsl(var(--accent)));
+  pointer-events: none;
+}
+/* Fondu d'entrée de chaque page. */
+@media (prefers-reduced-motion: no-preference) {
+  .entree-page {
+    animation: entree-page 0.5s var(--ease-sortie) both;
+  }
+  @keyframes entree-page {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+/* Globe CSS : texture équirectangulaire qui glisse pour simuler la rotation, ombrage du terminateur. */
+.globe {
+  display: block;
+  border-radius: 9999px;
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  background-position: 0% 50%;
+  box-shadow:
+    inset -18px -10px 32px rgba(0, 0, 0, 0.85),
+    inset 4px 3px 10px rgba(255, 255, 255, 0.12),
+    0 0 40px -10px hsl(var(--foreground) / 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .globe {
+    animation: rotation-globe var(--duree-rotation, 60s) linear infinite;
+  }
+  @keyframes rotation-globe {
+    to {
+      background-position: 200% 50%;
+    }
+  }
+  /* Apparition échelonnée du texte d'ouverture. */
+  .apparition > * {
+    animation: entree-page 0.9s var(--ease-sortie) both;
+  }
+  .apparition > :nth-child(2) { animation-delay: 80ms; }
+  .apparition > :nth-child(3) { animation-delay: 160ms; }
+  .apparition > :nth-child(4) { animation-delay: 240ms; }
+  .apparition > :nth-child(5) { animation-delay: 320ms; }
+  /* Indice de défilement : un trait qui descend en boucle. */
+  .indice-defilement > span {
+    animation: indice-defilement 2.2s var(--ease-sortie) infinite;
+  }
+  @keyframes indice-defilement {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(200%); }
+  }
+}
+/* Défilement horizontal sans barre visible (le contenu reste atteignable au clavier et au doigt). */
+.defilement-x {
+  scrollbar-width: none;
+}
+.defilement-x::-webkit-scrollbar {
+  display: none;
+}
+/* Halo de l'appel final : lueur cyan très diffuse. */
+.halo-appel {
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, hsl(var(--accent) / 0.14), transparent 70%);
+}
+/* Glossaire filtré : l'attribut hidden doit l'emporter sur display: grid des sections. */
+[data-lettre][hidden],
+[data-terme][hidden] {
+  display: none !important;
 }

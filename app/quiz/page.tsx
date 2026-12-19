@@ -1,14 +1,18 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import Quiz, { type QuizNiveau } from "@/components/quiz/quiz"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { QUIZ } from "@/lib/quiz"
 import { getSource } from "@/lib/sources"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Quiz",
-  description: "Trois niveaux de questions sur le Système solaire, les étoiles et les galaxies, avec des réponses expliquées et sourcées.",
-}
+  description:
+    "Trois niveaux de questions sur le Système solaire, les étoiles et les galaxies, avec des réponses expliquées et sourcées.",
+  path: "/quiz",
+})
 
 export default function QuizPage() {
   const niveaux: QuizNiveau[] = QUIZ.niveaux.map((n) => ({
@@ -25,6 +29,7 @@ export default function QuizPage() {
 
   return (
     <PageShell>
+      <JsonLd data={breadcrumbLd([{ nom: "Quiz", path: "/quiz" }])} />
       <PageHeader surtitre="Outil" titre="Quiz">
         Choisis un niveau. Après chaque réponse, une explication te dit pourquoi, avec la source.
       </PageHeader>

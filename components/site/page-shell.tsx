@@ -5,7 +5,7 @@ import { SiteFooter } from "./site-footer"
 export function PageShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <>
-      <main id="contenu" className="bg-starfield grain min-h-dvh pt-[var(--header-h)]">
+      <main id="contenu" tabIndex={-1} className="bg-starfield grain min-h-dvh pt-[var(--header-h)] outline-none">
         <div className={`mx-auto px-4 pb-20 pt-12 sm:px-6 sm:pt-16 ${wide ? "max-w-7xl" : "max-w-5xl"}`}>{children}</div>
       </main>
       <SiteFooter />

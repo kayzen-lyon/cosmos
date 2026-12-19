@@ -1,13 +1,17 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { PHASE_PRODUCTION_BUILD } from "next/constants"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { apodPageUrl, fetchApod } from "@/lib/apod"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Image du jour",
-  description: "L'image astronomique du jour (APOD), avec son crédit et un lien vers la page d'origine.",
-}
+  description:
+    "L'image astronomique du jour (APOD), avec son crédit et un lien vers la page d'origine.",
+  path: "/image-du-jour",
+})
 
 export const revalidate = 86400
 
@@ -19,6 +23,7 @@ export default async function ImageDuJourPage() {
 
   return (
     <PageShell>
+      <JsonLd data={breadcrumbLd([{ nom: "Image du jour", path: "/image-du-jour" }])} />
       <PageHeader surtitre="Outil" titre="Image du jour">
         Chaque jour depuis 1995, le site Astronomy Picture of the Day présente une image ou une vidéo commentée par des astronomes.
       </PageHeader>
@@ -66,9 +71,14 @@ export default async function ImageDuJourPage() {
             )}
             <figcaption className="flex flex-col gap-2 border-t border-hairline p-5 text-sm sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <div className="space-y-1">
-              <p className="font-serif text-3xl leading-tight" lang="en">
+              <p className="font-display font-bold tracking-tight text-3xl leading-tight" lang="en">
                 {apod.title}
               </p>
+              {apod.media_type === "image" && apod.hdurl && (
+                <a href={apod.hdurl} className="lien inline-block text-sm" rel="noopener noreferrer" target="_blank">
+                  Ouvrir en haute définition ↗
+                </a>
+              )}
               </div>
               <p className="shrink-0 font-mono text-xs text-muted-foreground sm:text-right">
                 {new Date(`${apod.date}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} ·{" "}

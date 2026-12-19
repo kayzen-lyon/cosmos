@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { NeighborhoodViewer } from "@/components/scene/scenes"
+import { SuiteParcours } from "@/components/site/suite-parcours"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { NeighborsFileSchema } from "@/lib/data-schemas"
@@ -8,10 +11,12 @@ import { readPublicData } from "@/lib/public-data"
 import { nomAffiche } from "@/lib/stars"
 import { formatNumber, pcToLy } from "@/lib/units"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Notre voisinage stellaire",
-  description: "Les étoiles situées à moins de 5 parsecs (16 années-lumière) du Soleil, en 3D, d'après le catalogue HYG.",
-}
+  description:
+    "Les étoiles situées à moins de 5 parsecs (16 années-lumière) du Soleil, en 3D, d'après le catalogue HYG.",
+  path: "/voisinage",
+})
 
 /** Classe spectrale principale (O, B, A, F, G, K, M, ou D pour les naines blanches), en ignorant les préfixes « d » et « sd ». */
 function classe(spect: string | null): string | null {
@@ -30,6 +35,7 @@ export default function VoisinagePage() {
 
   return (
     <PageShell wide>
+      <JsonLd data={breadcrumbLd([{ nom: "Voisinage", path: "/voisinage" }])} />
       <PageHeader surtitre="Étape 04" titre="Notre voisinage stellaire">
         Les {stars.length} étoiles connues à moins de 5 parsecs du Soleil, placées à leur vraie distance. Les cercles marquent 1, 2, 3, 4 et
         5 parsecs.
@@ -48,7 +54,7 @@ export default function VoisinagePage() {
         profondeur.
       </p>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_3fr]">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[2fr_3fr] [&>*]:min-w-0">
         <section className="prose-cosmos space-y-4" aria-labelledby="comprendre">
           <h2 id="comprendre" className="text-2xl font-semibold">
             Ce que montre cette carte
@@ -117,6 +123,7 @@ export default function VoisinagePage() {
         ids={["hyg", "nasa-imagine-proxima", "nasa-types-etoiles"]}
         note={`Étoiles : ${file.meta.source}, extraction du ${file.meta.dateExtraction}. Fichier dérivé public/data/voisinage.json sous CC BY-SA 4.0.`}
       />
+      <SuiteParcours actuel="/voisinage" />
     </PageShell>
   )
 }

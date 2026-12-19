@@ -1,18 +1,22 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { CATEGORIES, SOURCES, type Source } from "@/lib/sources"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sources et licences",
   description:
     "Toutes les données, images, textes et bibliothèques utilisés par le site, avec leur auteur, leur licence et l'usage qui en est fait.",
-}
+  path: "/sources",
+})
 
 const ORDRE: Source["categorie"][] = ["donnees", "images", "textes", "bibliotheque"]
 
 export default function SourcesPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbLd([{ nom: "Sources", path: "/sources" }])} />
       <PageHeader surtitre="Outil" titre="Sources et licences">
         Chaque chiffre, chaque image et chaque texte de ce site vient d&apos;une source ouverte et citée. Voici la liste complète (
         {SOURCES.length} sources), avec la licence et la façon dont nous l&apos;utilisons.

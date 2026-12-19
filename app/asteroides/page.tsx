@@ -1,14 +1,18 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { PHASE_PRODUCTION_BUILD } from "next/constants"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { fetchPassages } from "@/lib/neows"
 import { formatNumber } from "@/lib/units"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Astéroïdes proches de la Terre",
-  description: "Les astéroïdes qui passent près de la Terre dans les sept prochains jours, d'après le service NeoWs de la NASA.",
-}
+  description:
+    "Les astéroïdes qui passent près de la Terre dans les sept prochains jours, d'après le service NeoWs de la NASA.",
+  path: "/asteroides",
+})
 
 export const revalidate = 21600
 
@@ -20,9 +24,11 @@ export default async function AsteroidesPage() {
   // Après la mise en ligne, un échec de l'API lève une erreur : la version précédente de la page reste alors servie
   // au lieu d'être remplacée par un message d'indisponibilité pour toute la durée du cache.
   if (!res && process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw new Error("Service NeoWs indisponible")
+  const distanceMax = res ? Math.max(1, ...res.passages.map((p) => p.distanceLunaire)) : 1
 
   return (
     <PageShell>
+      <JsonLd data={breadcrumbLd([{ nom: "Astéroïdes proches", path: "/asteroides" }])} />
       <PageHeader surtitre="Outil" titre="Astéroïdes proches de la Terre">
         Chaque jour, des astéroïdes croisent la route de la Terre, presque toujours très loin d&apos;elle. Voici ceux que la NASA a recensés
         pour les sept prochains jours.
@@ -81,6 +87,13 @@ export default async function AsteroidesPage() {
                     <td className="p-2 text-right font-mono">
                       {formatNumber(p.distanceLunaire, 1)} d. l.
                       <span className="block text-xs text-muted-foreground">{formatNumber(p.distanceKm / 1e6, 2)} M km</span>
+                      {/* Jauge de distance, relative au passage le plus lointain de la semaine. */}
+                      <span aria-hidden className="ml-auto mt-1.5 block h-1 w-24 overflow-hidden rounded-full bg-foreground/10">
+                        <span
+                          className="block h-full rounded-full bg-accent/70"
+                          style={{ width: `${Math.max(3, (p.distanceLunaire / distanceMax) * 100)}%` }}
+                        />
+                      </span>
                     </td>
                     <td className="p-2 text-right font-mono">
                       {formatNumber(p.diametreMin, 0)}–{formatNumber(p.diametreMax, 0)} m

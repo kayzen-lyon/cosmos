@@ -1,4 +1,7 @@
 import Link from "next/link"
+import { BookOpen, CircleHelp, Image as ImageIcon, Library, Orbit } from "lucide-react"
+import { Globe } from "@/components/planets/globe"
+import { Compteur } from "@/components/site/compteur"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { GalaxyViewer } from "@/components/scene/scenes"
@@ -6,17 +9,33 @@ import { ConstellationsFileSchema, ExoplanetsFileSchema, MessierFileSchema, Star
 import { OUTILS, PARCOURS } from "@/lib/nav"
 import { PLANETS } from "@/lib/planets"
 import { readPublicData } from "@/lib/public-data"
-import { formatNumber } from "@/lib/units"
 
 /** Chiffres comptés dans les fichiers de données au build : aucune valeur écrite à la main. */
 function chiffresCles() {
   return [
     { valeur: readPublicData("stars.json", StarsFileSchema).etoiles.length, libelle: "étoiles visibles à l'œil nu", href: "/ciel" },
-    { valeur: readPublicData("constellations.json", ConstellationsFileSchema).constellations.length, libelle: "constellations", href: "/ciel" },
-    { valeur: readPublicData("exoplanets.json", ExoplanetsFileSchema).planetes.length, libelle: "exoplanètes confirmées", href: "/exoplanetes" },
+    {
+      valeur: readPublicData("constellations.json", ConstellationsFileSchema).constellations.length,
+      libelle: "constellations",
+      href: "/ciel",
+    },
+    {
+      valeur: readPublicData("exoplanets.json", ExoplanetsFileSchema).planetes.length,
+      libelle: "exoplanètes confirmées",
+      href: "/exoplanetes",
+    },
     { valeur: readPublicData("messier.json", MessierFileSchema).objets.length, libelle: "objets de Messier", href: "/galaxies" },
     { valeur: PLANETS.length, libelle: "fiches de planètes", href: "/planetes" },
   ]
+}
+
+/** Icône fine (1,5 px) de chaque outil. */
+const ICONES_OUTILS: Record<string, typeof Orbit> = {
+  "/image-du-jour": ImageIcon,
+  "/asteroides": Orbit,
+  "/quiz": CircleHelp,
+  "/glossaire": BookOpen,
+  "/sources": Library,
 }
 
 function Fleche({ className = "" }: { className?: string }) {
@@ -31,7 +50,7 @@ export default function Accueil() {
   const chiffres = chiffresCles()
   return (
     <>
-      <main id="contenu">
+      <main id="contenu" tabIndex={-1} className="outline-none">
         {/* Hero : la galaxie occupe tout l'écran, le texte est posé sur un voile qui reste transparent aux clics. */}
         <div className="relative h-dvh min-h-[640px] pt-[var(--header-h)]">
           <SceneFrame
@@ -49,7 +68,7 @@ export default function Accueil() {
 
           <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+2rem)] lg:top-1/2 lg:-translate-y-1/2">
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
-              <div className="pointer-events-auto max-w-2xl space-y-4 sm:space-y-6">
+              <div className="apparition pointer-events-auto max-w-2xl space-y-4 sm:space-y-6">
                 <p className="eyebrow">Atlas éducatif · données ouvertes et citées</p>
                 <h1 className="text-h1">
                   Explorer l&apos;Univers, <em>du plus proche au plus lointain</em>
@@ -76,9 +95,19 @@ export default function Accueil() {
               </div>
             </div>
           </div>
+          <a
+            href="#decouvrir"
+            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground lg:flex"
+          >
+            Découvrir
+            <span aria-hidden className="indice-defilement block h-8 w-px overflow-hidden bg-foreground/15">
+              <span className="block h-1/2 w-px bg-foreground/70" />
+            </span>
+          </a>
         </div>
 
         {/* Bandeau des chiffres : un repère fort, sans couleur d'action. */}
+        <div id="decouvrir" className="scroll-mt-[var(--header-h)]" />
         <section aria-labelledby="chiffres-titre" className="grain border-y border-hairline bg-[hsl(232_40%_4%)]">
           <h2 id="chiffres-titre" className="sr-only">
             Le site en chiffres
@@ -87,12 +116,51 @@ export default function Accueil() {
             {chiffres.map((c) => (
               <li key={c.libelle} className="bg-[hsl(232_40%_4%)] last:col-span-2 lg:last:col-span-1">
                 <Link href={c.href} className="group block px-4 py-8 transition-colors hover:bg-foreground/[0.03] sm:px-6">
-                  <span className="block font-serif text-5xl tabular-nums tracking-tight sm:text-6xl">{formatNumber(c.valeur, 0)}</span>
+                  <span className="block font-display text-5xl font-bold tabular-nums tracking-tight sm:text-6xl">
+                    <Compteur valeur={c.valeur} />
+                  </span>
                   <span className="mt-2 block text-sm text-muted-foreground group-hover:text-foreground">{c.libelle}</span>
                 </Link>
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="planetes-titre" className="border-b border-hairline">
+          <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow mb-4">Étape 02 · Les planètes</p>
+                <h2 id="planetes-titre" className="text-h2">
+                  Dix mondes, une fiche chacun
+                </h2>
+              </div>
+              <Link href="/planetes" className="btn-quiet group">
+                Toutes les fiches
+                <Fleche />
+              </Link>
+            </div>
+          </div>
+          <div className="defilement-x relative mt-10 snap-x snap-mandatory overflow-x-auto pb-16">
+            <ul className="mx-auto flex w-max gap-4 px-4 sm:px-6">
+              {PLANETS.map((p, i) => (
+                <li key={p.slug} className="shrink-0 snap-start">
+                  <Link
+                    href={`/planetes/${p.slug}`}
+                    className="group flex w-36 flex-col items-center rounded-carte border border-transparent px-3 py-5 text-center transition-colors duration-300 hover:border-hairline hover:bg-card/60"
+                  >
+                    <Globe
+                      slug={p.slug}
+                      duree={40 + i * 6}
+                      className="h-24 w-24 transition-transform duration-700 ease-sortie group-hover:scale-110"
+                    />
+                    <span className="mt-4 font-display text-lg font-bold tracking-tight">{p.nom}</span>
+                    <span className="mt-0.5 font-mono text-[0.6875rem] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section aria-labelledby="parcours-titre" className="bg-starfield grain">
@@ -119,7 +187,7 @@ export default function Accueil() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
-                      <span className="block font-serif text-3xl leading-tight tracking-tight sm:text-4xl">{p.titre}</span>
+                      <span className="block font-display font-bold tracking-tight text-3xl leading-tight sm:text-4xl">{p.titre}</span>
                       <span className="mt-1.5 block text-muted-foreground">{p.description}</span>
                     </span>
                     <Fleche className="self-center text-muted-foreground transition-colors group-hover:text-foreground" />
@@ -143,6 +211,14 @@ export default function Accueil() {
                 <li key={p.href} className="bg-background sm:last:col-span-2 lg:last:col-span-1">
                   <Link href={p.href} className="group flex h-full flex-col justify-between gap-6 p-6 transition-colors hover:bg-card">
                     <span>
+                      {(() => {
+                        const Icone = ICONES_OUTILS[p.href]
+                        return Icone ? (
+                          <span className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-accent transition-colors group-hover:border-accent/40">
+                            <Icone className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.5} aria-hidden />
+                          </span>
+                        ) : null
+                      })()}
                       <span className="block font-display text-lg font-semibold">{p.titre}</span>
                       <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{p.description}</span>
                     </span>
@@ -151,6 +227,27 @@ export default function Accueil() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+        <section aria-labelledby="appel-titre" className="relative overflow-hidden border-t border-hairline">
+          <div aria-hidden className="halo-appel pointer-events-none absolute inset-0" />
+          <div className="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 sm:py-28">
+            <p className="eyebrow mb-5">Prêt pour le voyage ?</p>
+            <h2 id="appel-titre" className="text-h2">
+              Commence par notre étoile, <em>finis aux confins de l&apos;Univers</em>
+            </h2>
+            <p className="measure mx-auto mt-5 leading-relaxed text-muted-foreground">
+              Sept étapes, des données réelles et sourcées, et un quiz pour vérifier ce que tu as retenu.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/systeme-solaire" className="btn-action group">
+                Lancer le parcours
+                <Fleche />
+              </Link>
+              <Link href="/quiz" className="btn-quiet">
+                Faire le quiz
+              </Link>
+            </div>
           </div>
         </section>
       </main>

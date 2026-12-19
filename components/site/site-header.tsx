@@ -13,7 +13,9 @@ function Logo() {
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-hairline bg-background/60 backdrop-blur-xl backdrop-saturate-150">
+    <header className="en-tete fixed inset-x-0 top-0 z-40 h-[var(--header-h)] border-b border-hairline bg-background/60 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300">
+      {/* Progression de lecture : fine ligne cyan, alimentée par ScrollState. */}
+      <div aria-hidden className="progression-lecture" />
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

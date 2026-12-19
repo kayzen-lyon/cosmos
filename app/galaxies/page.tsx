@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { GalaxyViewer } from "@/components/scene/scenes"
+import { SuiteParcours } from "@/components/site/suite-parcours"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { MessierFileSchema } from "@/lib/data-schemas"
@@ -8,11 +11,12 @@ import { readPublicData } from "@/lib/public-data"
 import { formatRa, formatDec } from "@/lib/stars"
 import { formatNumber } from "@/lib/units"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Les galaxies",
   description:
     "Spirales, spirales barrées, elliptiques, irrégulières : un modèle 3D à manipuler, les galaxies du catalogue de Messier et des images de Hubble et Webb.",
-}
+  path: "/galaxies",
+})
 
 /** Images vérifiées sur esahubble.org et esawebb.org (titre et crédit recopiés de la page d'origine). Licence CC BY 4.0. */
 const IMAGES = [
@@ -76,6 +80,7 @@ export default function GalaxiesPage() {
 
   return (
     <PageShell wide>
+      <JsonLd data={breadcrumbLd([{ nom: "Galaxies", path: "/galaxies" }])} />
       <PageHeader surtitre="Étape 05" titre="Les galaxies">
         Une galaxie rassemble des milliards d&apos;étoiles, du gaz et de la poussière. Choisis une forme, modifie ses réglages, puis compare
         avec de vraies images prises par les télescopes spatiaux.
@@ -214,6 +219,7 @@ export default function GalaxiesPage() {
         ids={["openngc", "esa-hubble", "esa-webb", "nasa-galaxies", "nasa-types-galaxies", "nssdc-lune", "nasa-hubble-m102"]}
         note={`Catalogue de Messier : ${messier.meta.source}, extraction du ${messier.meta.dateExtraction}. ${messier.meta.remerciement ?? ""}`}
       />
+      <SuiteParcours actuel="/galaxies" />
     </PageShell>
   )
 }

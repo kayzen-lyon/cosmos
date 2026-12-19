@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
+import { breadcrumbLd, pageMeta } from "@/lib/seo"
+import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { SkyExplorer } from "@/components/scene/scenes"
+import { SuiteParcours } from "@/components/site/suite-parcours"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
 import { ConstellationsFileSchema, StarsFileSchema } from "@/lib/data-schemas"
@@ -8,10 +11,12 @@ import { readPublicData } from "@/lib/public-data"
 import { nomAffiche } from "@/lib/stars"
 import { formatNumber, pcToLy } from "@/lib/units"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Le ciel étoilé",
-  description: "Les 8 920 étoiles visibles à l'œil nu et les 88 constellations, d'après le catalogue HYG. Recherche, noms, distances.",
-}
+  description:
+    "Les 8 920 étoiles visibles à l'œil nu et les 88 constellations, d'après le catalogue HYG. Recherche, noms, distances.",
+  path: "/ciel",
+})
 
 export default function CielPage() {
   const stars = readPublicData("stars.json", StarsFileSchema)
@@ -21,6 +26,7 @@ export default function CielPage() {
 
   return (
     <PageShell wide>
+      <JsonLd data={breadcrumbLd([{ nom: "Le ciel", path: "/ciel" }])} />
       <PageHeader surtitre="Étape 03" titre="Le ciel étoilé">
         Toutes les étoiles visibles à l&apos;œil nu dans un ciel très noir, à leur vraie place, et les 88 constellations. Clique sur une
         étoile ou cherche-la par son nom.
@@ -39,7 +45,7 @@ export default function CielPage() {
         leur position du jour.
       </p>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[3fr_2fr]">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] [&>*]:min-w-0">
         <section aria-labelledby="brillantes">
           <h2 id="brillantes" className="mb-3 text-2xl font-semibold">
             Les 20 étoiles les plus brillantes
@@ -104,6 +110,7 @@ export default function CielPage() {
         ids={["hyg", "d3-celestial", "astronomy-engine"]}
         note={`Étoiles : ${stars.meta.source}, extraction du ${stars.meta.dateExtraction} — fichier dérivé public/data/stars.json sous CC BY-SA 4.0. Tracés et noms des constellations : d3-celestial (BSD-3-Clause).`}
       />
+      <SuiteParcours actuel="/ciel" />
     </PageShell>
   )
 }
